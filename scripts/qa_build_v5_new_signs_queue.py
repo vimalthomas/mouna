@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v5 review queue: the pronouns (ASL Citizen) and fingerspelled letters (WLASL).
+"""v5 review queue: the pronouns (ASL Citizen) and fingerspelled letters (WLASL + our own recordings).
 
 For each new sign, up to TARGET_OK + SPARE clips that have no decision yet, one
 per signer first (different signers make a better reference), pronouns first,
@@ -85,6 +85,13 @@ def main() -> None:
         if w in LETTERS and (BASE / r["path"]).exists():
             clips[w].append({"video_id": r["video_id"], "gloss": w, "signer": r.get("signer_id"), "video_path": r["path"],
                              "source": "wlasl", "provenance": "WLASL: downloaded from the web, cut to the letter's declared frames."})
+    # letters: our own recordings (lab "Record the alphabet" page, lab/stories/server.py)
+    own = BASE / "data/raw/own_letters/manifest.json"
+    for r in (json.load(open(own)) if own.exists() else []):
+        w = r["letter"]
+        if w in LETTERS and (BASE / r["path"]).exists():
+            clips[w].append({"video_id": r["video_id"], "gloss": w, "signer": f"own:{r['recorder']}", "video_path": r["path"],
+                             "source": "own_recording", "provenance": f"Recorded for Mouna by {r['recorder']} on {r['date']} (webcam, one letter per clip)."})
     queue, summary = [], []
     for w in list(PRONOUNS) + list(LETTERS):
         todo = [c for c in clips.get(w, []) if c["video_id"] not in done]

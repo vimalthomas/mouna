@@ -1,0 +1,9904 @@
+{
+ "stories": [
+  {
+   "key": "f0ed7c73a86aa117",
+   "title": "Eating Later With Mother",
+   "sentences": [
+    {
+     "english": "Who will eat later?",
+     "gloss": [
+      "LATER",
+      "EAT",
+      "WHO"
+     ]
+    },
+    {
+     "english": "Mother will eat, yes.",
+     "gloss": [
+      "MOTHER",
+      "EAT",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign (LATER) comes first, and the question word (WHO) moves to the end.",
+    "The subject (MOTHER) precedes the action (EAT), ending with confirmation (YES)."
+   ],
+   "signs": [
+    "eat",
+    "later",
+    "mother",
+    "who",
+    "yes"
+   ],
+   "pool": [
+    "eat",
+    "yes",
+    "later",
+    "mother",
+    "who",
+    "paper"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "6c8aa303d5b51b4b",
+   "title": "Evening at Home",
+   "sentences": [
+    {
+     "english": "The bird has gone.",
+     "gloss": [
+      "BIRD",
+      "GO",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "It is dark, yes.",
+     "gloss": [
+      "DARK",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the topic (BIRD) first followed by the verb and completion marker (FINISH), omitting the English words 'the' and 'has'.",
+    "ASL states the predicate (DARK) directly without dummy 'it is', placing the affirmation (YES) at the end."
+   ],
+   "signs": [
+    "bird",
+    "dark",
+    "finish",
+    "go",
+    "yes"
+   ],
+   "pool": [
+    "book",
+    "finish",
+    "dark",
+    "bird",
+    "yes",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "944985bace30aac9",
+   "title": "Bedtime in the Dark",
+   "sentences": [
+    {
+     "english": "It is dark, go to bed.",
+     "gloss": [
+      "DARK",
+      "GO",
+      "BED"
+     ]
+    },
+    {
+     "english": "The bed is not hot.",
+     "gloss": [
+      "BED",
+      "HOT",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The state or topic comes first ('DARK') followed by the verb phrase, with no words for 'it is' or 'to'.",
+    "The topic ('BED') comes first, followed by the description ('HOT'), and the negation ('NO') is placed at the end."
+   ],
+   "signs": [
+    "bed",
+    "dark",
+    "go",
+    "hot",
+    "no"
+   ],
+   "pool": [
+    "bed",
+    "no",
+    "who",
+    "go",
+    "hot",
+    "work",
+    "paper",
+    "tell",
+    "dark",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "2b2845080354148f",
+   "title": "Need Help With Chair",
+   "sentences": [
+    {
+     "english": "Mother, can you help?",
+     "gloss": [
+      "MOTHER",
+      "CAN",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Chair, no need.",
+     "gloss": [
+      "CHAIR",
+      "NEED",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "Subject first, modal verb, then action verb",
+    "Topic first, then need, followed by negation"
+   ],
+   "signs": [
+    "can",
+    "chair",
+    "help",
+    "mother",
+    "need",
+    "no"
+   ],
+   "pool": [
+    "all",
+    "eat",
+    "can",
+    "no",
+    "orange",
+    "later",
+    "help",
+    "need",
+    "book",
+    "accident",
+    "mother",
+    "chair"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "54c7b66281ae5194",
+   "title": "The Black Chair",
+   "sentences": [
+    {
+     "english": "The chair is black.",
+     "gloss": [
+      "CHAIR",
+      "BLACK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic noun (CHAIR) comes first followed by the description (BLACK), omitting words like 'the' and 'is'."
+   ],
+   "signs": [
+    "black",
+    "chair"
+   ],
+   "pool": [
+    "book",
+    "go",
+    "work",
+    "eat",
+    "year",
+    "chair",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a0b2805b0c44a073",
+   "title": "Lunch Break At Work",
+   "sentences": [
+    {
+     "english": "Can eat later.",
+     "gloss": [
+      "LATER",
+      "CAN",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER comes at the beginning of the ASL sentence, while in English 'later' comes at the end."
+   ],
+   "signs": [
+    "can",
+    "eat",
+    "later"
+   ],
+   "pool": [
+    "later",
+    "tell",
+    "who",
+    "orange",
+    "yes",
+    "color",
+    "can",
+    "deaf",
+    "hot",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0600d4c497fef186",
+   "title": "Busy Laundry Day",
+   "sentences": [
+    {
+     "english": "Many clothes are finished.",
+     "gloss": [
+      "CLOTHES",
+      "MANY",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (CLOTHES) comes first, followed by the quantifier (MANY) and the completion marker (FINISH), with no linking verb needed."
+   ],
+   "signs": [
+    "clothes",
+    "finish",
+    "many"
+   ],
+   "pool": [
+    "yes",
+    "finish",
+    "many",
+    "clothes",
+    "color",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "9af85ab64eeab140",
+   "title": "Hot Drink at Home",
+   "sentences": [
+    {
+     "english": "Now the drink is hot.",
+     "gloss": [
+      "NOW",
+      "DRINK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Cannot drink.",
+     "gloss": [
+      "DRINK",
+      "CAN",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the topic DRINK and the descriptor HOT with no linking verb.",
+    "The verb DRINK comes first, followed by the modal CAN and the negation NO placed at the end."
+   ],
+   "signs": [
+    "can",
+    "drink",
+    "hot",
+    "no",
+    "now"
+   ],
+   "pool": [
+    "can",
+    "go",
+    "no",
+    "tell",
+    "book",
+    "drink",
+    "now",
+    "hot",
+    "eat",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "81f86ead7032e2e3",
+   "title": "Dark Chair and Apple",
+   "sentences": [
+    {
+     "english": "The chair is dark.",
+     "gloss": [
+      "CHAIR",
+      "DARK"
+     ]
+    },
+    {
+     "english": "An apple can be dark.",
+     "gloss": [
+      "APPLE",
+      "DARK",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the topic CHAIR first, followed directly by the descriptor DARK without a linking verb like 'is'.",
+    "The topic APPLE comes first, followed by DARK, and the modal CAN goes at the end without 'be'."
+   ],
+   "signs": [
+    "apple",
+    "can",
+    "chair",
+    "dark"
+   ],
+   "pool": [
+    "hearing",
+    "can",
+    "chair",
+    "dark",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a484cd5f5656b506",
+   "title": "Mother Finished Cooking",
+   "sentences": [
+    {
+     "english": "Mother finished cooking.",
+     "gloss": [
+      "MOTHER",
+      "COOK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The completion marker FINISH follows the verb COOK to show the action is done, unlike English which puts 'finished' before the verb."
+   ],
+   "signs": [
+    "cook",
+    "finish",
+    "mother"
+   ],
+   "pool": [
+    "book",
+    "year",
+    "hot",
+    "cook",
+    "many",
+    "chair",
+    "finish",
+    "orange",
+    "need",
+    "man",
+    "mother",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "59dc5b63f5adedbc",
+   "title": "The Hot Clothes",
+   "sentences": [
+    {
+     "english": "The clothes are hot.",
+     "gloss": [
+      "CLOTHES",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the topic 'CLOTHES' first followed by the description 'HOT', omitting the linking verb 'are'."
+   ],
+   "signs": [
+    "clothes",
+    "hot"
+   ],
+   "pool": [
+    "bird",
+    "yes",
+    "time",
+    "dark",
+    "many",
+    "clothes",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "88ebf1c180c25e93",
+   "title": "Too Much Paper",
+   "sentences": [
+    {
+     "english": "There are many papers.",
+     "gloss": [
+      "PAPER",
+      "MANY"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the topic 'PAPER' is stated first, followed by the quantifier 'MANY'."
+   ],
+   "signs": [
+    "many",
+    "paper"
+   ],
+   "pool": [
+    "who",
+    "many",
+    "walk",
+    "paper",
+    "chair",
+    "school"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "cb94448c1d758512",
+   "title": "Mother Basketball School",
+   "sentences": [
+    {
+     "english": "Mother is at school.",
+     "gloss": [
+      "MOTHER",
+      "SCHOOL"
+     ]
+    },
+    {
+     "english": "Paper is on the bed.",
+     "gloss": [
+      "BED",
+      "PAPER"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic MOTHER then comment SCHOOL.",
+    "Topic BED then comment PAPER."
+   ],
+   "signs": [
+    "bed",
+    "mother",
+    "paper",
+    "school"
+   ],
+   "pool": [
+    "school",
+    "mother",
+    "hearing",
+    "basketball",
+    "bed",
+    "paper"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "bbc91a72fa572244",
+   "title": "Paper Work Later",
+   "sentences": [
+    {
+     "english": "Later, work.",
+     "gloss": [
+      "LATER",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Many paper, eat.",
+     "gloss": [
+      "MANY",
+      "PAPER",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign LATER is placed first.",
+    "Topic MANY PAPER is placed before the action EAT."
+   ],
+   "signs": [
+    "eat",
+    "later",
+    "many",
+    "paper",
+    "work"
+   ],
+   "pool": [
+    "later",
+    "many",
+    "help",
+    "birthday",
+    "work",
+    "yes",
+    "walk",
+    "paper",
+    "eat",
+    "book"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "246092c6d300e7a8",
+   "title": "Helping in the dark",
+   "sentences": [
+    {
+     "english": "Many books are dark.",
+     "gloss": [
+      "BOOK",
+      "MANY",
+      "DARK"
+     ]
+    },
+    {
+     "english": "Walk and help.",
+     "gloss": [
+      "WALK",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic BOOK comes first, then quantity MANY and description DARK.",
+    "Action verbs WALK and HELP follow standard ASL verb order."
+   ],
+   "signs": [
+    "book",
+    "dark",
+    "help",
+    "many",
+    "walk"
+   ],
+   "pool": [
+    "dark",
+    "apple",
+    "help",
+    "walk",
+    "book",
+    "many"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "41e63b1fffb203f1",
+   "title": "The Deaf Man Works",
+   "sentences": [
+    {
+     "english": "Deaf man works.",
+     "gloss": [
+      "DEAF",
+      "MAN",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic first, then comment about the person"
+   ],
+   "signs": [
+    "deaf",
+    "man",
+    "work"
+   ],
+   "pool": [
+    "hot",
+    "drink",
+    "work",
+    "deaf",
+    "man",
+    "clothes"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "532104f950ee7885",
+   "title": "Dark Apple Time",
+   "sentences": [
+    {
+     "english": "Time to tell the deaf friend",
+     "gloss": [
+      "TIME",
+      "DEAF",
+      "TELL"
+     ]
+    },
+    {
+     "english": "Apple in the dark",
+     "gloss": [
+      "DARK",
+      "APPLE",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign moves to the front",
+    "Topic dark comes before apple"
+   ],
+   "signs": [
+    "apple",
+    "dark",
+    "deaf",
+    "need",
+    "tell",
+    "time"
+   ],
+   "pool": [
+    "time",
+    "need",
+    "deaf",
+    "tell",
+    "apple",
+    "dark"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "38259dc7d498e9fb",
+   "title": "Deaf Workers Can Help",
+   "sentences": [
+    {
+     "english": "Deaf people can help.",
+     "gloss": [
+      "DEAF",
+      "HELP",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The modal verb CAN is placed after the action verb HELP, and ASL omits words for 'people'."
+   ],
+   "signs": [
+    "can",
+    "deaf",
+    "help"
+   ],
+   "pool": [
+    "help",
+    "hot",
+    "black",
+    "deaf",
+    "can"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d3a3f3bd484ce7ad",
+   "title": "Accident At School",
+   "sentences": [
+    {
+     "english": "There was an accident at school.",
+     "gloss": [
+      "SCHOOL",
+      "ACCIDENT"
+     ]
+    },
+    {
+     "english": "A drink helps, yes.",
+     "gloss": [
+      "DRINK",
+      "HELP",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The location topic (SCHOOL) comes first, omitting the English words 'there was an'.",
+    "The topic (DRINK) precedes the predicate (HELP), with the affirmative sign (YES) placed at the end."
+   ],
+   "signs": [
+    "accident",
+    "drink",
+    "help",
+    "school",
+    "yes"
+   ],
+   "pool": [
+    "accident",
+    "drink",
+    "yes",
+    "school",
+    "help"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "094d4adde631b97f",
+   "title": "Needing Clothes For Work",
+   "sentences": [
+    {
+     "english": "Who needs work clothes?",
+     "gloss": [
+      "WORK",
+      "CLOTHES",
+      "NEED",
+      "WHO"
+     ]
+    },
+    {
+     "english": "All need them, yes.",
+     "gloss": [
+      "ALL",
+      "NEED",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The question sign WHO is placed at the end of the sentence.",
+    "The sign YES affirms the statement at the end without extra English filler words."
+   ],
+   "signs": [
+    "all",
+    "clothes",
+    "need",
+    "who",
+    "work",
+    "yes"
+   ],
+   "pool": [
+    "drink",
+    "need",
+    "who",
+    "birthday",
+    "clothes",
+    "work",
+    "school",
+    "bird",
+    "dark",
+    "all",
+    "yes",
+    "hearing"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "4e909fced401361b",
+   "title": "Eating the Orange",
+   "sentences": [
+    {
+     "english": "Eat all the orange?",
+     "gloss": [
+      "ORANGE",
+      "EAT",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic 'ORANGE' comes first, followed by the action 'EAT ALL', with the question conveyed by raised eyebrows rather than English question words."
+   ],
+   "signs": [
+    "all",
+    "eat",
+    "orange"
+   ],
+   "pool": [
+    "orange",
+    "all",
+    "book",
+    "drink",
+    "eat",
+    "dark"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f3a6b1843a2a830a",
+   "title": "Need Food Now",
+   "sentences": [
+    {
+     "english": "All clothes eat.",
+     "gloss": [
+      "ALL",
+      "CLOTHES",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic CLOTHES first, then comment EAT about it"
+   ],
+   "signs": [
+    "all",
+    "clothes",
+    "eat"
+   ],
+   "pool": [
+    "clothes",
+    "deaf",
+    "eat",
+    "bird",
+    "book",
+    "need",
+    "all",
+    "many",
+    "africa",
+    "finish"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "b67658d8960ba908",
+   "title": "Whose Birthday",
+   "sentences": [
+    {
+     "english": "Whose birthday?",
+     "gloss": [
+      "BIRTHDAY",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The question sign WHO goes at the end of the sentence."
+   ],
+   "signs": [
+    "birthday",
+    "who"
+   ],
+   "pool": [
+    "help",
+    "mother",
+    "black",
+    "hearing",
+    "year",
+    "finish",
+    "basketball",
+    "time",
+    "birthday",
+    "many",
+    "book",
+    "who"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "f9694c7a65969615",
+   "title": "Basketball Drink",
+   "sentences": [
+    {
+     "english": "Mother can drink.",
+     "gloss": [
+      "MOTHER",
+      "CAN",
+      "DRINK"
+     ]
+    },
+    {
+     "english": "Basketball, no.",
+     "gloss": [
+      "BASKETBALL",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "Subject-Modal-Verb order",
+    "Topic-Comment negative order"
+   ],
+   "signs": [
+    "basketball",
+    "can",
+    "drink",
+    "mother",
+    "no"
+   ],
+   "pool": [
+    "all",
+    "drink",
+    "can",
+    "mother",
+    "no",
+    "basketball"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "6db53096e1c2c15e",
+   "title": "Busy Day School",
+   "sentences": [
+    {
+     "english": "Now many books finish.",
+     "gloss": [
+      "NOW",
+      "MANY",
+      "BOOK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Mother, no hot clothes.",
+     "gloss": [
+      "MOTHER",
+      "CLOTHES",
+      "HOT",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "Time comes first in ASL, followed by object and completion.",
+    "Topic mother and clothes come first, with the description and negation last."
+   ],
+   "signs": [
+    "book",
+    "clothes",
+    "finish",
+    "hot",
+    "many",
+    "mother",
+    "no",
+    "now"
+   ],
+   "pool": [
+    "school",
+    "book",
+    "man",
+    "finish",
+    "black",
+    "hot",
+    "clothes",
+    "now",
+    "many",
+    "mother",
+    "no",
+    "deaf"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "a7b4c8d8adbce65d",
+   "title": "Not Time to Go",
+   "sentences": [
+    {
+     "english": "It is not time to go.",
+     "gloss": [
+      "TIME",
+      "GO",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept TIME comes first, followed by the action GO, and the negation NO is placed at the end."
+   ],
+   "signs": [
+    "go",
+    "no",
+    "time"
+   ],
+   "pool": [
+    "hearing",
+    "go",
+    "time",
+    "help",
+    "can",
+    "no"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b926a543a6a3d2ad",
+   "title": "Clothes Are Finished",
+   "sentences": [
+    {
+     "english": "The clothes are finished.",
+     "gloss": [
+      "CLOTHES",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (CLOTHES) comes first followed by FINISH to show completion, with no words for 'the' or 'are'."
+   ],
+   "signs": [
+    "clothes",
+    "finish"
+   ],
+   "pool": [
+    "paper",
+    "can",
+    "later",
+    "tell",
+    "clothes",
+    "finish"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b3b67a50cffb8559",
+   "title": "Help For A Bird",
+   "sentences": [
+    {
+     "english": "Does the black bird need help?",
+     "gloss": [
+      "BIRD",
+      "BLACK",
+      "NEED",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Is it time to eat?",
+     "gloss": [
+      "TIME",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The adjective 'black' follows the noun 'bird', and the question requires no English helping verb like 'does'.",
+    "The time concept comes first, omitting English function words like 'is it' and 'to'."
+   ],
+   "signs": [
+    "bird",
+    "black",
+    "eat",
+    "help",
+    "need",
+    "time"
+   ],
+   "pool": [
+    "eat",
+    "help",
+    "need",
+    "mother",
+    "time",
+    "birthday",
+    "bird",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b49daa15df53ea4b",
+   "title": "A Dark Time Surprise",
+   "sentences": [
+    {
+     "english": "At dark time, Mother tells the man.",
+     "gloss": [
+      "TIME",
+      "DARK",
+      "MOTHER",
+      "TELL",
+      "MAN"
+     ]
+    },
+    {
+     "english": "The man can, yes.",
+     "gloss": [
+      "MAN",
+      "CAN",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL sets the time setting ('TIME DARK') at the beginning of the sentence before the subject and action.",
+    "The topic ('MAN') comes first, followed by the modal verb and the affirmation ('YES') at the end."
+   ],
+   "signs": [
+    "can",
+    "dark",
+    "man",
+    "mother",
+    "tell",
+    "time",
+    "yes"
+   ],
+   "pool": [
+    "tell",
+    "dark",
+    "man",
+    "mother",
+    "time",
+    "can",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3a2a0846da57c109",
+   "title": "Hot School Lunch",
+   "sentences": [
+    {
+     "english": "The school food is hot!",
+     "gloss": [
+      "SCHOOL",
+      "EAT",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places the topic 'SCHOOL EAT' (school food) first, followed directly by the descriptive predicate 'HOT', omitting the English article 'the' and linking verb 'is'."
+   ],
+   "signs": [
+    "eat",
+    "hot",
+    "school"
+   ],
+   "pool": [
+    "tell",
+    "school",
+    "hot",
+    "eat",
+    "time"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5dd41ec633ab06fc",
+   "title": "Mother Goes to School",
+   "sentences": [
+    {
+     "english": "Mother goes to school.",
+     "gloss": [
+      "MOTHER",
+      "GO",
+      "SCHOOL"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the preposition 'to' and uses the base form of the verb without inflections like '-es'."
+   ],
+   "signs": [
+    "go",
+    "mother",
+    "school"
+   ],
+   "pool": [
+    "go",
+    "apple",
+    "bird",
+    "mother",
+    "yes",
+    "orange",
+    "clothes",
+    "school",
+    "can",
+    "many",
+    "paper",
+    "all"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "02ad16783b9ac3f7",
+   "title": "Helping a Deaf Mother",
+   "sentences": [
+    {
+     "english": "Now the Deaf mother needs help.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "DEAF",
+      "NEED",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Who helps?",
+     "gloss": [
+      "HELP",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, and the descriptive sign DEAF follows the noun MOTHER.",
+    "The question sign WHO moves to the very end of the sentence in ASL."
+   ],
+   "signs": [
+    "deaf",
+    "help",
+    "mother",
+    "need",
+    "now",
+    "who"
+   ],
+   "pool": [
+    "book",
+    "bed",
+    "help",
+    "mother",
+    "need",
+    "deaf",
+    "now",
+    "who",
+    "black",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5c1dbe1b09787062",
+   "title": "Mother Asks Everyone",
+   "sentences": [
+    {
+     "english": "Mother tells everyone.",
+     "gloss": [
+      "MOTHER",
+      "TELL",
+      "ALL"
+     ]
+    },
+    {
+     "english": "Who finished eating?",
+     "gloss": [
+      "EAT",
+      "FINISH",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The ASL sentence links the subject, verb, and object directly without helper words.",
+    "The completion sign FINISH immediately follows the verb, and the question sign WHO is placed at the end."
+   ],
+   "signs": [
+    "all",
+    "eat",
+    "finish",
+    "mother",
+    "tell",
+    "who"
+   ],
+   "pool": [
+    "cook",
+    "deaf",
+    "hearing",
+    "tell",
+    "chair",
+    "walk",
+    "yes",
+    "who",
+    "all",
+    "eat",
+    "finish",
+    "mother"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d1e193ada11e93cb",
+   "title": "Who Needs Clothes",
+   "sentences": [
+    {
+     "english": "Who needs clothes?",
+     "gloss": [
+      "CLOTHES",
+      "NEED",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the question word WHO moves to the end of the sentence rather than the beginning."
+   ],
+   "signs": [
+    "clothes",
+    "need",
+    "who"
+   ],
+   "pool": [
+    "chair",
+    "who",
+    "dark",
+    "clothes",
+    "need",
+    "time",
+    "paper"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "030d40b2763c42b5",
+   "title": "Who Needs A Basketball",
+   "sentences": [
+    {
+     "english": "Who needs the basketball?",
+     "gloss": [
+      "BASKETBALL",
+      "NEED",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (BASKETBALL) comes first, followed by the verb (NEED), and the question sign (WHO) is placed at the end."
+   ],
+   "signs": [
+    "basketball",
+    "need",
+    "who"
+   ],
+   "pool": [
+    "basketball",
+    "tell",
+    "orange",
+    "cook",
+    "who",
+    "need"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b5ecb9aae2b43293",
+   "title": "Off to Work Later",
+   "sentences": [
+    {
+     "english": "Later, go to work.",
+     "gloss": [
+      "LATER",
+      "GO",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER is placed first, followed by the verb phrase GO WORK without the English preposition 'to'."
+   ],
+   "signs": [
+    "go",
+    "later",
+    "work"
+   ],
+   "pool": [
+    "go",
+    "dark",
+    "hot",
+    "apple",
+    "need",
+    "later",
+    "no",
+    "work",
+    "orange",
+    "year",
+    "yes",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "bf11c5831f65b7fe",
+   "title": "Who Has Many Clothes",
+   "sentences": [
+    {
+     "english": "Who has many clothes?",
+     "gloss": [
+      "CLOTHES",
+      "MANY",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic CLOTHES and quantity MANY come first, with the question sign WHO placed at the end."
+   ],
+   "signs": [
+    "clothes",
+    "many",
+    "who"
+   ],
+   "pool": [
+    "many",
+    "bird",
+    "yes",
+    "who",
+    "clothes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "606453d2682d6f86",
+   "title": "Mother Eats Later",
+   "sentences": [
+    {
+     "english": "Later, Mother will eat.",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER comes first in ASL, followed by the subject and verb, with no future tense auxiliary word needed."
+   ],
+   "signs": [
+    "eat",
+    "later",
+    "mother"
+   ],
+   "pool": [
+    "mother",
+    "chair",
+    "school",
+    "hearing",
+    "man",
+    "eat",
+    "hot",
+    "time",
+    "later",
+    "color",
+    "birthday",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c12c124c9cedc6d1",
+   "title": "Telling Mother Later",
+   "sentences": [
+    {
+     "english": "Mother needs bed.",
+     "gloss": [
+      "MOTHER",
+      "NEED",
+      "BED"
+     ]
+    },
+    {
+     "english": "Later, who will tell Mother?",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "TELL",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the topic 'MOTHER' first, directly followed by the need.",
+    "The time indicator 'LATER' is placed at the beginning, and the question word 'WHO' shifts to the end of the sentence."
+   ],
+   "signs": [
+    "bed",
+    "later",
+    "mother",
+    "need",
+    "tell",
+    "who"
+   ],
+   "pool": [
+    "many",
+    "basketball",
+    "later",
+    "bed",
+    "who",
+    "hearing",
+    "eat",
+    "dark",
+    "need",
+    "mother",
+    "apple",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d1e1412536142b13",
+   "title": "School Drink Time",
+   "sentences": [
+    {
+     "english": "Time for school drink?",
+     "gloss": [
+      "TIME",
+      "SCHOOL",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign comes first in ASL."
+   ],
+   "signs": [
+    "drink",
+    "school",
+    "time"
+   ],
+   "pool": [
+    "time",
+    "school",
+    "apple",
+    "drink",
+    "clothes",
+    "paper"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "05984c7a8fe30cb6",
+   "title": "Mother Goes To Work",
+   "sentences": [
+    {
+     "english": "Mother works later",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Who goes to school?",
+     "gloss": [
+      "SCHOOL",
+      "GO",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign LATER comes first.",
+    "Question sign WHO comes at the end."
+   ],
+   "signs": [
+    "go",
+    "later",
+    "mother",
+    "school",
+    "who",
+    "work"
+   ],
+   "pool": [
+    "walk",
+    "yes",
+    "bed",
+    "book",
+    "basketball",
+    "who",
+    "go",
+    "later",
+    "mother",
+    "school",
+    "work",
+    "black"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "70d1399d2bac9022",
+   "title": "Hot Day Help",
+   "sentences": [
+    {
+     "english": "Now it is hot.",
+     "gloss": [
+      "NOW",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Mother can help.",
+     "gloss": [
+      "MOTHER",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign NOW comes first in ASL.",
+    "Topic MOTHER comes first, then comment HELP."
+   ],
+   "signs": [
+    "help",
+    "hot",
+    "mother",
+    "now"
+   ],
+   "pool": [
+    "help",
+    "school",
+    "book",
+    "can",
+    "yes",
+    "now",
+    "hot",
+    "color",
+    "mother",
+    "basketball",
+    "paper",
+    "clothes"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "44c28dac40c8ad80",
+   "title": "Cooking And Basketball Friends",
+   "sentences": [
+    {
+     "english": "Cook can eat",
+     "gloss": [
+      "COOK",
+      "CAN",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Year basketball time",
+     "gloss": [
+      "YEAR",
+      "BASKETBALL",
+      "TIME"
+     ]
+    }
+   ],
+   "structure": [
+    "Subject comes before the modal verb and action",
+    "Time sign year comes first followed by topic and time"
+   ],
+   "signs": [
+    "basketball",
+    "can",
+    "cook",
+    "eat",
+    "time",
+    "year"
+   ],
+   "pool": [
+    "chair",
+    "tell",
+    "can",
+    "color",
+    "drink",
+    "eat",
+    "year",
+    "time",
+    "basketball",
+    "cook"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "0dbbbbb4c599d35a",
+   "title": "Man Eats Apple",
+   "sentences": [
+    {
+     "english": "Many dark apples.",
+     "gloss": [
+      "APPLE",
+      "DARK",
+      "MANY"
+     ]
+    },
+    {
+     "english": "Man drinks.",
+     "gloss": [
+      "MAN",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Descriptive adjectives follow the noun in ASL.",
+    "Topic comes first, followed by the action."
+   ],
+   "signs": [
+    "apple",
+    "dark",
+    "drink",
+    "man",
+    "many"
+   ],
+   "pool": [
+    "drink",
+    "man",
+    "apple",
+    "dark",
+    "many"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "0d27cb8f1813b331",
+   "title": "A Strange Black Apple",
+   "sentences": [
+    {
+     "english": "The apple is black.",
+     "gloss": [
+      "APPLE",
+      "BLACK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (APPLE) comes first followed by the description (BLACK), with no sign for 'is'."
+   ],
+   "signs": [
+    "apple",
+    "black"
+   ],
+   "pool": [
+    "help",
+    "black",
+    "drink",
+    "apple",
+    "mother"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "515d86fa39769d2a",
+   "title": "Help With Work",
+   "sentences": [
+    {
+     "english": "The book helps work.",
+     "gloss": [
+      "WORK",
+      "BOOK",
+      "HELP"
+     ]
+    },
+    {
+     "english": "A drink helps, yes.",
+     "gloss": [
+      "DRINK",
+      "HELP",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic 'WORK' is established first before stating that the book helps.",
+    "The affirmative sign 'YES' is placed at the end to confirm the statement."
+   ],
+   "signs": [
+    "book",
+    "drink",
+    "help",
+    "work",
+    "yes"
+   ],
+   "pool": [
+    "dark",
+    "yes",
+    "work",
+    "drink",
+    "book",
+    "help"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f1e6f9812d6606cb",
+   "title": "A Hot Shared Meal",
+   "sentences": [
+    {
+     "english": "The man and bird are hot.",
+     "gloss": [
+      "MAN",
+      "BIRD",
+      "HOT"
+     ]
+    },
+    {
+     "english": "All finished eating.",
+     "gloss": [
+      "ALL",
+      "EAT",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL lists the subjects directly without the conjunction 'and' or the linking verb 'are' before the state 'HOT'.",
+    "The completion sign 'FINISH' follows the verb 'EAT' to show the action has already ended."
+   ],
+   "signs": [
+    "all",
+    "bird",
+    "eat",
+    "finish",
+    "hot",
+    "man"
+   ],
+   "pool": [
+    "hot",
+    "bird",
+    "man",
+    "eat",
+    "finish",
+    "all"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "918dc7ba6a5fe713",
+   "title": "Time for Basketball",
+   "sentences": [
+    {
+     "english": "It is time to go to basketball.",
+     "gloss": [
+      "TIME",
+      "GO",
+      "BASKETBALL"
+     ]
+    },
+    {
+     "english": "The clothes are hot.",
+     "gloss": [
+      "CLOTHES",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept TIME comes first, followed by the action GO and the activity BASKETBALL.",
+    "The topic CLOTHES comes first, followed directly by the comment HOT without a linking verb."
+   ],
+   "signs": [
+    "basketball",
+    "clothes",
+    "go",
+    "hot",
+    "time"
+   ],
+   "pool": [
+    "clothes",
+    "hot",
+    "accident",
+    "can",
+    "basketball",
+    "hearing",
+    "paper",
+    "time",
+    "school",
+    "go",
+    "yes",
+    "birthday"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3a020b0dcd118b09",
+   "title": "Telling The Hearing Man",
+   "sentences": [
+    {
+     "english": "The hearing man needs to eat.",
+     "gloss": [
+      "HEARING",
+      "MAN",
+      "NEED",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Now, who tells?",
+     "gloss": [
+      "NOW",
+      "TELL",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "English requires the article 'the' and infinitive 'to', whereas ASL drops these and places the verbs directly in sequence.",
+    "The time sign NOW is placed at the very beginning and the question sign WHO goes at the end."
+   ],
+   "signs": [
+    "eat",
+    "hearing",
+    "man",
+    "need",
+    "now",
+    "tell",
+    "who"
+   ],
+   "pool": [
+    "now",
+    "man",
+    "eat",
+    "hearing",
+    "need",
+    "tell",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "bbc753ad02c5943f",
+   "title": "Mother Cooks at Home",
+   "sentences": [
+    {
+     "english": "Mother finished cooking.",
+     "gloss": [
+      "MOTHER",
+      "COOK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "There are many apples.",
+     "gloss": [
+      "APPLE",
+      "MANY"
+     ]
+    }
+   ],
+   "structure": [
+    "FINISH follows the verb COOK to show that the action is completed.",
+    "The noun APPLE comes before the quantity MANY, with no linking verb like 'are'."
+   ],
+   "signs": [
+    "apple",
+    "cook",
+    "finish",
+    "many",
+    "mother"
+   ],
+   "pool": [
+    "who",
+    "mother",
+    "many",
+    "cook",
+    "finish",
+    "apple",
+    "chair",
+    "deaf",
+    "yes",
+    "school",
+    "bird",
+    "year"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "23b2f038b90d6813",
+   "title": "Can The Bird Eat",
+   "sentences": [
+    {
+     "english": "In the dark, can the bird eat?",
+     "gloss": [
+      "DARK",
+      "BIRD",
+      "EAT",
+      "CAN"
+     ]
+    },
+    {
+     "english": "The bird finished eating.",
+     "gloss": [
+      "BIRD",
+      "EAT",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The condition/setting (DARK) is placed first, followed by the subject, verb, and the modal (CAN) at the end to ask the question.",
+    "The topic (BIRD) comes first, and the completion marker (FINISH) comes directly after the verb (EAT)."
+   ],
+   "signs": [
+    "bird",
+    "can",
+    "dark",
+    "eat",
+    "finish"
+   ],
+   "pool": [
+    "finish",
+    "can",
+    "dark",
+    "bird",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c218c6c2551a77ce",
+   "title": "Mother Is Not Hearing",
+   "sentences": [
+    {
+     "english": "Mother is not hearing.",
+     "gloss": [
+      "MOTHER",
+      "HEARING",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (MOTHER) is placed first, followed by the description (HEARING) and the negation (NO) at the end, with no linking verb 'is'."
+   ],
+   "signs": [
+    "hearing",
+    "mother",
+    "no"
+   ],
+   "pool": [
+    "later",
+    "chair",
+    "bird",
+    "mother",
+    "time",
+    "no",
+    "hot",
+    "many",
+    "hearing",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0f648cafb00fa5d4",
+   "title": "A Birthday at Home",
+   "sentences": [
+    {
+     "english": "For the birthday, Mother helps.",
+     "gloss": [
+      "BIRTHDAY",
+      "MOTHER",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Many eat and drink.",
+     "gloss": [
+      "MANY",
+      "EAT",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "BIRTHDAY is topicalized at the beginning of the sentence without an English preposition like 'for'.",
+    "The verbs EAT and DRINK follow the subject directly without a connecting word like 'and'."
+   ],
+   "signs": [
+    "birthday",
+    "drink",
+    "eat",
+    "help",
+    "many",
+    "mother"
+   ],
+   "pool": [
+    "mother",
+    "many",
+    "drink",
+    "go",
+    "help",
+    "walk",
+    "black",
+    "no",
+    "birthday",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "e851fbb23a405ae6",
+   "title": "Work Is Finished",
+   "sentences": [
+    {
+     "english": "Work is finished.",
+     "gloss": [
+      "WORK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The completion sign FINISH follows the verb WORK to mark past completion, with no linking verb like 'is'."
+   ],
+   "signs": [
+    "finish",
+    "work"
+   ],
+   "pool": [
+    "yes",
+    "walk",
+    "who",
+    "hearing",
+    "finish",
+    "book",
+    "time",
+    "cook",
+    "work",
+    "black",
+    "eat",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "ec030d01ac9e6412",
+   "title": "Mother at School",
+   "sentences": [
+    {
+     "english": "Mother cooks at school.",
+     "gloss": [
+      "MOTHER",
+      "SCHOOL",
+      "COOK"
+     ]
+    },
+    {
+     "english": "The basketball book, yes!",
+     "gloss": [
+      "BASKETBALL",
+      "BOOK",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The location SCHOOL precedes the verb COOK, with no preposition like 'at'.",
+    "The topic BASKETBALL BOOK comes first, followed directly by the affirmation YES without 'the' or 'is'."
+   ],
+   "signs": [
+    "basketball",
+    "book",
+    "cook",
+    "mother",
+    "school",
+    "yes"
+   ],
+   "pool": [
+    "book",
+    "mother",
+    "yes",
+    "paper",
+    "basketball",
+    "school",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b8ad94a8f1870eb9",
+   "title": "Cooking Can Wait",
+   "sentences": [
+    {
+     "english": "Cook later.",
+     "gloss": [
+      "LATER",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign 'LATER' comes first in ASL, whereas in English 'later' typically follows the verb."
+   ],
+   "signs": [
+    "cook",
+    "later"
+   ],
+   "pool": [
+    "deaf",
+    "chair",
+    "go",
+    "time",
+    "paper",
+    "book",
+    "cook",
+    "later",
+    "no",
+    "dark"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "7928431782eb741f",
+   "title": "Time To Help Out",
+   "sentences": [
+    {
+     "english": "It is time to help.",
+     "gloss": [
+      "TIME",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The time indicator comes first, omitting English filler words like 'it is' and 'to'."
+   ],
+   "signs": [
+    "help",
+    "time"
+   ],
+   "pool": [
+    "clothes",
+    "deaf",
+    "color",
+    "help",
+    "go",
+    "time"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "81fdb5e60ea5544e",
+   "title": "Black Clothes Needed",
+   "sentences": [
+    {
+     "english": "Black clothes are needed.",
+     "gloss": [
+      "CLOTHES",
+      "BLACK",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "The noun (CLOTHES) precedes its adjective (BLACK), followed by the predicate (NEED), with no English linking verb 'are'."
+   ],
+   "signs": [
+    "black",
+    "clothes",
+    "need"
+   ],
+   "pool": [
+    "bird",
+    "bed",
+    "go",
+    "africa",
+    "work",
+    "birthday",
+    "clothes",
+    "orange",
+    "need",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "9a4196af976c479f",
+   "title": "The Black Apple Secret",
+   "sentences": [
+    {
+     "english": "The black apple does not work.",
+     "gloss": [
+      "APPLE",
+      "BLACK",
+      "WORK",
+      "NO"
+     ]
+    },
+    {
+     "english": "Do not tell.",
+     "gloss": [
+      "TELL",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The descriptive sign BLACK follows the noun APPLE, and the negator NO is placed after the verb WORK.",
+    "The negative marker NO appears after the verb TELL to negate the action."
+   ],
+   "signs": [
+    "apple",
+    "black",
+    "no",
+    "tell",
+    "work"
+   ],
+   "pool": [
+    "apple",
+    "black",
+    "tell",
+    "work",
+    "no"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "dc8a0c807c1bf273",
+   "title": "The Needed Black Book",
+   "sentences": [
+    {
+     "english": "The black book is needed.",
+     "gloss": [
+      "BOOK",
+      "BLACK",
+      "NEED"
+     ]
+    },
+    {
+     "english": "Later, tell about work.",
+     "gloss": [
+      "LATER",
+      "WORK",
+      "TELL"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic and description (BOOK BLACK) come first, followed by the need.",
+    "The time sign (LATER) sets the timeframe first, followed by the topic (WORK) and action (TELL)."
+   ],
+   "signs": [
+    "black",
+    "book",
+    "later",
+    "need",
+    "tell",
+    "work"
+   ],
+   "pool": [
+    "dark",
+    "hot",
+    "time",
+    "black",
+    "need",
+    "later",
+    "cook",
+    "work",
+    "book",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "4feb813a2c67156b",
+   "title": "Time To Cook Apples",
+   "sentences": [
+    {
+     "english": "Is it time to eat?",
+     "gloss": [
+      "TIME",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Mother does not cook the apple.",
+     "gloss": [
+      "MOTHER",
+      "APPLE",
+      "COOK",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the time concept first and forms a yes-no question without using auxiliary words like 'is' or 'it'.",
+    "ASL places the object before the verb and puts the negation sign NO at the end."
+   ],
+   "signs": [
+    "apple",
+    "cook",
+    "eat",
+    "mother",
+    "no",
+    "time"
+   ],
+   "pool": [
+    "mother",
+    "time",
+    "cook",
+    "eat",
+    "no",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d333dd2038b8b716",
+   "title": "A Walk in the Dark",
+   "sentences": [
+    {
+     "english": "Mother walks in the dark.",
+     "gloss": [
+      "DARK",
+      "MOTHER",
+      "WALK"
+     ]
+    },
+    {
+     "english": "Later, a book helps.",
+     "gloss": [
+      "LATER",
+      "BOOK",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The environmental condition (DARK) is established first as the topic before the subject and action.",
+    "The time sign (LATER) is placed at the beginning of the sentence before the subject and verb."
+   ],
+   "signs": [
+    "book",
+    "dark",
+    "help",
+    "later",
+    "mother",
+    "walk"
+   ],
+   "pool": [
+    "later",
+    "need",
+    "help",
+    "mother",
+    "walk",
+    "dark",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "9f6795fcbf37ea7c",
+   "title": "Black Chair at Home",
+   "sentences": [
+    {
+     "english": "The chair is black.",
+     "gloss": [
+      "CHAIR",
+      "BLACK"
+     ]
+    },
+    {
+     "english": "Who goes to eat?",
+     "gloss": [
+      "GO",
+      "EAT",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The noun CHAIR comes first, followed by the description BLACK, with no linking verb.",
+    "The question sign WHO goes at the end of the sentence."
+   ],
+   "signs": [
+    "black",
+    "chair",
+    "eat",
+    "go",
+    "who"
+   ],
+   "pool": [
+    "go",
+    "chair",
+    "basketball",
+    "eat",
+    "black",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "02f053fd6e9248d5",
+   "title": "Dark Clothes Are Hot",
+   "sentences": [
+    {
+     "english": "Dark clothes are hot.",
+     "gloss": [
+      "CLOTHES",
+      "DARK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "The book tells yes.",
+     "gloss": [
+      "BOOK",
+      "TELL",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The noun comes first as the topic before the descriptor, and the linking verb 'are' is omitted.",
+    "The subject is directly followed by the verb and statement without auxiliary words."
+   ],
+   "signs": [
+    "book",
+    "clothes",
+    "dark",
+    "hot",
+    "tell",
+    "yes"
+   ],
+   "pool": [
+    "dark",
+    "clothes",
+    "book",
+    "hot",
+    "tell",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d51383db8a1d1583",
+   "title": "Mother Goes to Work",
+   "sentences": [
+    {
+     "english": "Mother goes to work.",
+     "gloss": [
+      "MOTHER",
+      "GO",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "English adds the preposition 'to', which is omitted in ASL."
+   ],
+   "signs": [
+    "go",
+    "mother",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "africa",
+    "chair",
+    "go",
+    "mother"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "e91b9fcb3d742c97",
+   "title": "The Man Does Not Help",
+   "sentences": [
+    {
+     "english": "The man does not help.",
+     "gloss": [
+      "MAN",
+      "HELP",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the subject first, followed by the action, with the negation sign NO placed at the end."
+   ],
+   "signs": [
+    "help",
+    "man",
+    "no"
+   ],
+   "pool": [
+    "help",
+    "tell",
+    "man",
+    "dark",
+    "no"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "74dc88df43f462ba",
+   "title": "A Year at Work",
+   "sentences": [
+    {
+     "english": "All the hearing work.",
+     "gloss": [
+      "HEARING",
+      "ALL",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Whose birthday is this year?",
+     "gloss": [
+      "YEAR",
+      "BIRTHDAY",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The quantifier ALL follows the subject noun HEARING, and ASL omits the article 'the'.",
+    "The time concept YEAR comes first, the verb 'is' is omitted, and the question sign WHO is placed at the end."
+   ],
+   "signs": [
+    "all",
+    "birthday",
+    "hearing",
+    "who",
+    "work",
+    "year"
+   ],
+   "pool": [
+    "hearing",
+    "all",
+    "who",
+    "work",
+    "birthday",
+    "year"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5a5d3ce80877e22f",
+   "title": "Walking to the Chair",
+   "sentences": [
+    {
+     "english": "Mother walks to the chair.",
+     "gloss": [
+      "MOTHER",
+      "WALK",
+      "CHAIR"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the preposition 'to' and the article 'the'."
+   ],
+   "signs": [
+    "chair",
+    "mother",
+    "walk"
+   ],
+   "pool": [
+    "hot",
+    "all",
+    "mother",
+    "walk",
+    "chair"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "76290b1599e4d043",
+   "title": "The Deaf Bird Eats",
+   "sentences": [
+    {
+     "english": "Deaf bird eats.",
+     "gloss": [
+      "DEAF",
+      "BIRD",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic (deaf bird) comes first, followed by the action comment (eats)."
+   ],
+   "signs": [
+    "bird",
+    "deaf",
+    "eat"
+   ],
+   "pool": [
+    "eat",
+    "year",
+    "deaf",
+    "walk",
+    "who",
+    "bird"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "6be34a54250657ee",
+   "title": "Mother Works",
+   "sentences": [
+    {
+     "english": "Mother works.",
+     "gloss": [
+      "MOTHER",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic first, then the comment about it."
+   ],
+   "signs": [
+    "mother",
+    "work"
+   ],
+   "pool": [
+    "yes",
+    "apple",
+    "birthday",
+    "hearing",
+    "mother",
+    "tell",
+    "work",
+    "help"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "94ce93b210fe8d41",
+   "title": "Mother Apple Surprise",
+   "sentences": [
+    {
+     "english": "Later, mother tells no.",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "TELL",
+      "NO"
+     ]
+    },
+    {
+     "english": "Yes, apple year.",
+     "gloss": [
+      "YES",
+      "APPLE",
+      "YEAR"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign LATER comes first.",
+    "Affirmation YES and noun APPLE precede the time reference YEAR."
+   ],
+   "signs": [
+    "apple",
+    "later",
+    "mother",
+    "no",
+    "tell",
+    "year",
+    "yes"
+   ],
+   "pool": [
+    "no",
+    "mother",
+    "later",
+    "year",
+    "yes",
+    "tell",
+    "apple"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "d87c7f9ee8445b94",
+   "title": "Hot Day At School",
+   "sentences": [
+    {
+     "english": "School is hot.",
+     "gloss": [
+      "SCHOOL",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Deaf bird helps.",
+     "gloss": [
+      "DEAF",
+      "BIRD",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic SCHOOL comes first, then comment HOT.",
+    "Subject DEAF BIRD comes first, then verb HELP."
+   ],
+   "signs": [
+    "bird",
+    "deaf",
+    "help",
+    "hot",
+    "school"
+   ],
+   "pool": [
+    "bed",
+    "tell",
+    "bird",
+    "school",
+    "work",
+    "hot",
+    "deaf",
+    "color",
+    "apple",
+    "help"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "7a50319a7ed7cc98",
+   "title": "Who Will Tell Later",
+   "sentences": [
+    {
+     "english": "Who will tell later?",
+     "gloss": [
+      "LATER",
+      "TELL",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER comes first, followed by the verb TELL, with the question sign WHO placed at the end."
+   ],
+   "signs": [
+    "later",
+    "tell",
+    "who"
+   ],
+   "pool": [
+    "later",
+    "who",
+    "many",
+    "school",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f67c4b052b9808cd",
+   "title": "The Paper Is Finished",
+   "sentences": [
+    {
+     "english": "The paper is all finished.",
+     "gloss": [
+      "PAPER",
+      "ALL",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic ('PAPER') comes first, followed by the quantifier ('ALL') and the completion marker ('FINISH')."
+   ],
+   "signs": [
+    "all",
+    "finish",
+    "paper"
+   ],
+   "pool": [
+    "paper",
+    "finish",
+    "all",
+    "man",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "7c9aa5dfd8c1659d",
+   "title": "Finished Right Now",
+   "sentences": [
+    {
+     "english": "Is the man finished now?",
+     "gloss": [
+      "NOW",
+      "MAN",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the topic MAN and predicate FINISH, with no helping verb like 'is'."
+   ],
+   "signs": [
+    "finish",
+    "man",
+    "now"
+   ],
+   "pool": [
+    "now",
+    "later",
+    "can",
+    "black",
+    "many",
+    "finish",
+    "paper",
+    "africa",
+    "apple",
+    "man"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "6bfd4576e1d2263c",
+   "title": "School Paper Question",
+   "sentences": [
+    {
+     "english": "Go to school now.",
+     "gloss": [
+      "NOW",
+      "GO",
+      "SCHOOL"
+     ]
+    },
+    {
+     "english": "Is paper needed, yes?",
+     "gloss": [
+      "PAPER",
+      "NEED",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW is placed at the start of the sentence, whereas English often puts 'now' at the end.",
+    "The topic PAPER comes first before the verb NEED, followed by YES as a question tag."
+   ],
+   "signs": [
+    "go",
+    "need",
+    "now",
+    "paper",
+    "school",
+    "yes"
+   ],
+   "pool": [
+    "africa",
+    "school",
+    "dark",
+    "need",
+    "paper",
+    "now",
+    "later",
+    "go",
+    "yes",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a6cb24b83323220b",
+   "title": "Year End Celebration",
+   "sentences": [
+    {
+     "english": "The year is finished.",
+     "gloss": [
+      "YEAR",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "It is time to eat and drink.",
+     "gloss": [
+      "TIME",
+      "EAT",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic 'YEAR' comes first followed by 'FINISH' to show completion, omitting the linking verb 'is'.",
+    "The time indicator 'TIME' is placed at the beginning, followed directly by the actions without 'it is' or 'and'."
+   ],
+   "signs": [
+    "drink",
+    "eat",
+    "finish",
+    "time",
+    "year"
+   ],
+   "pool": [
+    "time",
+    "finish",
+    "eat",
+    "drink",
+    "year",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c3bf20295db8a6bf",
+   "title": "Deaf Cook at Work",
+   "sentences": [
+    {
+     "english": "The Deaf person goes to work.",
+     "gloss": [
+      "DEAF",
+      "GO",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Help cook the apple.",
+     "gloss": [
+      "APPLE",
+      "HELP",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "English adds 'the' and 'to', while ASL states the subject and action directly without filler words.",
+    "ASL places the object (APPLE) first as the topic before the request to help cook."
+   ],
+   "signs": [
+    "apple",
+    "cook",
+    "deaf",
+    "go",
+    "help",
+    "work"
+   ],
+   "pool": [
+    "cook",
+    "help",
+    "go",
+    "work",
+    "deaf",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "1a89ecfc469f0e0e",
+   "title": "A School Drink Surprise",
+   "sentences": [
+    {
+     "english": "Go to school.",
+     "gloss": [
+      "SCHOOL",
+      "GO"
+     ]
+    },
+    {
+     "english": "Many tell to drink.",
+     "gloss": [
+      "MANY",
+      "TELL",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "The destination topic (SCHOOL) is placed before the movement verb (GO), omitting the English preposition 'to'.",
+    "The subject (MANY) precedes the verbs (TELL DRINK) without an English infinitive marker 'to'."
+   ],
+   "signs": [
+    "drink",
+    "go",
+    "many",
+    "school",
+    "tell"
+   ],
+   "pool": [
+    "drink",
+    "school",
+    "many",
+    "go",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "76b3f6299f6045b0",
+   "title": "Time to Go",
+   "sentences": [
+    {
+     "english": "It is time to go.",
+     "gloss": [
+      "TIME",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the time topic first and omits English helper words like 'it is' and 'to'."
+   ],
+   "signs": [
+    "go",
+    "time"
+   ],
+   "pool": [
+    "many",
+    "time",
+    "tell",
+    "deaf",
+    "who",
+    "drink",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "1d9f39f71c855c0c",
+   "title": "Who Already Told",
+   "sentences": [
+    {
+     "english": "Who already told?",
+     "gloss": [
+      "TELL",
+      "FINISH",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The verb TELL comes first, followed by the completive marker FINISH, with the question word WHO placed at the end."
+   ],
+   "signs": [
+    "finish",
+    "tell",
+    "who"
+   ],
+   "pool": [
+    "tell",
+    "finish",
+    "chair",
+    "year",
+    "who",
+    "all"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "828da70bb5cd5398",
+   "title": "School Work at Home",
+   "sentences": [
+    {
+     "english": "Work on the school book.",
+     "gloss": [
+      "SCHOOL",
+      "BOOK",
+      "WORK"
+     ]
+    },
+    {
+     "english": "It is time to eat.",
+     "gloss": [
+      "TIME",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (SCHOOL BOOK) precedes the action (WORK), omitting English prepositions.",
+    "The time sign (TIME) comes first, omitting filler words like 'it is' and 'to'."
+   ],
+   "signs": [
+    "book",
+    "eat",
+    "school",
+    "time",
+    "work"
+   ],
+   "pool": [
+    "eat",
+    "work",
+    "time",
+    "school",
+    "tell",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "264fef1318ccabb6",
+   "title": "A Man Needs Clothes",
+   "sentences": [
+    {
+     "english": "The man needs clothes.",
+     "gloss": [
+      "MAN",
+      "NEED",
+      "CLOTHES"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the subject and action directly without using the article 'the'."
+   ],
+   "signs": [
+    "clothes",
+    "man",
+    "need"
+   ],
+   "pool": [
+    "year",
+    "color",
+    "man",
+    "clothes",
+    "black",
+    "need"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f32342b96b6a7251",
+   "title": "Mother Drinks Later",
+   "sentences": [
+    {
+     "english": "Later, Mother will drink.",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER is placed at the very beginning of the sentence before the subject and verb."
+   ],
+   "signs": [
+    "drink",
+    "later",
+    "mother"
+   ],
+   "pool": [
+    "later",
+    "drink",
+    "many",
+    "hot",
+    "orange",
+    "mother",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "06cb76c0284a5d99",
+   "title": "Who Can Help Mother",
+   "sentences": [
+    {
+     "english": "Who can help Mother?",
+     "gloss": [
+      "MOTHER",
+      "HELP",
+      "WHO"
+     ]
+    },
+    {
+     "english": "The Deaf man can help.",
+     "gloss": [
+      "DEAF",
+      "MAN",
+      "HELP",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The question word WHO is placed at the end of the sentence rather than at the beginning.",
+    "The modal CAN is placed at the end of the sentence to affirm capability."
+   ],
+   "signs": [
+    "can",
+    "deaf",
+    "help",
+    "man",
+    "mother",
+    "who"
+   ],
+   "pool": [
+    "who",
+    "black",
+    "work",
+    "yes",
+    "book",
+    "can",
+    "help",
+    "mother",
+    "deaf",
+    "man"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d107ef064ebbb757",
+   "title": "No Basketball Later",
+   "sentences": [
+    {
+     "english": "The man works at school.",
+     "gloss": [
+      "MAN",
+      "SCHOOL",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Later, no basketball.",
+     "gloss": [
+      "LATER",
+      "BASKETBALL",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The subject and location come before the verb, omitting the preposition 'at'.",
+    "The time sign 'LATER' is placed at the start, and negation 'NO' appears at the end."
+   ],
+   "signs": [
+    "basketball",
+    "later",
+    "man",
+    "no",
+    "school",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "school",
+    "all",
+    "year",
+    "no",
+    "africa",
+    "man",
+    "clothes",
+    "basketball",
+    "later"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8b36fc247dbe719b",
+   "title": "Need a Drink Now",
+   "sentences": [
+    {
+     "english": "Need a drink now.",
+     "gloss": [
+      "NOW",
+      "DRINK",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "The time marker NOW comes first, followed by the topic DRINK and the need."
+   ],
+   "signs": [
+    "drink",
+    "need",
+    "now"
+   ],
+   "pool": [
+    "color",
+    "drink",
+    "now",
+    "need",
+    "basketball",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "935ed4c26905ed59",
+   "title": "Mother Finished Walking",
+   "sentences": [
+    {
+     "english": "Mother finished walking.",
+     "gloss": [
+      "MOTHER",
+      "WALK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the completion marker FINISH follows the verb WALK, unlike English where 'finished' precedes the verb."
+   ],
+   "signs": [
+    "finish",
+    "mother",
+    "walk"
+   ],
+   "pool": [
+    "many",
+    "walk",
+    "mother",
+    "hot",
+    "school",
+    "apple",
+    "finish"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "67546340c8196bf4",
+   "title": "Hot Copier Paper",
+   "sentences": [
+    {
+     "english": "The paper is hot.",
+     "gloss": [
+      "PAPER",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places the topic (PAPER) first, followed directly by the description (HOT) with no linking verb 'is'."
+   ],
+   "signs": [
+    "hot",
+    "paper"
+   ],
+   "pool": [
+    "no",
+    "color",
+    "yes",
+    "paper",
+    "hot",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "1f48291da94c24ea",
+   "title": "Cooking Finished And Hot",
+   "sentences": [
+    {
+     "english": "The cooking is finished and hot.",
+     "gloss": [
+      "COOK",
+      "FINISH",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the completion sign FINISH immediately follows the verb COOK, and HOT is added without linking words like 'is' or 'and'."
+   ],
+   "signs": [
+    "cook",
+    "finish",
+    "hot"
+   ],
+   "pool": [
+    "cook",
+    "yes",
+    "time",
+    "finish",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f210c1718bbf68ee",
+   "title": "Time to Eat",
+   "sentences": [
+    {
+     "english": "Who needs to eat now?",
+     "gloss": [
+      "NOW",
+      "EAT",
+      "NEED",
+      "WHO"
+     ]
+    },
+    {
+     "english": "Eating is not needed.",
+     "gloss": [
+      "EAT",
+      "NEED",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first and the question sign WHO goes at the end.",
+    "The topic EAT comes first, followed by NEED, with NO placed at the end to negate the sentence."
+   ],
+   "signs": [
+    "eat",
+    "need",
+    "no",
+    "now",
+    "who"
+   ],
+   "pool": [
+    "clothes",
+    "who",
+    "need",
+    "now",
+    "yes",
+    "eat",
+    "no"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d7c960a3bde6935f",
+   "title": "Time for a Walk",
+   "sentences": [
+    {
+     "english": "The work is all finished.",
+     "gloss": [
+      "WORK",
+      "ALL",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "It is time to walk.",
+     "gloss": [
+      "TIME",
+      "WALK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (WORK) is placed first with the completion marker (FINISH) at the end, omitting the English helping verb 'is'.",
+    "The time concept (TIME) leads the sentence before the action (WALK), omitting dummy pronouns and infinitives like 'it is' and 'to'."
+   ],
+   "signs": [
+    "all",
+    "finish",
+    "time",
+    "walk",
+    "work"
+   ],
+   "pool": [
+    "accident",
+    "walk",
+    "basketball",
+    "finish",
+    "time",
+    "book",
+    "all",
+    "work",
+    "chair",
+    "clothes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "399156687a0d45bc",
+   "title": "Time to Help Africa",
+   "sentences": [
+    {
+     "english": "It is time to help Africa.",
+     "gloss": [
+      "TIME",
+      "AFRICA",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Tell them yes.",
+     "gloss": [
+      "TELL",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign TIME comes first, followed by the topic AFRICA and the action HELP, omitting 'it is' and 'to'.",
+    "The verb TELL directly precedes the message YES without English pronouns or helper words."
+   ],
+   "signs": [
+    "africa",
+    "help",
+    "tell",
+    "time",
+    "yes"
+   ],
+   "pool": [
+    "africa",
+    "tell",
+    "help",
+    "time",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d140bf47a64ff697",
+   "title": "Deaf Mother Cooks and Works",
+   "sentences": [
+    {
+     "english": "The deaf mother cooks.",
+     "gloss": [
+      "DEAF",
+      "MOTHER",
+      "COOK"
+     ]
+    },
+    {
+     "english": "Mother goes to work.",
+     "gloss": [
+      "MOTHER",
+      "GO",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the English article 'the' and the third-person verb ending '-s'.",
+    "ASL chains the verbs directly without the preposition 'to' or tense inflections."
+   ],
+   "signs": [
+    "cook",
+    "deaf",
+    "go",
+    "mother",
+    "work"
+   ],
+   "pool": [
+    "cook",
+    "deaf",
+    "mother",
+    "bird",
+    "work",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a3180f3bc47ac8ff",
+   "title": "Who Is Cooking?",
+   "sentences": [
+    {
+     "english": "Who is cooking?",
+     "gloss": [
+      "COOK",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The question sign WHO moves to the end of the sentence in ASL, rather than starting it as in English."
+   ],
+   "signs": [
+    "cook",
+    "who"
+   ],
+   "pool": [
+    "basketball",
+    "hearing",
+    "who",
+    "cook",
+    "book",
+    "no",
+    "all",
+    "mother",
+    "man",
+    "birthday",
+    "apple",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "00c9bc55b7aef750",
+   "title": "Mother Goes Later",
+   "sentences": [
+    {
+     "english": "Mother will go later.",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER comes first in ASL, and ASL does not use a future tense word like 'will'."
+   ],
+   "signs": [
+    "go",
+    "later",
+    "mother"
+   ],
+   "pool": [
+    "who",
+    "apple",
+    "bed",
+    "accident",
+    "walk",
+    "deaf",
+    "mother",
+    "can",
+    "hearing",
+    "later",
+    "color",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "54b821295c54b11c",
+   "title": "A Hot Drink",
+   "sentences": [
+    {
+     "english": "The drink is hot.",
+     "gloss": [
+      "DRINK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Who needs help?",
+     "gloss": [
+      "NEED",
+      "HELP",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL uses topic-comment structure, placing the noun first without the linking verb 'is'.",
+    "The question sign WHO is placed at the end of the sentence."
+   ],
+   "signs": [
+    "drink",
+    "help",
+    "hot",
+    "need",
+    "who"
+   ],
+   "pool": [
+    "hot",
+    "tell",
+    "need",
+    "help",
+    "no",
+    "who",
+    "drink",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b4e388a43e3c11ac",
+   "title": "The Dark Orange Book",
+   "sentences": [
+    {
+     "english": "The orange book is dark.",
+     "gloss": [
+      "BOOK",
+      "ORANGE",
+      "DARK"
+     ]
+    },
+    {
+     "english": "Cook later.",
+     "gloss": [
+      "LATER",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic 'BOOK' comes first, followed by its descriptions, omitting the English verb 'is'.",
+    "The time indicator 'LATER' is placed before the action 'COOK'."
+   ],
+   "signs": [
+    "book",
+    "cook",
+    "dark",
+    "later",
+    "orange"
+   ],
+   "pool": [
+    "dark",
+    "book",
+    "cook",
+    "orange",
+    "later"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "cb09fd171ffc5507",
+   "title": "Dark Color At Work",
+   "sentences": [
+    {
+     "english": "The color is dark now.",
+     "gloss": [
+      "NOW",
+      "COLOR",
+      "DARK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the topic COLOR and description DARK, omitting English words like 'the' and 'is'."
+   ],
+   "signs": [
+    "color",
+    "dark",
+    "now"
+   ],
+   "pool": [
+    "dark",
+    "now",
+    "color",
+    "eat",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a6d593bf8e15e454",
+   "title": "Thirsty Black Birds",
+   "sentences": [
+    {
+     "english": "Many black birds finished drinking.",
+     "gloss": [
+      "BIRD",
+      "BLACK",
+      "MANY",
+      "DRINK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Who drank?",
+     "gloss": [
+      "DRINK",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The noun BIRD comes before its description BLACK and quantity MANY, and the completion sign FINISH follows the verb DRINK.",
+    "The question word WHO is placed at the end of the sentence rather than at the beginning."
+   ],
+   "signs": [
+    "bird",
+    "black",
+    "drink",
+    "finish",
+    "many",
+    "who"
+   ],
+   "pool": [
+    "black",
+    "many",
+    "bird",
+    "drink",
+    "finish",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5505ebc58dca8256",
+   "title": "Mother Goes Right Now",
+   "sentences": [
+    {
+     "english": "Now Mother is going.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "GO"
+     ]
+    },
+    {
+     "english": "Who needs the basketball?",
+     "gloss": [
+      "BASKETBALL",
+      "NEED",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time indicator NOW comes first in the sentence.",
+    "The question word WHO goes at the very end of the sentence."
+   ],
+   "signs": [
+    "basketball",
+    "go",
+    "mother",
+    "need",
+    "now",
+    "who"
+   ],
+   "pool": [
+    "now",
+    "accident",
+    "man",
+    "need",
+    "color",
+    "basketball",
+    "who",
+    "mother",
+    "go",
+    "many"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "dceb90de20931bd4",
+   "title": "Only The Drink Stays",
+   "sentences": [
+    {
+     "english": "The papers and books all go.",
+     "gloss": [
+      "PAPER",
+      "BOOK",
+      "ALL",
+      "GO"
+     ]
+    },
+    {
+     "english": "The drink does not go.",
+     "gloss": [
+      "DRINK",
+      "GO",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topics 'PAPER BOOK' are stated first, followed by the quantifier 'ALL' and the action 'GO'.",
+    "The negation 'NO' is placed at the very end of the sentence to negate the verb 'GO'."
+   ],
+   "signs": [
+    "all",
+    "book",
+    "drink",
+    "go",
+    "no",
+    "paper"
+   ],
+   "pool": [
+    "paper",
+    "no",
+    "all",
+    "drink",
+    "book",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "69fef935c8feb80c",
+   "title": "Morning Before Work",
+   "sentences": [
+    {
+     "english": "Eat and go to work.",
+     "gloss": [
+      "EAT",
+      "GO",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL connects the sequence of actions directly without conjunctions like 'and' or prepositions like 'to'."
+   ],
+   "signs": [
+    "eat",
+    "go",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "orange",
+    "go",
+    "help",
+    "black",
+    "yes",
+    "eat",
+    "basketball",
+    "deaf",
+    "walk",
+    "drink",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8360746aaff7f849",
+   "title": "Paper for School",
+   "sentences": [
+    {
+     "english": "Who needs paper?",
+     "gloss": [
+      "PAPER",
+      "NEED",
+      "WHO"
+     ]
+    },
+    {
+     "english": "The Deaf school needs all.",
+     "gloss": [
+      "DEAF",
+      "SCHOOL",
+      "NEED",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The question sign WHO is placed at the end of the sentence rather than at the beginning.",
+    "The topic DEAF SCHOOL comes first, followed by the verb and the quantifier at the end."
+   ],
+   "signs": [
+    "all",
+    "deaf",
+    "need",
+    "paper",
+    "school",
+    "who"
+   ],
+   "pool": [
+    "deaf",
+    "all",
+    "need",
+    "school",
+    "who",
+    "no",
+    "yes",
+    "paper"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "ff13d482be0e64c4",
+   "title": "A Bird Walks Later",
+   "sentences": [
+    {
+     "english": "Later, the bird walks.",
+     "gloss": [
+      "LATER",
+      "BIRD",
+      "WALK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign (LATER) comes first, followed by the topic (BIRD) and the action (WALK), with no word for 'the'."
+   ],
+   "signs": [
+    "bird",
+    "later",
+    "walk"
+   ],
+   "pool": [
+    "accident",
+    "later",
+    "color",
+    "time",
+    "walk",
+    "black",
+    "bird",
+    "bed"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "de337b46b097c948",
+   "title": "The Orange Basketball",
+   "sentences": [
+    {
+     "english": "The basketball is orange and black.",
+     "gloss": [
+      "BASKETBALL",
+      "ORANGE",
+      "BLACK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic BASKETBALL comes first, omitting the English linking verb 'is' and conjunction 'and'."
+   ],
+   "signs": [
+    "basketball",
+    "black",
+    "orange"
+   ],
+   "pool": [
+    "man",
+    "black",
+    "drink",
+    "basketball",
+    "orange"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "7a9502aeaa69d388",
+   "title": "Birthday Cooking at Home",
+   "sentences": [
+    {
+     "english": "Help with birthday cooking.",
+     "gloss": [
+      "BIRTHDAY",
+      "COOK",
+      "HELP"
+     ]
+    },
+    {
+     "english": "The cooking is not black.",
+     "gloss": [
+      "COOK",
+      "BLACK",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (birthday cooking) comes first, followed by the verb (help).",
+    "The negation sign NO is placed at the end of the sentence to negate the description."
+   ],
+   "signs": [
+    "birthday",
+    "black",
+    "cook",
+    "help",
+    "no"
+   ],
+   "pool": [
+    "help",
+    "no",
+    "birthday",
+    "black",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "60e4746ee52794f2",
+   "title": "Mother Needs A Chair",
+   "sentences": [
+    {
+     "english": "Mother needs a chair.",
+     "gloss": [
+      "MOTHER",
+      "NEED",
+      "CHAIR"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the article 'a' and uses the base verb NEED without third-person inflection."
+   ],
+   "signs": [
+    "chair",
+    "mother",
+    "need"
+   ],
+   "pool": [
+    "year",
+    "can",
+    "yes",
+    "time",
+    "chair",
+    "hot",
+    "school",
+    "need",
+    "basketball",
+    "go",
+    "finish",
+    "mother"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3da1dde8825a34ce",
+   "title": "School Work Is Finished",
+   "sentences": [
+    {
+     "english": "School work is finished.",
+     "gloss": [
+      "SCHOOL",
+      "WORK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "It is time to cook.",
+     "gloss": [
+      "TIME",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (SCHOOL WORK) comes first, followed by the completion marker (FINISH), omitting 'is'.",
+    "The time sign (TIME) comes before the action (COOK), omitting English words like 'it is' and 'to'."
+   ],
+   "signs": [
+    "cook",
+    "finish",
+    "school",
+    "time",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "hearing",
+    "time",
+    "school",
+    "black",
+    "paper",
+    "hot",
+    "finish",
+    "no",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "074e053c1c8f1671",
+   "title": "A Birthday Night Out",
+   "sentences": [
+    {
+     "english": "Go for a birthday drink.",
+     "gloss": [
+      "BIRTHDAY",
+      "DRINK",
+      "GO"
+     ]
+    },
+    {
+     "english": "It is dark, bed is needed.",
+     "gloss": [
+      "DARK",
+      "BED",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "The event topic (BIRTHDAY DRINK) is established before the verb (GO), dropping the English preposition 'for'.",
+    "The condition (DARK) and topic (BED) come first before the requirement (NEED), omitting the English dummy pronoun 'it' and linking verbs."
+   ],
+   "signs": [
+    "bed",
+    "birthday",
+    "dark",
+    "drink",
+    "go",
+    "need"
+   ],
+   "pool": [
+    "drink",
+    "need",
+    "go",
+    "dark",
+    "bed",
+    "birthday"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f20325651e64380a",
+   "title": "Mother at Deaf School",
+   "sentences": [
+    {
+     "english": "Is Mother working now?",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Mother works at the Deaf school.",
+     "gloss": [
+      "MOTHER",
+      "DEAF",
+      "SCHOOL",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, and the question is formed directly without an auxiliary verb like 'is'.",
+    "The location DEAF SCHOOL comes before the verb WORK, with no preposition like 'at'."
+   ],
+   "signs": [
+    "deaf",
+    "mother",
+    "now",
+    "school",
+    "work"
+   ],
+   "pool": [
+    "apple",
+    "school",
+    "work",
+    "year",
+    "black",
+    "mother",
+    "now",
+    "no",
+    "many",
+    "deaf",
+    "hearing",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "cfedc97455b884a6",
+   "title": "Drink Time at Home",
+   "sentences": [
+    {
+     "english": "The hearing person drinks.",
+     "gloss": [
+      "HEARING",
+      "DRINK"
+     ]
+    },
+    {
+     "english": "Later, the deaf person drinks.",
+     "gloss": [
+      "LATER",
+      "DEAF",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the English article 'the' before the subject.",
+    "The time sign LATER comes first before the subject and verb, and 'the' is omitted."
+   ],
+   "signs": [
+    "deaf",
+    "drink",
+    "hearing",
+    "later"
+   ],
+   "pool": [
+    "time",
+    "hearing",
+    "later",
+    "drink",
+    "deaf"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d4cc45ae4aca9e59",
+   "title": "Working in the Dark",
+   "sentences": [
+    {
+     "english": "Who works in dark clothes?",
+     "gloss": [
+      "CLOTHES",
+      "DARK",
+      "WORK",
+      "WHO"
+     ]
+    },
+    {
+     "english": "The Deaf person works.",
+     "gloss": [
+      "DEAF",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "The noun CLOTHES comes before its descriptor DARK, and the question word WHO is placed at the very end.",
+    "English requires 'the' and 'person', but ASL directly pairs the topic DEAF with the action WORK."
+   ],
+   "signs": [
+    "clothes",
+    "dark",
+    "deaf",
+    "who",
+    "work"
+   ],
+   "pool": [
+    "dark",
+    "clothes",
+    "work",
+    "who",
+    "deaf"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8d5a5f72bc8cdd75",
+   "title": "Can Mother Help",
+   "sentences": [
+    {
+     "english": "Can Mother help?",
+     "gloss": [
+      "MOTHER",
+      "HELP",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (MOTHER) comes first, and the modal verb (CAN) is placed at the end to form a question."
+   ],
+   "signs": [
+    "can",
+    "help",
+    "mother"
+   ],
+   "pool": [
+    "no",
+    "all",
+    "orange",
+    "mother",
+    "finish",
+    "can",
+    "hot",
+    "help",
+    "tell",
+    "school",
+    "time",
+    "hearing"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0d11e3680b774217",
+   "title": "Helping After Eating",
+   "sentences": [
+    {
+     "english": "Now eating is finished.",
+     "gloss": [
+      "NOW",
+      "EAT",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Many help.",
+     "gloss": [
+      "MANY",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the action EAT and the completion marker FINISH.",
+    "The subject MANY is placed directly before the action HELP."
+   ],
+   "signs": [
+    "eat",
+    "finish",
+    "help",
+    "many",
+    "now"
+   ],
+   "pool": [
+    "help",
+    "eat",
+    "finish",
+    "many",
+    "now"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "4f54d132a24ad835",
+   "title": "Mother's Birthday Drinks",
+   "sentences": [
+    {
+     "english": "For the birthday, Mother needs drinks.",
+     "gloss": [
+      "BIRTHDAY",
+      "MOTHER",
+      "NEED",
+      "DRINK"
+     ]
+    },
+    {
+     "english": "The drinks are all finished.",
+     "gloss": [
+      "DRINK",
+      "FINISH",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The event topic BIRTHDAY comes first, followed by the subject, verb, and object without English prepositions.",
+    "The topic DRINK is placed first, followed by the completion marker FINISH and the quantifier ALL."
+   ],
+   "signs": [
+    "all",
+    "birthday",
+    "drink",
+    "finish",
+    "mother",
+    "need"
+   ],
+   "pool": [
+    "color",
+    "birthday",
+    "drink",
+    "all",
+    "need",
+    "mother",
+    "finish"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b25007698160815b",
+   "title": "Many Birds Eat",
+   "sentences": [
+    {
+     "english": "Many birds eat.",
+     "gloss": [
+      "BIRD",
+      "MANY",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the noun (BIRD) is stated first as the topic, followed by the quantity (MANY) and the verb (EAT), whereas English places the quantifier before the noun."
+   ],
+   "signs": [
+    "bird",
+    "eat",
+    "many"
+   ],
+   "pool": [
+    "many",
+    "eat",
+    "bird",
+    "apple",
+    "orange"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8625e2667b2e697e",
+   "title": "Time to Eat",
+   "sentences": [
+    {
+     "english": "It is time to eat.",
+     "gloss": [
+      "TIME",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places the time concept first and omits dummy words like 'it is' and 'to'."
+   ],
+   "signs": [
+    "eat",
+    "time"
+   ],
+   "pool": [
+    "eat",
+    "time",
+    "deaf",
+    "work",
+    "school",
+    "walk",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "eeec677c424d0eda",
+   "title": "Time to Eat",
+   "sentences": [
+    {
+     "english": "Go eat now.",
+     "gloss": [
+      "NOW",
+      "GO",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time marker NOW comes at the beginning in ASL, whereas in English 'now' typically appears at the end."
+   ],
+   "signs": [
+    "eat",
+    "go",
+    "now"
+   ],
+   "pool": [
+    "now",
+    "black",
+    "go",
+    "tell",
+    "bird",
+    "apple",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "1423d8a6edbde40f",
+   "title": "Time For Basketball",
+   "sentences": [
+    {
+     "english": "Now is basketball time.",
+     "gloss": [
+      "NOW",
+      "TIME",
+      "BASKETBALL"
+     ]
+    },
+    {
+     "english": "Yes, walk!",
+     "gloss": [
+      "YES",
+      "WALK"
+     ]
+    }
+   ],
+   "structure": [
+    "Time signs ('NOW' and 'TIME') are placed at the start of the sentence, and the English linking verb 'is' is omitted.",
+    "ASL does not require an auxiliary verb or subject pronoun, pairing the affirmative sign directly with the action."
+   ],
+   "signs": [
+    "basketball",
+    "now",
+    "time",
+    "walk",
+    "yes"
+   ],
+   "pool": [
+    "time",
+    "yes",
+    "walk",
+    "basketball",
+    "now",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "939685f6cd41dbae",
+   "title": "Apple Time At School",
+   "sentences": [
+    {
+     "english": "The man is at school.",
+     "gloss": [
+      "MAN",
+      "SCHOOL"
+     ]
+    },
+    {
+     "english": "It is apple time.",
+     "gloss": [
+      "TIME",
+      "APPLE"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the topic MAN first and omits the linking words 'is at' before the location SCHOOL.",
+    "The time sign TIME comes first in ASL, whereas in English 'time' comes after 'apple'."
+   ],
+   "signs": [
+    "apple",
+    "man",
+    "school",
+    "time"
+   ],
+   "pool": [
+    "apple",
+    "bird",
+    "time",
+    "school",
+    "bed",
+    "man",
+    "year"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "07bcf93d24f7638a",
+   "title": "A Bird At School",
+   "sentences": [
+    {
+     "english": "Now, the bird is at school.",
+     "gloss": [
+      "NOW",
+      "BIRD",
+      "SCHOOL"
+     ]
+    },
+    {
+     "english": "The bird eats paper.",
+     "gloss": [
+      "BIRD",
+      "EAT",
+      "PAPER"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW begins the sentence, and the English linking words 'is at' are omitted.",
+    "The English article 'the' is omitted, keeping the direct subject-verb-object order."
+   ],
+   "signs": [
+    "bird",
+    "eat",
+    "now",
+    "paper",
+    "school"
+   ],
+   "pool": [
+    "eat",
+    "paper",
+    "bird",
+    "now",
+    "school"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "7ecff6f1c85b9d89",
+   "title": "Hot School Drink Time",
+   "sentences": [
+    {
+     "english": "The school is hot.",
+     "gloss": [
+      "SCHOOL",
+      "HOT"
+     ]
+    },
+    {
+     "english": "It is time to drink.",
+     "gloss": [
+      "TIME",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the topic (SCHOOL) followed by the description (HOT), omitting the linking verb 'is'.",
+    "The time concept (TIME) comes first, dropping English filler words like 'it is' and 'to'."
+   ],
+   "signs": [
+    "drink",
+    "hot",
+    "school",
+    "time"
+   ],
+   "pool": [
+    "black",
+    "paper",
+    "dark",
+    "no",
+    "work",
+    "eat",
+    "drink",
+    "school",
+    "hot",
+    "tell",
+    "birthday",
+    "time"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0e1200feddc969a5",
+   "title": "A Busy Work Day",
+   "sentences": [
+    {
+     "english": "Work on the paper and book.",
+     "gloss": [
+      "PAPER",
+      "BOOK",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Do not eat.",
+     "gloss": [
+      "EAT",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic objects (PAPER, BOOK) appear before the action (WORK) without requiring a conjunction like 'and'.",
+    "The negative marker (NO) is placed after the verb (EAT) to negate the action."
+   ],
+   "signs": [
+    "book",
+    "eat",
+    "no",
+    "paper",
+    "work"
+   ],
+   "pool": [
+    "hot",
+    "work",
+    "no",
+    "yes",
+    "book",
+    "paper",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "97875449feb992af",
+   "title": "Time For Oranges",
+   "sentences": [
+    {
+     "english": "Now it is time for oranges.",
+     "gloss": [
+      "NOW",
+      "TIME",
+      "ORANGE"
+     ]
+    },
+    {
+     "english": "Mother goes.",
+     "gloss": [
+      "MOTHER",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "Time signs (NOW TIME) come at the very beginning, and ASL drops helper words like 'it', 'is', and 'for'.",
+    "ASL uses the base verb GO without verb conjugation or helper words."
+   ],
+   "signs": [
+    "go",
+    "mother",
+    "now",
+    "orange",
+    "time"
+   ],
+   "pool": [
+    "now",
+    "mother",
+    "man",
+    "orange",
+    "go",
+    "apple",
+    "time"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d500a351e36bbde1",
+   "title": "A Man Helps Cook",
+   "sentences": [
+    {
+     "english": "The man does not walk.",
+     "gloss": [
+      "MAN",
+      "WALK",
+      "NO"
+     ]
+    },
+    {
+     "english": "Now the man helps cook.",
+     "gloss": [
+      "NOW",
+      "MAN",
+      "HELP",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The negative sign NO appears at the end to negate the sentence rather than before the verb.",
+    "The time sign NOW is placed at the very beginning to establish the timeframe."
+   ],
+   "signs": [
+    "cook",
+    "help",
+    "man",
+    "no",
+    "now",
+    "walk"
+   ],
+   "pool": [
+    "no",
+    "now",
+    "walk",
+    "black",
+    "man",
+    "help",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "059307524e3e7317",
+   "title": "Accident At Work",
+   "sentences": [
+    {
+     "english": "There is an accident at work.",
+     "gloss": [
+      "WORK",
+      "ACCIDENT"
+     ]
+    },
+    {
+     "english": "Who is at work?",
+     "gloss": [
+      "WORK",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL establishes the location topic WORK before the comment ACCIDENT, omitting words like 'there', 'is', 'an', and 'at'.",
+    "The question sign WHO is placed at the end of the sentence in ASL, rather than at the beginning as in English."
+   ],
+   "signs": [
+    "accident",
+    "who",
+    "work"
+   ],
+   "pool": [
+    "bird",
+    "school",
+    "apple",
+    "who",
+    "accident",
+    "work",
+    "birthday"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "1b5a33bdc518f91c",
+   "title": "Leaving For Work",
+   "sentences": [
+    {
+     "english": "Now Mother goes.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "GO"
+     ]
+    },
+    {
+     "english": "Later, who walks?",
+     "gloss": [
+      "LATER",
+      "WALK",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the subject and verb.",
+    "The time sign LATER starts the sentence, and the question sign WHO goes at the end."
+   ],
+   "signs": [
+    "go",
+    "later",
+    "mother",
+    "now",
+    "walk",
+    "who"
+   ],
+   "pool": [
+    "walk",
+    "now",
+    "later",
+    "black",
+    "who",
+    "mother",
+    "dark",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "af4358c5ca84cf07",
+   "title": "The Working Man",
+   "sentences": [
+    {
+     "english": "The man works.",
+     "gloss": [
+      "MAN",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Now the man eats.",
+     "gloss": [
+      "NOW",
+      "MAN",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the article 'the' and uses direct subject-verb order.",
+    "The time sign NOW comes at the beginning of the sentence before the subject and verb."
+   ],
+   "signs": [
+    "eat",
+    "man",
+    "now",
+    "work"
+   ],
+   "pool": [
+    "man",
+    "work",
+    "dark",
+    "now",
+    "eat",
+    "basketball",
+    "chair",
+    "paper"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "e7127130a525461a",
+   "title": "Needing Many Apples",
+   "sentences": [
+    {
+     "english": "Many apples are needed.",
+     "gloss": [
+      "APPLE",
+      "MANY",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic and quantity (APPLE MANY) come before the verb (NEED), with no sign for 'are'."
+   ],
+   "signs": [
+    "apple",
+    "many",
+    "need"
+   ],
+   "pool": [
+    "black",
+    "deaf",
+    "need",
+    "many",
+    "time",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "467af438ca2fd168",
+   "title": "No Orange in Bed",
+   "sentences": [
+    {
+     "english": "Who is drinking orange now?",
+     "gloss": [
+      "NOW",
+      "ORANGE",
+      "DRINK",
+      "WHO"
+     ]
+    },
+    {
+     "english": "In bed? No!",
+     "gloss": [
+      "BED",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, and the question word WHO moves to the end of the sentence.",
+    "The topic BED is stated first, followed by the negation NO at the end."
+   ],
+   "signs": [
+    "bed",
+    "drink",
+    "no",
+    "now",
+    "orange",
+    "who"
+   ],
+   "pool": [
+    "bed",
+    "orange",
+    "now",
+    "who",
+    "no",
+    "drink"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3660158b7ca83ae2",
+   "title": "Help With The Accident",
+   "sentences": [
+    {
+     "english": "Help with the accident now.",
+     "gloss": [
+      "NOW",
+      "ACCIDENT",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the topic ACCIDENT and the action HELP, omitting English prepositions like 'with'."
+   ],
+   "signs": [
+    "accident",
+    "help",
+    "now"
+   ],
+   "pool": [
+    "paper",
+    "accident",
+    "now",
+    "dark",
+    "help"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c7ba6c79ce8739ff",
+   "title": "Books Can Help",
+   "sentences": [
+    {
+     "english": "The book can help.",
+     "gloss": [
+      "BOOK",
+      "CAN",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the article 'the' before the topic noun."
+   ],
+   "signs": [
+    "book",
+    "can",
+    "help"
+   ],
+   "pool": [
+    "deaf",
+    "go",
+    "paper",
+    "bird",
+    "dark",
+    "no",
+    "help",
+    "cook",
+    "book",
+    "can"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "e8d6cdb8af3a9432",
+   "title": "Mother Cooks Now",
+   "sentences": [
+    {
+     "english": "Mother is cooking now.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first in ASL, whereas 'now' typically appears at the end in English."
+   ],
+   "signs": [
+    "cook",
+    "mother",
+    "now"
+   ],
+   "pool": [
+    "time",
+    "chair",
+    "man",
+    "now",
+    "walk",
+    "mother",
+    "cook",
+    "tell",
+    "finish",
+    "orange",
+    "drink",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "b41eb9052e0f29db",
+   "title": "Leaving Work in Turns",
+   "sentences": [
+    {
+     "english": "Now, the Deaf person goes.",
+     "gloss": [
+      "NOW",
+      "DEAF",
+      "GO"
+     ]
+    },
+    {
+     "english": "Later, the hearing person can go.",
+     "gloss": [
+      "LATER",
+      "HEARING",
+      "CAN",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW is placed at the very beginning before the subject and action.",
+    "The time sign LATER comes first, followed by the subject, modal CAN, and verb GO."
+   ],
+   "signs": [
+    "can",
+    "deaf",
+    "go",
+    "hearing",
+    "later",
+    "now"
+   ],
+   "pool": [
+    "apple",
+    "walk",
+    "yes",
+    "go",
+    "later",
+    "many",
+    "hearing",
+    "deaf",
+    "now",
+    "can"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "fbddce48c930654d",
+   "title": "Paper On The Bed",
+   "sentences": [
+    {
+     "english": "The books and paper are work.",
+     "gloss": [
+      "BOOK",
+      "PAPER",
+      "WORK"
+     ]
+    },
+    {
+     "english": "The bed is all paper.",
+     "gloss": [
+      "BED",
+      "PAPER",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The topics 'BOOK' and 'PAPER' come before the predicate 'WORK', omitting the linking verb 'are'.",
+    "The location topic 'BED' comes first before the descriptive comment 'PAPER ALL', with no verb 'is'."
+   ],
+   "signs": [
+    "all",
+    "bed",
+    "book",
+    "paper",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "bed",
+    "paper",
+    "book",
+    "all"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "ae4628cf8973a2f9",
+   "title": "Who Told The School",
+   "sentences": [
+    {
+     "english": "All finish walk.",
+     "gloss": [
+      "ALL",
+      "WALK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Hearing tell who?",
+     "gloss": [
+      "HEARING",
+      "TELL",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "Verb comes before completion marker.",
+    "Question word WHO goes at the end."
+   ],
+   "signs": [
+    "all",
+    "finish",
+    "hearing",
+    "tell",
+    "walk",
+    "who"
+   ],
+   "pool": [
+    "walk",
+    "finish",
+    "help",
+    "who",
+    "tell",
+    "school",
+    "all",
+    "accident",
+    "black",
+    "hearing",
+    "now",
+    "book"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "6d7490a5fe6265cd",
+   "title": "Hot Africa Chair",
+   "sentences": [
+    {
+     "english": "Africa is hot",
+     "gloss": [
+      "AFRICA",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Can need chair",
+     "gloss": [
+      "CHAIR",
+      "NEED",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic AFRICA comes first, followed by comment HOT.",
+    "Object CHAIR comes first, followed by verb NEED and modal CAN."
+   ],
+   "signs": [
+    "africa",
+    "can",
+    "chair",
+    "hot",
+    "need"
+   ],
+   "pool": [
+    "chair",
+    "need",
+    "hot",
+    "africa",
+    "can"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "cc475021285f9d8d",
+   "title": "Hot Walk Book",
+   "sentences": [
+    {
+     "english": "Walk is hot.",
+     "gloss": [
+      "WALK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Who can read a book?",
+     "gloss": [
+      "BOOK",
+      "CAN",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The subject comes first, followed by the description of the walk.",
+    "The object comes first, followed by the ability, with the question word at the end."
+   ],
+   "signs": [
+    "book",
+    "can",
+    "hot",
+    "walk",
+    "who"
+   ],
+   "pool": [
+    "who",
+    "can",
+    "paper",
+    "hot",
+    "book",
+    "walk"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "bb934a1343a0a6d4",
+   "title": "School And Work Done",
+   "sentences": [
+    {
+     "english": "Year school finish.",
+     "gloss": [
+      "YEAR",
+      "SCHOOL",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Work can finish.",
+     "gloss": [
+      "WORK",
+      "CAN",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign YEAR comes first before school finish.",
+    "Topic WORK comes first, then comment CAN FINISH."
+   ],
+   "signs": [
+    "can",
+    "finish",
+    "school",
+    "work",
+    "year"
+   ],
+   "pool": [
+    "finish",
+    "tell",
+    "can",
+    "work",
+    "school",
+    "year"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "c8c0d14661e0e44d",
+   "title": "School And Basketball Day",
+   "sentences": [
+    {
+     "english": "Walk to school, many books.",
+     "gloss": [
+      "SCHOOL",
+      "WALK",
+      "BOOK",
+      "MANY"
+     ]
+    },
+    {
+     "english": "Drink, no basketball.",
+     "gloss": [
+      "DRINK",
+      "BASKETBALL",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "Place (school) comes first before the action (walk), followed by the object and quantity.",
+    "Action (drink) comes first, followed by the noun and negation at the end."
+   ],
+   "signs": [
+    "basketball",
+    "book",
+    "drink",
+    "many",
+    "no",
+    "school",
+    "walk"
+   ],
+   "pool": [
+    "drink",
+    "school",
+    "no",
+    "book",
+    "basketball",
+    "walk",
+    "many"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "a32741f9b7730e8a",
+   "title": "Can Mother Work?",
+   "sentences": [
+    {
+     "english": "Can Mother work?",
+     "gloss": [
+      "MOTHER",
+      "WORK",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The modal CAN moves to the end of the question in ASL instead of the beginning."
+   ],
+   "signs": [
+    "can",
+    "mother",
+    "work"
+   ],
+   "pool": [
+    "apple",
+    "mother",
+    "work",
+    "no",
+    "school",
+    "year",
+    "later",
+    "deaf",
+    "eat",
+    "time",
+    "can",
+    "bed"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "733c44349b92dae0",
+   "title": "Who Needs A Drink",
+   "sentences": [
+    {
+     "english": "Who needs a drink?",
+     "gloss": [
+      "DRINK",
+      "NEED",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic 'DRINK' comes first, and the question sign 'WHO' is placed at the end of the sentence."
+   ],
+   "signs": [
+    "drink",
+    "need",
+    "who"
+   ],
+   "pool": [
+    "chair",
+    "who",
+    "bird",
+    "drink",
+    "no",
+    "clothes",
+    "black",
+    "school",
+    "man",
+    "finish",
+    "need",
+    "work"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "fcc81f31aea7776c",
+   "title": "Kitchen Accident at Home",
+   "sentences": [
+    {
+     "english": "Mother is working now.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "WORK"
+     ]
+    },
+    {
+     "english": "The man had an accident with an apple.",
+     "gloss": [
+      "MAN",
+      "APPLE",
+      "ACCIDENT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first in ASL, before the subject and action.",
+    "The topic MAN and related item APPLE are introduced before the ACCIDENT description."
+   ],
+   "signs": [
+    "accident",
+    "apple",
+    "man",
+    "mother",
+    "now",
+    "work"
+   ],
+   "pool": [
+    "apple",
+    "all",
+    "mother",
+    "man",
+    "accident",
+    "work",
+    "now",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "04ffe235a7c51b8a",
+   "title": "Basketball Help For Friends",
+   "sentences": [
+    {
+     "english": "Who can help with basketball?",
+     "gloss": [
+      "BASKETBALL",
+      "HELP",
+      "CAN",
+      "WHO"
+     ]
+    },
+    {
+     "english": "Tell the Deaf yes!",
+     "gloss": [
+      "DEAF",
+      "TELL",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (BASKETBALL) comes first and the question sign (WHO) is placed at the end.",
+    "The receiver of the information (DEAF) comes before the verb (TELL), followed by YES."
+   ],
+   "signs": [
+    "basketball",
+    "can",
+    "deaf",
+    "help",
+    "tell",
+    "who",
+    "yes"
+   ],
+   "pool": [
+    "chair",
+    "yes",
+    "go",
+    "basketball",
+    "dark",
+    "who",
+    "help",
+    "tell",
+    "can",
+    "deaf"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a1d3a3de7731f9be",
+   "title": "Telling The Deaf Helper",
+   "sentences": [
+    {
+     "english": "The Deaf person finished helping.",
+     "gloss": [
+      "DEAF",
+      "HELP",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Go tell them.",
+     "gloss": [
+      "GO",
+      "TELL"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places FINISH after the verb HELP to show past completion, without extra words for 'the' or 'person'.",
+    "ASL chains the verbs GO and TELL directly without conjunctions like 'and' or pronouns like 'them'."
+   ],
+   "signs": [
+    "deaf",
+    "finish",
+    "go",
+    "help",
+    "tell"
+   ],
+   "pool": [
+    "tell",
+    "go",
+    "finish",
+    "help",
+    "black",
+    "deaf"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f8ad2e75bf94df04",
+   "title": "The Apple Works Now",
+   "sentences": [
+    {
+     "english": "Who is working now?",
+     "gloss": [
+      "NOW",
+      "WORK",
+      "WHO"
+     ]
+    },
+    {
+     "english": "The apple works, not the book.",
+     "gloss": [
+      "APPLE",
+      "WORK",
+      "BOOK",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the verb, and the question sign WHO goes at the end.",
+    "The statement is presented topic-first (APPLE WORK), followed by the contrasted subject BOOK with the negation NO placed at the end."
+   ],
+   "signs": [
+    "apple",
+    "book",
+    "no",
+    "now",
+    "who",
+    "work"
+   ],
+   "pool": [
+    "who",
+    "no",
+    "now",
+    "work",
+    "apple",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f780cf9d67f58420",
+   "title": "The Man Is Hearing",
+   "sentences": [
+    {
+     "english": "Now the man is hearing.",
+     "gloss": [
+      "NOW",
+      "MAN",
+      "HEARING"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign 'NOW' comes first, followed by the topic 'MAN' and the comment 'HEARING', with no sign for 'is'."
+   ],
+   "signs": [
+    "hearing",
+    "man",
+    "now"
+   ],
+   "pool": [
+    "time",
+    "chair",
+    "man",
+    "hearing",
+    "paper",
+    "year",
+    "apple",
+    "now"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f87d1ab3afb4206d",
+   "title": "Now The Deaf Eat",
+   "sentences": [
+    {
+     "english": "Now the Deaf eat.",
+     "gloss": [
+      "NOW",
+      "DEAF",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Who drinks?",
+     "gloss": [
+      "DRINK",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept NOW comes first in ASL, followed by the subject and verb.",
+    "The question word WHO is placed at the end of the sentence in ASL."
+   ],
+   "signs": [
+    "deaf",
+    "drink",
+    "eat",
+    "now",
+    "who"
+   ],
+   "pool": [
+    "deaf",
+    "drink",
+    "birthday",
+    "clothes",
+    "now",
+    "who",
+    "eat",
+    "year"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "01b9447b1a26d2bd",
+   "title": "Time Now To Eat",
+   "sentences": [
+    {
+     "english": "Now it is time to eat.",
+     "gloss": [
+      "NOW",
+      "TIME",
+      "EAT"
+     ]
+    },
+    {
+     "english": "The Deaf person eats.",
+     "gloss": [
+      "DEAF",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign 'NOW' comes first, followed by the concept 'TIME' and verb 'EAT', omitting 'it is' and 'to'.",
+    "The subject 'DEAF' comes before the action 'EAT' with no article 'the'."
+   ],
+   "signs": [
+    "deaf",
+    "eat",
+    "now",
+    "time"
+   ],
+   "pool": [
+    "now",
+    "eat",
+    "time",
+    "deaf",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "2534fc920be344ae",
+   "title": "A Busy Day",
+   "sentences": [
+    {
+     "english": "It is time to go help.",
+     "gloss": [
+      "TIME",
+      "GO",
+      "HELP"
+     ]
+    },
+    {
+     "english": "In the dark, go eat.",
+     "gloss": [
+      "DARK",
+      "GO",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign TIME comes first, with no ASL signs needed for 'it', 'is', or 'to'.",
+    "The temporal setting DARK precedes the action verbs GO and EAT."
+   ],
+   "signs": [
+    "dark",
+    "eat",
+    "go",
+    "help",
+    "time"
+   ],
+   "pool": [
+    "many",
+    "book",
+    "dark",
+    "time",
+    "eat",
+    "hearing",
+    "help",
+    "all",
+    "walk",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "581c8a0e8b049fc6",
+   "title": "A Warm Day",
+   "sentences": [
+    {
+     "english": "The book is hot.",
+     "gloss": [
+      "BOOK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Later, the bed is hot.",
+     "gloss": [
+      "LATER",
+      "BED",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the topic 'BOOK' first followed by the description 'HOT', omitting the English verb 'is'.",
+    "The time concept 'LATER' starts the sentence, followed by the topic 'BED' and predicate 'HOT' with no linking verb."
+   ],
+   "signs": [
+    "bed",
+    "book",
+    "hot",
+    "later"
+   ],
+   "pool": [
+    "later",
+    "book",
+    "year",
+    "hot",
+    "bed"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "eabb7a979e7ccd8a",
+   "title": "Work And An Apple",
+   "sentences": [
+    {
+     "english": "Help with all the work.",
+     "gloss": [
+      "WORK",
+      "ALL",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Eat all the apples.",
+     "gloss": [
+      "APPLE",
+      "ALL",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic and quantifier 'WORK ALL' come before the action 'HELP'.",
+    "The object and quantifier 'APPLE ALL' come first as the topic before the verb 'EAT'."
+   ],
+   "signs": [
+    "all",
+    "apple",
+    "eat",
+    "help",
+    "work"
+   ],
+   "pool": [
+    "eat",
+    "help",
+    "apple",
+    "all",
+    "basketball",
+    "work"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d589d8859228924d",
+   "title": "A Bird in the Kitchen",
+   "sentences": [
+    {
+     "english": "The man went to bed.",
+     "gloss": [
+      "MAN",
+      "GO",
+      "BED",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "A black bird is cooking.",
+     "gloss": [
+      "BIRD",
+      "BLACK",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "FINISH comes at the end of the action to show past tense, and there is no preposition for 'to'.",
+    "The noun BIRD comes before the descriptor BLACK, and there is no linking verb 'is'."
+   ],
+   "signs": [
+    "bed",
+    "bird",
+    "black",
+    "cook",
+    "finish",
+    "go",
+    "man"
+   ],
+   "pool": [
+    "cook",
+    "dark",
+    "go",
+    "bed",
+    "school",
+    "deaf",
+    "man",
+    "help",
+    "black",
+    "no",
+    "finish",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "eda1ec96b5ef78b8",
+   "title": "Go to Work Now",
+   "sentences": [
+    {
+     "english": "Go to work now?",
+     "gloss": [
+      "NOW",
+      "GO",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW is placed at the beginning of the sentence in ASL, whereas 'now' usually goes at the end in English."
+   ],
+   "signs": [
+    "go",
+    "now",
+    "work"
+   ],
+   "pool": [
+    "yes",
+    "paper",
+    "time",
+    "tell",
+    "chair",
+    "clothes",
+    "now",
+    "walk",
+    "later",
+    "work",
+    "eat",
+    "go"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "77ab4fb51479541d",
+   "title": "A Busy Day Mishap",
+   "sentences": [
+    {
+     "english": "An accident, paper is needed.",
+     "gloss": [
+      "ACCIDENT",
+      "PAPER",
+      "NEED"
+     ]
+    },
+    {
+     "english": "Walk later.",
+     "gloss": [
+      "LATER",
+      "WALK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL establishes the situation and topic first (ACCIDENT, PAPER) before stating the need, omitting the verb 'is'.",
+    "The time concept (LATER) is placed at the beginning of the sentence before the action verb."
+   ],
+   "signs": [
+    "accident",
+    "later",
+    "need",
+    "paper",
+    "walk"
+   ],
+   "pool": [
+    "walk",
+    "need",
+    "accident",
+    "paper",
+    "later",
+    "color"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "290fb6be48516813",
+   "title": "Hot Walk to School",
+   "sentences": [
+    {
+     "english": "The man walks to school.",
+     "gloss": [
+      "MAN",
+      "WALK",
+      "SCHOOL"
+     ]
+    },
+    {
+     "english": "The school is hot.",
+     "gloss": [
+      "SCHOOL",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL drops the preposition 'to', signing the destination directly after the verb.",
+    "ASL uses topic-comment structure and omits the linking verb 'is'."
+   ],
+   "signs": [
+    "hot",
+    "man",
+    "school",
+    "walk"
+   ],
+   "pool": [
+    "school",
+    "bird",
+    "yes",
+    "hot",
+    "all",
+    "can",
+    "man",
+    "go",
+    "deaf",
+    "tell",
+    "walk",
+    "accident"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "bee8654075e9ba70",
+   "title": "Time To Walk",
+   "sentences": [
+    {
+     "english": "Walk now?",
+     "gloss": [
+      "NOW",
+      "WALK"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the time sign NOW comes first, whereas in English 'now' usually goes at the end."
+   ],
+   "signs": [
+    "now",
+    "walk"
+   ],
+   "pool": [
+    "walk",
+    "cook",
+    "black",
+    "tell",
+    "now"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0f9f6c978473a02a",
+   "title": "Help Is Finished Now",
+   "sentences": [
+    {
+     "english": "The help is finished now.",
+     "gloss": [
+      "NOW",
+      "HELP",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the action HELP, and the completion marker FINISH comes last."
+   ],
+   "signs": [
+    "finish",
+    "help",
+    "now"
+   ],
+   "pool": [
+    "black",
+    "help",
+    "dark",
+    "walk",
+    "chair",
+    "now",
+    "finish",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8ea0da73c24757b1",
+   "title": "Mother and Man Work",
+   "sentences": [
+    {
+     "english": "Now the mother and the man work.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "MAN",
+      "WORK"
+     ]
+    },
+    {
+     "english": "All eat.",
+     "gloss": [
+      "ALL",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time marker NOW appears first, and no connecting word like 'and' is used between MOTHER and MAN.",
+    "The quantifier subject ALL directly precedes the verb WORK with no helping verbs."
+   ],
+   "signs": [
+    "all",
+    "eat",
+    "man",
+    "mother",
+    "now",
+    "work"
+   ],
+   "pool": [
+    "all",
+    "bed",
+    "dark",
+    "now",
+    "eat",
+    "chair",
+    "hot",
+    "mother",
+    "work",
+    "man"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "fdd4047c1efb8d8c",
+   "title": "A Hot Cooking Surprise",
+   "sentences": [
+    {
+     "english": "The cooking is hot.",
+     "gloss": [
+      "COOK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Many are black; need to cook.",
+     "gloss": [
+      "MANY",
+      "BLACK",
+      "NEED",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (COOK) comes first followed by the descriptor (HOT), with no sign for 'is'.",
+    "The subject and state (MANY BLACK) precede the verb phrase (NEED COOK), with no signs for 'are' or 'to'."
+   ],
+   "signs": [
+    "black",
+    "cook",
+    "hot",
+    "many",
+    "need"
+   ],
+   "pool": [
+    "cook",
+    "need",
+    "many",
+    "hot",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "89a5eb42df6f1849",
+   "title": "Who Goes To Africa",
+   "sentences": [
+    {
+     "english": "The Deaf man goes.",
+     "gloss": [
+      "MAN",
+      "DEAF",
+      "GO"
+     ]
+    },
+    {
+     "english": "Who goes to Africa?",
+     "gloss": [
+      "GO",
+      "AFRICA",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the descriptor DEAF comes after the noun MAN instead of before it.",
+    "The question sign WHO moves to the very end of the sentence."
+   ],
+   "signs": [
+    "africa",
+    "deaf",
+    "go",
+    "man",
+    "who"
+   ],
+   "pool": [
+    "go",
+    "deaf",
+    "orange",
+    "book",
+    "yes",
+    "who",
+    "man",
+    "no",
+    "africa",
+    "clothes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "4641f1ae85e5bb0d",
+   "title": "Who Is Hot",
+   "sentences": [
+    {
+     "english": "Who is hot?",
+     "gloss": [
+      "HOT",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the question word WHO is placed at the end of the sentence instead of at the beginning."
+   ],
+   "signs": [
+    "hot",
+    "who"
+   ],
+   "pool": [
+    "all",
+    "yes",
+    "year",
+    "tell",
+    "hot",
+    "who",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8f718bac24399edb",
+   "title": "Time to Work",
+   "sentences": [
+    {
+     "english": "It is time to work at school.",
+     "gloss": [
+      "TIME",
+      "SCHOOL",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Who will help?",
+     "gloss": [
+      "HELP",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time marker TIME comes first, followed by the location and action.",
+    "The question sign WHO is placed at the end of the question."
+   ],
+   "signs": [
+    "help",
+    "school",
+    "time",
+    "who",
+    "work"
+   ],
+   "pool": [
+    "time",
+    "black",
+    "chair",
+    "work",
+    "dark",
+    "help",
+    "who",
+    "school"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0d6bd1345036252d",
+   "title": "It Is Hot Now",
+   "sentences": [
+    {
+     "english": "It is hot now.",
+     "gloss": [
+      "NOW",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first in ASL, and ASL does not use dummy pronouns like 'it' or linking verbs like 'is'."
+   ],
+   "signs": [
+    "hot",
+    "now"
+   ],
+   "pool": [
+    "can",
+    "now",
+    "who",
+    "go",
+    "year",
+    "hot",
+    "many",
+    "walk",
+    "black",
+    "deaf"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "fbb9bce3e916e3f5",
+   "title": "Time For Mother's Books",
+   "sentences": [
+    {
+     "english": "Mother's books are many.",
+     "gloss": [
+      "MOTHER",
+      "BOOK",
+      "MANY"
+     ]
+    },
+    {
+     "english": "Later is the time, yes.",
+     "gloss": [
+      "LATER",
+      "TIME",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the topic 'MOTHER BOOK' first, followed by the quantifier 'MANY' with no linking verb.",
+    "The time sign 'LATER' comes at the beginning of the sentence before the topic and affirmation."
+   ],
+   "signs": [
+    "book",
+    "later",
+    "many",
+    "mother",
+    "time",
+    "yes"
+   ],
+   "pool": [
+    "mother",
+    "yes",
+    "book",
+    "later",
+    "many",
+    "time"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c8cbb32a11995959",
+   "title": "School Finished Now",
+   "sentences": [
+    {
+     "english": "School is finished now.",
+     "gloss": [
+      "NOW",
+      "SCHOOL",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the subject SCHOOL and the completion sign FINISH, omitting English linking words like 'is'."
+   ],
+   "signs": [
+    "finish",
+    "now",
+    "school"
+   ],
+   "pool": [
+    "finish",
+    "need",
+    "later",
+    "dark",
+    "now",
+    "can",
+    "black",
+    "school"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c6e5a416aa7b0330",
+   "title": "Mother Works Hard",
+   "sentences": [
+    {
+     "english": "Mother works.",
+     "gloss": [
+      "MOTHER",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Bed is dark.",
+     "gloss": [
+      "BED",
+      "DARK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic MOTHER comes first, then comment WORK.",
+    "Topic BED comes first, then comment DARK."
+   ],
+   "signs": [
+    "bed",
+    "dark",
+    "mother",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "drink",
+    "mother",
+    "bed",
+    "dark",
+    "black"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "7349c9b7a2d838aa",
+   "title": "Deaf Worker Needs Bed",
+   "sentences": [
+    {
+     "english": "Deaf worker finishes work.",
+     "gloss": [
+      "DEAF",
+      "WORK",
+      "WORK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "Worker needs bed.",
+     "gloss": [
+      "WORK",
+      "NEED",
+      "BED"
+     ]
+    }
+   ],
+   "structure": [
+    "Subject and action come first, followed by the completion marker FINISH.",
+    "Subject comes first, followed by the needed object."
+   ],
+   "signs": [
+    "bed",
+    "deaf",
+    "finish",
+    "need",
+    "work"
+   ],
+   "pool": [
+    "bed",
+    "finish",
+    "work",
+    "need",
+    "apple",
+    "deaf"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "7b42382c2ead4dbd",
+   "title": "Deaf School Clothes",
+   "sentences": [
+    {
+     "english": "Deaf school clothes are black.",
+     "gloss": [
+      "DEAF",
+      "SCHOOL",
+      "CLOTHES",
+      "BLACK"
+     ]
+    },
+    {
+     "english": "Apple can.",
+     "gloss": [
+      "APPLE",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic (deaf school clothes) comes first, followed by the description (black).",
+    "Object (apple) comes first, followed by the modal (can)."
+   ],
+   "signs": [
+    "apple",
+    "black",
+    "can",
+    "clothes",
+    "deaf",
+    "school"
+   ],
+   "pool": [
+    "apple",
+    "deaf",
+    "black",
+    "can",
+    "school",
+    "clothes"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "75bc7a4ccd2918d7",
+   "title": "Deaf Man Needs Paper",
+   "sentences": [
+    {
+     "english": "Deaf man needs all paper.",
+     "gloss": [
+      "DEAF",
+      "MAN",
+      "NEED",
+      "ALL",
+      "PAPER"
+     ]
+    },
+    {
+     "english": "Many finished.",
+     "gloss": [
+      "MANY",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "Subject and object precede the verb.",
+    "Quantifier follows the completed action."
+   ],
+   "signs": [
+    "all",
+    "deaf",
+    "finish",
+    "man",
+    "many",
+    "need",
+    "paper"
+   ],
+   "pool": [
+    "deaf",
+    "many",
+    "paper",
+    "need",
+    "finish",
+    "man",
+    "all"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "7b8abebeaf1d30f4",
+   "title": "School Time Drink",
+   "sentences": [
+    {
+     "english": "School year, no drink.",
+     "gloss": [
+      "YEAR",
+      "SCHOOL",
+      "DRINK",
+      "NO"
+     ]
+    },
+    {
+     "english": "Time, school drink.",
+     "gloss": [
+      "TIME",
+      "SCHOOL",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign YEAR comes first, followed by the subject and negative NO at the end.",
+    "Time sign TIME comes first, followed by the subject SCHOOL and action DRINK."
+   ],
+   "signs": [
+    "drink",
+    "no",
+    "school",
+    "time",
+    "year"
+   ],
+   "pool": [
+    "drink",
+    "time",
+    "year",
+    "no",
+    "school"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "fa298d3eb1d15813",
+   "title": "The Dark Bird",
+   "sentences": [
+    {
+     "english": "The bird is dark.",
+     "gloss": [
+      "BIRD",
+      "DARK"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (BIRD) comes first followed by its description (DARK), with no sign for 'the' or 'is'."
+   ],
+   "signs": [
+    "bird",
+    "dark"
+   ],
+   "pool": [
+    "book",
+    "dark",
+    "bird",
+    "tell",
+    "later"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0f4f9fd960b80f07",
+   "title": "Walking in the Dark",
+   "sentences": [
+    {
+     "english": "It is dark; many walk.",
+     "gloss": [
+      "DARK",
+      "MANY",
+      "WALK"
+     ]
+    },
+    {
+     "english": "All go drink.",
+     "gloss": [
+      "ALL",
+      "GO",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "The condition DARK is stated first to set the scene, leaving out the English dummy pronoun 'it is'.",
+    "The subject ALL is placed directly before the connected actions GO DRINK without extra words."
+   ],
+   "signs": [
+    "all",
+    "dark",
+    "drink",
+    "go",
+    "many",
+    "walk"
+   ],
+   "pool": [
+    "africa",
+    "walk",
+    "many",
+    "clothes",
+    "all",
+    "dark",
+    "drink",
+    "go",
+    "black",
+    "chair"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d6cf1cf7ab11c0e3",
+   "title": "Is The Cooking Done",
+   "sentences": [
+    {
+     "english": "Is the cooking finished?",
+     "gloss": [
+      "COOK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the completion marker FINISH follows the verb, turning the statement into a question using facial grammar without helping verbs like 'is'."
+   ],
+   "signs": [
+    "cook",
+    "finish"
+   ],
+   "pool": [
+    "many",
+    "time",
+    "finish",
+    "hot",
+    "cook",
+    "school"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "96248ab2c1c23f31",
+   "title": "Note On The Bed",
+   "sentences": [
+    {
+     "english": "Now the hearing person tells.",
+     "gloss": [
+      "NOW",
+      "HEARING",
+      "TELL"
+     ]
+    },
+    {
+     "english": "The paper is on the bed.",
+     "gloss": [
+      "PAPER",
+      "BED"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW is placed first, before the subject HEARING and verb TELL.",
+    "The topic PAPER comes first, followed by its location BED, with no ASL signs needed for 'the', 'is', or 'on'."
+   ],
+   "signs": [
+    "bed",
+    "hearing",
+    "now",
+    "paper",
+    "tell"
+   ],
+   "pool": [
+    "now",
+    "paper",
+    "bed",
+    "tell",
+    "hearing"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "e0a0b63dffa054d3",
+   "title": "Cooking Birthday Apples",
+   "sentences": [
+    {
+     "english": "Who cooks the birthday apple?",
+     "gloss": [
+      "BIRTHDAY",
+      "APPLE",
+      "COOK",
+      "WHO"
+     ]
+    },
+    {
+     "english": "Walk and tell.",
+     "gloss": [
+      "WALK",
+      "TELL"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic and verb come first, with the question sign WHO placed at the end.",
+    "The verbs appear sequentially without an English conjunction like 'and'."
+   ],
+   "signs": [
+    "apple",
+    "birthday",
+    "cook",
+    "tell",
+    "walk",
+    "who"
+   ],
+   "pool": [
+    "tell",
+    "cook",
+    "who",
+    "apple",
+    "walk",
+    "birthday"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d370aa2135b179b0",
+   "title": "Needing Paper at Work",
+   "sentences": [
+    {
+     "english": "Paper is needed.",
+     "gloss": [
+      "PAPER",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (PAPER) comes first, followed by the comment (NEED), omitting the English linking verb 'is'."
+   ],
+   "signs": [
+    "need",
+    "paper"
+   ],
+   "pool": [
+    "paper",
+    "year",
+    "need",
+    "chair",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a69fb1045d273dbf",
+   "title": "Mother's Cooking Accident",
+   "sentences": [
+    {
+     "english": "Mother had a cooking accident.",
+     "gloss": [
+      "MOTHER",
+      "COOK",
+      "ACCIDENT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL presents the topic and action directly without English function words like 'had' or 'a'."
+   ],
+   "signs": [
+    "accident",
+    "cook",
+    "mother"
+   ],
+   "pool": [
+    "work",
+    "cook",
+    "accident",
+    "mother",
+    "hot",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "469b2e624588b9d2",
+   "title": "Is The School Hot",
+   "sentences": [
+    {
+     "english": "Is the school hot?",
+     "gloss": [
+      "SCHOOL",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places the topic 'SCHOOL' before the adjective 'HOT', omitting the English auxiliary verb 'is' and forming a yes-no question through facial expression."
+   ],
+   "signs": [
+    "hot",
+    "school"
+   ],
+   "pool": [
+    "school",
+    "tell",
+    "birthday",
+    "bird",
+    "book",
+    "cook",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "157ad1f8cf82681a",
+   "title": "Who Goes to School",
+   "sentences": [
+    {
+     "english": "Who is going to school?",
+     "gloss": [
+      "SCHOOL",
+      "GO",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The question word WHO is placed at the end of the sentence, and the destination SCHOOL precedes the action GO."
+   ],
+   "signs": [
+    "go",
+    "school",
+    "who"
+   ],
+   "pool": [
+    "black",
+    "school",
+    "walk",
+    "no",
+    "hearing",
+    "deaf",
+    "time",
+    "all",
+    "need",
+    "go",
+    "who",
+    "dark"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "537876986d4410c0",
+   "title": "Mother Cooks Later",
+   "sentences": [
+    {
+     "english": "Mother will cook later.",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "In ASL, the time sign LATER goes at the beginning of the sentence, whereas in English 'later' usually comes at the end."
+   ],
+   "signs": [
+    "cook",
+    "later",
+    "mother"
+   ],
+   "pool": [
+    "walk",
+    "mother",
+    "who",
+    "paper",
+    "later",
+    "drink",
+    "cook",
+    "man"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "6b73cdfce7c8b1b3",
+   "title": "Hot Chair and Paper",
+   "sentences": [
+    {
+     "english": "The chair is hot.",
+     "gloss": [
+      "CHAIR",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Who finished the paper?",
+     "gloss": [
+      "PAPER",
+      "FINISH",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic noun CHAIR comes first followed by the descriptor HOT, with no sign for 'is'.",
+    "The topic PAPER precedes the verb FINISH, and the question word WHO is placed at the end."
+   ],
+   "signs": [
+    "chair",
+    "finish",
+    "hot",
+    "paper",
+    "who"
+   ],
+   "pool": [
+    "who",
+    "chair",
+    "hot",
+    "paper",
+    "finish"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "0020ed4654f9ba07",
+   "title": "Dark Walk Warning",
+   "sentences": [
+    {
+     "english": "It is dark, do not walk.",
+     "gloss": [
+      "DARK",
+      "WALK",
+      "NO"
+     ]
+    },
+    {
+     "english": "Later, need to tell everyone.",
+     "gloss": [
+      "LATER",
+      "NEED",
+      "TELL",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The condition (DARK) is set first, followed by the action and the negative sign (NO) at the end.",
+    "The time sign (LATER) starts the sentence, followed by the need and the action."
+   ],
+   "signs": [
+    "all",
+    "dark",
+    "later",
+    "need",
+    "no",
+    "tell",
+    "walk"
+   ],
+   "pool": [
+    "all",
+    "no",
+    "accident",
+    "tell",
+    "later",
+    "need",
+    "dark",
+    "walk",
+    "birthday",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "68e8a5e8e846d173",
+   "title": "A Busy Work Day",
+   "sentences": [
+    {
+     "english": "The hearing person works.",
+     "gloss": [
+      "HEARING",
+      "WORK"
+     ]
+    },
+    {
+     "english": "The bird drinks.",
+     "gloss": [
+      "BIRD",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the article 'the' and uses the sign HEARING directly as a noun meaning 'hearing person'.",
+    "ASL omits the article 'the' and places the subject noun BIRD directly before the verb DRINK."
+   ],
+   "signs": [
+    "bird",
+    "drink",
+    "hearing",
+    "work"
+   ],
+   "pool": [
+    "hearing",
+    "bird",
+    "work",
+    "drink",
+    "clothes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "dff29f197bfa0714",
+   "title": "A Busy Work Day",
+   "sentences": [
+    {
+     "english": "It is time to work.",
+     "gloss": [
+      "TIME",
+      "WORK"
+     ]
+    },
+    {
+     "english": "The book is finished, yes.",
+     "gloss": [
+      "BOOK",
+      "FINISH",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign TIME comes first, with no ASL words needed for English 'it is' or 'to'.",
+    "The topic BOOK comes first, followed by the completion marker FINISH and the confirmation YES at the end."
+   ],
+   "signs": [
+    "book",
+    "finish",
+    "time",
+    "work",
+    "yes"
+   ],
+   "pool": [
+    "color",
+    "work",
+    "finish",
+    "yes",
+    "book",
+    "time",
+    "deaf"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "e3cc869cf8597d5b",
+   "title": "A Question of Need",
+   "sentences": [
+    {
+     "english": "Does the man need many years?",
+     "gloss": [
+      "YEAR",
+      "MANY",
+      "MAN",
+      "NEED"
+     ]
+    },
+    {
+     "english": "The man does not need.",
+     "gloss": [
+      "MAN",
+      "NEED",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept (YEAR MANY) is stated first, followed by the subject and verb to form a question.",
+    "The negation sign NO is placed at the end of the sentence to negate the verb."
+   ],
+   "signs": [
+    "man",
+    "many",
+    "need",
+    "no",
+    "year"
+   ],
+   "pool": [
+    "need",
+    "year",
+    "man",
+    "no",
+    "many"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "61a8e569c590d951",
+   "title": "The Man Finishes Work",
+   "sentences": [
+    {
+     "english": "The man finished working.",
+     "gloss": [
+      "MAN",
+      "WORK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "The book is finished.",
+     "gloss": [
+      "BOOK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The aspect marker FINISH is placed after the verb WORK to show completion, unlike English which places 'finished' before the verb.",
+    "The topic BOOK is stated first followed directly by FINISH, dropping the English article 'the' and linking verb 'is'."
+   ],
+   "signs": [
+    "book",
+    "finish",
+    "man",
+    "work"
+   ],
+   "pool": [
+    "book",
+    "man",
+    "work",
+    "paper",
+    "finish"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "59fc2011d881045d",
+   "title": "The Bird Drinks Later",
+   "sentences": [
+    {
+     "english": "Later, the bird will drink.",
+     "gloss": [
+      "LATER",
+      "BIRD",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time indicator (LATER) comes first, followed by the subject (BIRD) and the action (DRINK), with no helping verb 'will'."
+   ],
+   "signs": [
+    "bird",
+    "drink",
+    "later"
+   ],
+   "pool": [
+    "black",
+    "later",
+    "help",
+    "drink",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f42322fe7ebfec65",
+   "title": "Time for a Walk",
+   "sentences": [
+    {
+     "english": "The clothes are hot.",
+     "gloss": [
+      "CLOTHES",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Yes, it is time to walk.",
+     "gloss": [
+      "TIME",
+      "WALK",
+      "YES"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (CLOTHES) comes first followed by the description (HOT), omitting 'the' and 'are'.",
+    "The time concept (TIME) leads the sentence and the affirmation (YES) is placed at the end."
+   ],
+   "signs": [
+    "clothes",
+    "hot",
+    "time",
+    "walk",
+    "yes"
+   ],
+   "pool": [
+    "time",
+    "hot",
+    "yes",
+    "walk",
+    "clothes",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "7176621a2b6cf18c",
+   "title": "A Man Can Cook",
+   "sentences": [
+    {
+     "english": "The man can cook.",
+     "gloss": [
+      "MAN",
+      "COOK",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The modal verb CAN is placed after the action verb COOK in ASL rather than before it."
+   ],
+   "signs": [
+    "can",
+    "cook",
+    "man"
+   ],
+   "pool": [
+    "yes",
+    "can",
+    "hot",
+    "paper",
+    "man",
+    "school",
+    "eat",
+    "tell",
+    "chair",
+    "year",
+    "many",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "4f68508f60ec4488",
+   "title": "Hot School Books",
+   "sentences": [
+    {
+     "english": "The school books are all hot.",
+     "gloss": [
+      "SCHOOL",
+      "BOOK",
+      "ALL",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Who is hot?",
+     "gloss": [
+      "HOT",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places the topic 'school book' first and omits the linking verb 'are'.",
+    "The question sign 'WHO' is placed at the end of the sentence rather than at the beginning."
+   ],
+   "signs": [
+    "all",
+    "book",
+    "hot",
+    "school",
+    "who"
+   ],
+   "pool": [
+    "hot",
+    "school",
+    "who",
+    "all",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "bc08494685b58c75",
+   "title": "Time to Cook",
+   "sentences": [
+    {
+     "english": "Is it time to cook?",
+     "gloss": [
+      "TIME",
+      "COOK"
+     ]
+    },
+    {
+     "english": "Help the bird drink.",
+     "gloss": [
+      "BIRD",
+      "HELP",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the time concept first and marks the yes-no question with facial expressions rather than English question words or linking verbs.",
+    "ASL states the topic (the bird) before the action (help drink), omitting English articles like 'the'."
+   ],
+   "signs": [
+    "bird",
+    "cook",
+    "drink",
+    "help",
+    "time"
+   ],
+   "pool": [
+    "drink",
+    "help",
+    "time",
+    "cook",
+    "no",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "bf45456117aad0eb",
+   "title": "Time for School",
+   "sentences": [
+    {
+     "english": "It is time to go to school.",
+     "gloss": [
+      "TIME",
+      "GO",
+      "SCHOOL"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign TIME comes first, and English helper words like 'it is' and 'to' are omitted in ASL."
+   ],
+   "signs": [
+    "go",
+    "school",
+    "time"
+   ],
+   "pool": [
+    "time",
+    "orange",
+    "need",
+    "go",
+    "school"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "761cf8c74095bfc4",
+   "title": "The Man Cooks Now",
+   "sentences": [
+    {
+     "english": "Now the man cooks.",
+     "gloss": [
+      "NOW",
+      "MAN",
+      "COOK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first in ASL, and English words like 'the' are omitted."
+   ],
+   "signs": [
+    "cook",
+    "man",
+    "now"
+   ],
+   "pool": [
+    "now",
+    "cook",
+    "hot",
+    "chair",
+    "man",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5e7d2afd9a97027b",
+   "title": "Finished the School Book",
+   "sentences": [
+    {
+     "english": "Now the book is finished.",
+     "gloss": [
+      "NOW",
+      "BOOK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, followed by the topic BOOK and completion marker FINISH with no linking verb."
+   ],
+   "signs": [
+    "book",
+    "finish",
+    "now"
+   ],
+   "pool": [
+    "walk",
+    "finish",
+    "help",
+    "mother",
+    "book",
+    "dark",
+    "now",
+    "year",
+    "can",
+    "cook",
+    "paper",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5744a37a260755c7",
+   "title": "Cooking Accident Clothes",
+   "sentences": [
+    {
+     "english": "Time to cook, yes?",
+     "gloss": [
+      "TIME",
+      "COOK",
+      "YES"
+     ]
+    },
+    {
+     "english": "Man needs clothes.",
+     "gloss": [
+      "MAN",
+      "CLOTHES",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign comes first in ASL.",
+    "Topic (man) comes before the action and need."
+   ],
+   "signs": [
+    "clothes",
+    "cook",
+    "man",
+    "need",
+    "time",
+    "yes"
+   ],
+   "pool": [
+    "man",
+    "need",
+    "time",
+    "year",
+    "cook",
+    "accident",
+    "yes",
+    "clothes"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "c01891e51b9c9366",
+   "title": "Dark Apple",
+   "sentences": [
+    {
+     "english": "Now eat apple.",
+     "gloss": [
+      "NOW",
+      "APPLE",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign NOW comes first in ASL, unlike English."
+   ],
+   "signs": [
+    "apple",
+    "eat",
+    "now"
+   ],
+   "pool": [
+    "apple",
+    "can",
+    "time",
+    "eat",
+    "walk",
+    "now",
+    "book",
+    "bed",
+    "basketball",
+    "cook",
+    "dark",
+    "year"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "4261cfdf34628526",
+   "title": "School Help Walk",
+   "sentences": [
+    {
+     "english": "Walk to school no.",
+     "gloss": [
+      "SCHOOL",
+      "WALK",
+      "NO"
+     ]
+    },
+    {
+     "english": "Orange help dark.",
+     "gloss": [
+      "DARK",
+      "ORANGE",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "Location and action come first, followed by the negation.",
+    "Time or condition sets the scene, followed by the object and the help action."
+   ],
+   "signs": [
+    "dark",
+    "help",
+    "no",
+    "orange",
+    "school",
+    "walk"
+   ],
+   "pool": [
+    "no",
+    "school",
+    "walk",
+    "orange",
+    "dark",
+    "tell",
+    "help"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "e5df7d5ab6ee0b8d",
+   "title": "Africa Dark Bird",
+   "sentences": [
+    {
+     "english": "Africa is dark",
+     "gloss": [
+      "AFRICA",
+      "DARK"
+     ]
+    },
+    {
+     "english": "Yes, a bird drinks",
+     "gloss": [
+      "YES",
+      "BIRD",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic AFRICA first, then comment DARK.",
+    "Agreement YES first, then subject BIRD before action DRINK."
+   ],
+   "signs": [
+    "africa",
+    "bird",
+    "dark",
+    "drink",
+    "yes"
+   ],
+   "pool": [
+    "yes",
+    "africa",
+    "tell",
+    "chair",
+    "drink",
+    "bird",
+    "apple",
+    "dark"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "490e3b5a9bbbff33",
+   "title": "Time to Work",
+   "sentences": [
+    {
+     "english": "Work is needed at this time.",
+     "gloss": [
+      "TIME",
+      "WORK",
+      "NEED"
+     ]
+    },
+    {
+     "english": "Tell everyone.",
+     "gloss": [
+      "TELL",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept TIME comes first, followed by the topic WORK and comment NEED.",
+    "The action TELL directly precedes ALL without additional pronouns or articles."
+   ],
+   "signs": [
+    "all",
+    "need",
+    "tell",
+    "time",
+    "work"
+   ],
+   "pool": [
+    "need",
+    "work",
+    "orange",
+    "year",
+    "time",
+    "birthday",
+    "tell",
+    "all"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "50ab3ddfa2b7feac",
+   "title": "A Hearing Person Works",
+   "sentences": [
+    {
+     "english": "The hearing person works.",
+     "gloss": [
+      "HEARING",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL states the subject first followed directly by the verb, omitting English articles like 'the'."
+   ],
+   "signs": [
+    "hearing",
+    "work"
+   ],
+   "pool": [
+    "apple",
+    "work",
+    "paper",
+    "hearing",
+    "africa"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "71c960ad498a0fae",
+   "title": "Cooking With A Book",
+   "sentences": [
+    {
+     "english": "Who is cooking now?",
+     "gloss": [
+      "NOW",
+      "COOK",
+      "WHO"
+     ]
+    },
+    {
+     "english": "The book can help.",
+     "gloss": [
+      "BOOK",
+      "CAN",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, and the question sign WHO goes at the end of the sentence.",
+    "ASL does not use a sign for the English article 'the'."
+   ],
+   "signs": [
+    "book",
+    "can",
+    "cook",
+    "help",
+    "now",
+    "who"
+   ],
+   "pool": [
+    "bed",
+    "cook",
+    "school",
+    "eat",
+    "many",
+    "can",
+    "now",
+    "book",
+    "orange",
+    "who",
+    "apple",
+    "help"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "9c6ef945c6c0133d",
+   "title": "School Work Finished",
+   "sentences": [
+    {
+     "english": "School work is finished.",
+     "gloss": [
+      "SCHOOL",
+      "WORK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (SCHOOL WORK) comes first, followed by FINISH to show completion, omitting the English linking verb 'is'."
+   ],
+   "signs": [
+    "finish",
+    "school",
+    "work"
+   ],
+   "pool": [
+    "bed",
+    "school",
+    "work",
+    "clothes",
+    "color",
+    "year",
+    "can",
+    "drink",
+    "finish",
+    "paper",
+    "apple",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "693c4f2d9110e551",
+   "title": "Unable To Work",
+   "sentences": [
+    {
+     "english": "Cannot work.",
+     "gloss": [
+      "WORK",
+      "CAN",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic WORK is stated first, followed by the modal CAN and the negation NO at the end."
+   ],
+   "signs": [
+    "can",
+    "no",
+    "work"
+   ],
+   "pool": [
+    "no",
+    "color",
+    "bed",
+    "work",
+    "can"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "30ef1694f3061a5a",
+   "title": "Many Walk Now",
+   "sentences": [
+    {
+     "english": "Many walk now.",
+     "gloss": [
+      "NOW",
+      "MANY",
+      "WALK"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign NOW comes first in ASL, followed by the subject MANY and the verb WALK."
+   ],
+   "signs": [
+    "many",
+    "now",
+    "walk"
+   ],
+   "pool": [
+    "walk",
+    "many",
+    "drink",
+    "now",
+    "chair"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "c263c217a8841153",
+   "title": "Hot Drink Later",
+   "sentences": [
+    {
+     "english": "Hot drink later.",
+     "gloss": [
+      "LATER",
+      "HOT",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign LATER is placed at the beginning of the sentence in ASL order."
+   ],
+   "signs": [
+    "drink",
+    "hot",
+    "later"
+   ],
+   "pool": [
+    "help",
+    "clothes",
+    "later",
+    "hot",
+    "drink",
+    "deaf"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "16478b941f7c00b7",
+   "title": "Deaf Student Can Drink",
+   "sentences": [
+    {
+     "english": "Deaf person at school can drink.",
+     "gloss": [
+      "DEAF",
+      "SCHOOL",
+      "CAN",
+      "DRINK"
+     ]
+    },
+    {
+     "english": "Sit in chair and drink.",
+     "gloss": [
+      "CHAIR",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic (deaf school) comes first, followed by the ability (can drink).",
+    "Object or action context (chair) comes first, followed by the action (drink)."
+   ],
+   "signs": [
+    "can",
+    "chair",
+    "deaf",
+    "drink",
+    "school"
+   ],
+   "pool": [
+    "school",
+    "chair",
+    "drink",
+    "can",
+    "deaf"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "47f3cb5a43ca1cc7",
+   "title": "Basketball Accident Surprise",
+   "sentences": [
+    {
+     "english": "Many drink.",
+     "gloss": [
+      "MANY",
+      "DRINK"
+     ]
+    },
+    {
+     "english": "Mother basketball accident chair.",
+     "gloss": [
+      "MOTHER",
+      "BASKETBALL",
+      "ACCIDENT",
+      "CHAIR"
+     ]
+    }
+   ],
+   "structure": [
+    "Quantity comes before the noun or verb.",
+    "Topic is mother, followed by the action, event, and location."
+   ],
+   "signs": [
+    "accident",
+    "basketball",
+    "chair",
+    "drink",
+    "many",
+    "mother"
+   ],
+   "pool": [
+    "accident",
+    "drink",
+    "chair",
+    "many",
+    "basketball",
+    "mother"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "6ea1972b1e654a54",
+   "title": "Deaf Mother Goes Now",
+   "sentences": [
+    {
+     "english": "Deaf mother goes now.",
+     "gloss": [
+      "NOW",
+      "DEAF",
+      "MOTHER",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign NOW comes first in ASL, followed by the subject and verb."
+   ],
+   "signs": [
+    "deaf",
+    "go",
+    "mother",
+    "now"
+   ],
+   "pool": [
+    "need",
+    "now",
+    "bird",
+    "deaf",
+    "basketball",
+    "who",
+    "yes",
+    "go",
+    "school",
+    "drink",
+    "paper",
+    "mother"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "bb94f6839f2f7ac5",
+   "title": "A Very Hot Bed",
+   "sentences": [
+    {
+     "english": "The bed is hot.",
+     "gloss": [
+      "BED",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL places the topic (BED) first and the comment (HOT) second, omitting the English linking verb 'is'."
+   ],
+   "signs": [
+    "bed",
+    "hot"
+   ],
+   "pool": [
+    "mother",
+    "eat",
+    "can",
+    "who",
+    "man",
+    "book",
+    "bed",
+    "cook",
+    "all",
+    "school",
+    "hot",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "8b0c3bf74c8532e5",
+   "title": "Time to Eat",
+   "sentences": [
+    {
+     "english": "It is time to eat now.",
+     "gloss": [
+      "NOW",
+      "TIME",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Who is eating?",
+     "gloss": [
+      "EAT",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, omitting English helper words like 'it is' and 'to'.",
+    "The question sign WHO goes at the end of the sentence."
+   ],
+   "signs": [
+    "eat",
+    "now",
+    "time",
+    "who"
+   ],
+   "pool": [
+    "black",
+    "time",
+    "who",
+    "africa",
+    "eat",
+    "now",
+    "basketball"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "923195fd8edc689c",
+   "title": "Hot Day at School",
+   "sentences": [
+    {
+     "english": "The school is hot now.",
+     "gloss": [
+      "NOW",
+      "SCHOOL",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Mother needs a drink.",
+     "gloss": [
+      "MOTHER",
+      "NEED",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time marker NOW comes first, and ASL does not use a word for 'is' or 'the'.",
+    "ASL does not use an indefinite article like 'a' before DRINK."
+   ],
+   "signs": [
+    "drink",
+    "hot",
+    "mother",
+    "need",
+    "now",
+    "school"
+   ],
+   "pool": [
+    "need",
+    "apple",
+    "who",
+    "chair",
+    "school",
+    "mother",
+    "many",
+    "tell",
+    "now",
+    "drink",
+    "hot",
+    "eat"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "afe7da56f6fc4b54",
+   "title": "Mother Goes Now",
+   "sentences": [
+    {
+     "english": "Mother goes now.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW is placed at the beginning of the sentence in ASL, before the subject and verb."
+   ],
+   "signs": [
+    "go",
+    "mother",
+    "now"
+   ],
+   "pool": [
+    "man",
+    "walk",
+    "now",
+    "go",
+    "mother",
+    "yes",
+    "year",
+    "drink",
+    "eat",
+    "can",
+    "many",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "4e29f4d7c4ecc60f",
+   "title": "Eating In The Dark",
+   "sentences": [
+    {
+     "english": "Now it is dark.",
+     "gloss": [
+      "NOW",
+      "DARK"
+     ]
+    },
+    {
+     "english": "The deaf person and hearing person eat.",
+     "gloss": [
+      "DEAF",
+      "HEARING",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first, and ASL omits the English dummy pronoun 'it' and linking verb 'is'.",
+    "The two subjects are listed directly before the verb EAT without needing words like 'the' or 'and'."
+   ],
+   "signs": [
+    "dark",
+    "deaf",
+    "eat",
+    "hearing",
+    "now"
+   ],
+   "pool": [
+    "hearing",
+    "now",
+    "dark",
+    "deaf",
+    "eat",
+    "tell"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "79559b885ea71778",
+   "title": "Mother Needs No Help",
+   "sentences": [
+    {
+     "english": "Mother does not need help.",
+     "gloss": [
+      "MOTHER",
+      "NEED",
+      "HELP",
+      "NO"
+     ]
+    },
+    {
+     "english": "Later, Mother walks to the chair.",
+     "gloss": [
+      "LATER",
+      "MOTHER",
+      "WALK",
+      "CHAIR"
+     ]
+    }
+   ],
+   "structure": [
+    "The negative marker NO appears at the end of the ASL sentence rather than before the verb.",
+    "The time sign LATER comes first to establish the timeframe, and the preposition 'to' is omitted."
+   ],
+   "signs": [
+    "chair",
+    "help",
+    "later",
+    "mother",
+    "need",
+    "no",
+    "walk"
+   ],
+   "pool": [
+    "help",
+    "later",
+    "mother",
+    "need",
+    "no",
+    "walk",
+    "dark",
+    "chair"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "37f1ed38588c2725",
+   "title": "Men on the Go",
+   "sentences": [
+    {
+     "english": "The man goes.",
+     "gloss": [
+      "MAN",
+      "GO"
+     ]
+    },
+    {
+     "english": "Later, all the men go.",
+     "gloss": [
+      "LATER",
+      "ALL",
+      "MAN",
+      "GO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL drops the English article 'the'.",
+    "The time sign LATER moves to the front of the sentence, and the article 'the' is omitted."
+   ],
+   "signs": [
+    "all",
+    "go",
+    "later",
+    "man"
+   ],
+   "pool": [
+    "later",
+    "all",
+    "man",
+    "go",
+    "black"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "baf9ee447804a38b",
+   "title": "The Deaf Man Can",
+   "sentences": [
+    {
+     "english": "The man is deaf.",
+     "gloss": [
+      "MAN",
+      "DEAF"
+     ]
+    },
+    {
+     "english": "The deaf man can.",
+     "gloss": [
+      "DEAF",
+      "MAN",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL puts the topic MAN first and omits the linking verb 'is'.",
+    "ASL places the subject DEAF MAN directly before the modal verb CAN."
+   ],
+   "signs": [
+    "can",
+    "deaf",
+    "man"
+   ],
+   "pool": [
+    "dark",
+    "deaf",
+    "man",
+    "black",
+    "can"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "92799d0eb46d3c26",
+   "title": "Deaf Can Tell",
+   "sentences": [
+    {
+     "english": "Deaf people can tell.",
+     "gloss": [
+      "DEAF",
+      "CAN",
+      "TELL"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL uses the descriptor DEAF directly as the subject without a separate word for 'people'."
+   ],
+   "signs": [
+    "can",
+    "deaf",
+    "tell"
+   ],
+   "pool": [
+    "year",
+    "deaf",
+    "can",
+    "tell",
+    "basketball",
+    "dark"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a75ff653d23e1bfe",
+   "title": "Who Is at School",
+   "sentences": [
+    {
+     "english": "Who is at school now?",
+     "gloss": [
+      "NOW",
+      "SCHOOL",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW is placed at the beginning and the question word WHO goes at the end, unlike English where the question word starts the sentence."
+   ],
+   "signs": [
+    "now",
+    "school",
+    "who"
+   ],
+   "pool": [
+    "book",
+    "apple",
+    "now",
+    "who",
+    "school",
+    "no"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "62de06f14c60279c",
+   "title": "Birthday Chair Setup",
+   "sentences": [
+    {
+     "english": "It is birthday time.",
+     "gloss": [
+      "TIME",
+      "BIRTHDAY"
+     ]
+    },
+    {
+     "english": "The black chair can work.",
+     "gloss": [
+      "CHAIR",
+      "BLACK",
+      "CAN",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "TIME comes first to set the occasion, omitting the English words 'it' and 'is'.",
+    "The noun CHAIR comes before the descriptor BLACK, followed by the modal CAN and verb WORK."
+   ],
+   "signs": [
+    "birthday",
+    "black",
+    "can",
+    "chair",
+    "time",
+    "work"
+   ],
+   "pool": [
+    "black",
+    "chair",
+    "hearing",
+    "birthday",
+    "can",
+    "work",
+    "school",
+    "time"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "cf01783c7f8025d2",
+   "title": "Mother Walks To Work",
+   "sentences": [
+    {
+     "english": "Mother walks to work.",
+     "gloss": [
+      "MOTHER",
+      "WALK",
+      "WORK"
+     ]
+    },
+    {
+     "english": "Mother tells the hearing person no.",
+     "gloss": [
+      "MOTHER",
+      "TELL",
+      "HEARING",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits the preposition 'to', placing the destination directly after the verb of motion.",
+    "The negative sign 'NO' is placed at the end of the clause following the object."
+   ],
+   "signs": [
+    "hearing",
+    "mother",
+    "no",
+    "tell",
+    "walk",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "book",
+    "hearing",
+    "tell",
+    "mother",
+    "no",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "51c9fe9b066292f4",
+   "title": "A Hot Apple Snack",
+   "sentences": [
+    {
+     "english": "The apple is hot.",
+     "gloss": [
+      "APPLE",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL uses topic-comment order with the noun (APPLE) before the adjective (HOT), with no words for 'the' or 'is'."
+   ],
+   "signs": [
+    "apple",
+    "hot"
+   ],
+   "pool": [
+    "apple",
+    "mother",
+    "color",
+    "time",
+    "birthday",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "98288da90029e247",
+   "title": "Mother Finished Working",
+   "sentences": [
+    {
+     "english": "Mother finished working.",
+     "gloss": [
+      "MOTHER",
+      "WORK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "FINISH comes after the verb WORK to mark completion, unlike English which puts 'finished' before the verb."
+   ],
+   "signs": [
+    "finish",
+    "mother",
+    "work"
+   ],
+   "pool": [
+    "walk",
+    "mother",
+    "finish",
+    "tell",
+    "need",
+    "chair",
+    "work",
+    "black",
+    "drink",
+    "year",
+    "eat",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d2ebdf0674dec7ec",
+   "title": "Can The Bird Eat",
+   "sentences": [
+    {
+     "english": "Can the bird eat?",
+     "gloss": [
+      "BIRD",
+      "EAT",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (BIRD) comes first, followed by the verb (EAT), and the modal (CAN) is placed at the end to ask the question."
+   ],
+   "signs": [
+    "bird",
+    "can",
+    "eat"
+   ],
+   "pool": [
+    "paper",
+    "can",
+    "dark",
+    "walk",
+    "hearing",
+    "cook",
+    "no",
+    "bird",
+    "time",
+    "eat",
+    "hot",
+    "yes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "71caa67ea596e8b8",
+   "title": "Time For A Basketball",
+   "sentences": [
+    {
+     "english": "It is time to eat.",
+     "gloss": [
+      "TIME",
+      "EAT"
+     ]
+    },
+    {
+     "english": "The man needs a basketball.",
+     "gloss": [
+      "MAN",
+      "NEED",
+      "BASKETBALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign TIME comes first, omitting English filler words like 'it is' and 'to'.",
+    "Subject MAN leads directly into NEED and BASKETBALL without articles like 'the' or 'a'."
+   ],
+   "signs": [
+    "basketball",
+    "eat",
+    "man",
+    "need",
+    "time"
+   ],
+   "pool": [
+    "eat",
+    "need",
+    "time",
+    "basketball",
+    "man"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "9811b2bc29880fe1",
+   "title": "Mother's Bird and Birthday",
+   "sentences": [
+    {
+     "english": "Mother's bird is black.",
+     "gloss": [
+      "MOTHER",
+      "BIRD",
+      "BLACK"
+     ]
+    },
+    {
+     "english": "Mother's birthday is this year.",
+     "gloss": [
+      "YEAR",
+      "MOTHER",
+      "BIRTHDAY"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (MOTHER BIRD) comes first, followed by the descriptor (BLACK), with no sign needed for the linking verb 'is'.",
+    "The time concept (YEAR) moves to the front of the sentence, omitting the English verb 'is' and preposition 'in'."
+   ],
+   "signs": [
+    "bird",
+    "birthday",
+    "black",
+    "mother",
+    "year"
+   ],
+   "pool": [
+    "mother",
+    "black",
+    "birthday",
+    "bird",
+    "year"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f333dce49ef5634d",
+   "title": "Need To Eat Later",
+   "sentences": [
+    {
+     "english": "Need to eat later.",
+     "gloss": [
+      "LATER",
+      "NEED",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign LATER is placed first, and the English helper word 'to' is omitted."
+   ],
+   "signs": [
+    "eat",
+    "later",
+    "need"
+   ],
+   "pool": [
+    "eat",
+    "hot",
+    "need",
+    "tell",
+    "book",
+    "later"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "d35229cd542f3ac8",
+   "title": "Time to Eat and Help",
+   "sentences": [
+    {
+     "english": "Now eat the apple.",
+     "gloss": [
+      "NOW",
+      "APPLE",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Walk to help.",
+     "gloss": [
+      "WALK",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign 'NOW' comes first, followed by the topic 'APPLE' before the action 'EAT'.",
+    "The verbs are placed in sequence without the English infinitive marker 'to'."
+   ],
+   "signs": [
+    "apple",
+    "eat",
+    "help",
+    "now",
+    "walk"
+   ],
+   "pool": [
+    "eat",
+    "apple",
+    "now",
+    "help",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "9f3717a0065a559a",
+   "title": "Time To Work",
+   "sentences": [
+    {
+     "english": "It is time to work.",
+     "gloss": [
+      "TIME",
+      "WORK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time marker TIME comes first, followed directly by the action WORK without English helper words like 'it is' or 'to'."
+   ],
+   "signs": [
+    "time",
+    "work"
+   ],
+   "pool": [
+    "work",
+    "black",
+    "need",
+    "time",
+    "color"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "cddd2ccbf1b50446",
+   "title": "Time to Eat",
+   "sentences": [
+    {
+     "english": "It is time to eat.",
+     "gloss": [
+      "TIME",
+      "EAT"
+     ]
+    },
+    {
+     "english": "Who is eating?",
+     "gloss": [
+      "EAT",
+      "WHO"
+     ]
+    }
+   ],
+   "structure": [
+    "The time indicator TIME comes first before the action EAT, omitting English filler words like 'it', 'is', and 'to'.",
+    "In ASL wh-questions, the question sign WHO is placed at the end after the verb."
+   ],
+   "signs": [
+    "eat",
+    "time",
+    "who"
+   ],
+   "pool": [
+    "time",
+    "paper",
+    "eat",
+    "deaf",
+    "who"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "5c3512e34f642525",
+   "title": "Cooking Apple",
+   "sentences": [
+    {
+     "english": "Apple cook finish.",
+     "gloss": [
+      "APPLE",
+      "COOK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic APPLE first, followed by action COOK and completion marker FINISH."
+   ],
+   "signs": [
+    "apple",
+    "cook",
+    "finish"
+   ],
+   "pool": [
+    "drink",
+    "many",
+    "hearing",
+    "can",
+    "apple",
+    "finish",
+    "hot",
+    "work",
+    "yes",
+    "clothes",
+    "cook",
+    "go"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "37bb6af150a540af",
+   "title": "Deaf Worker Later",
+   "sentences": [
+    {
+     "english": "Deaf workers work later.",
+     "gloss": [
+      "DEAF",
+      "WORK",
+      "LATER"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign LATER is placed at the end of the sentence in ASL."
+   ],
+   "signs": [
+    "deaf",
+    "later",
+    "work"
+   ],
+   "pool": [
+    "tell",
+    "work",
+    "bird",
+    "later",
+    "deaf",
+    "many",
+    "orange",
+    "chair"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "1220a0d1a92eab8f",
+   "title": "Apples at Work",
+   "sentences": [
+    {
+     "english": "Many apples.",
+     "gloss": [
+      "MANY",
+      "APPLE"
+     ]
+    },
+    {
+     "english": "Man needs apple.",
+     "gloss": [
+      "MAN",
+      "APPLE",
+      "NEED"
+     ]
+    }
+   ],
+   "structure": [
+    "Count/number sign comes before the noun.",
+    "Subject comes first, followed by the object and then the verb."
+   ],
+   "signs": [
+    "apple",
+    "man",
+    "many",
+    "need"
+   ],
+   "pool": [
+    "black",
+    "bird",
+    "work",
+    "need",
+    "school",
+    "many",
+    "apple",
+    "time",
+    "man",
+    "africa"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "a8f533ef33999556",
+   "title": "School Basketball Help",
+   "sentences": [
+    {
+     "english": "School basketball now help",
+     "gloss": [
+      "SCHOOL",
+      "BASKETBALL",
+      "NOW",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "Time and location come before the action in ASL."
+   ],
+   "signs": [
+    "basketball",
+    "help",
+    "now",
+    "school"
+   ],
+   "pool": [
+    "help",
+    "later",
+    "now",
+    "school",
+    "all",
+    "basketball",
+    "hearing"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "f1fbe6f0d812a440",
+   "title": "Book Time Later",
+   "sentences": [
+    {
+     "english": "Later book, can you tell?",
+     "gloss": [
+      "LATER",
+      "BOOK",
+      "CAN",
+      "TELL"
+     ]
+    }
+   ],
+   "structure": [
+    "Time comes first in ASL, and the question sign or modal goes at the end."
+   ],
+   "signs": [
+    "book",
+    "can",
+    "later",
+    "tell"
+   ],
+   "pool": [
+    "can",
+    "walk",
+    "orange",
+    "time",
+    "tell",
+    "go",
+    "book",
+    "drink",
+    "chair",
+    "later",
+    "hearing",
+    "dark"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "031fa43bc42c7875",
+   "title": "Time For A Drink",
+   "sentences": [
+    {
+     "english": "Is it time for the man to drink?",
+     "gloss": [
+      "TIME",
+      "MAN",
+      "DRINK"
+     ]
+    },
+    {
+     "english": "Yes, the drink is black.",
+     "gloss": [
+      "YES",
+      "DRINK",
+      "BLACK"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept comes first, followed by the subject and verb to form the yes-or-no question without helping verbs like 'is'.",
+    "The affirmative response comes first, followed by the topic ('DRINK') and its descriptor ('BLACK') with no linking verb 'is'."
+   ],
+   "signs": [
+    "black",
+    "drink",
+    "man",
+    "time",
+    "yes"
+   ],
+   "pool": [
+    "time",
+    "drink",
+    "black",
+    "yes",
+    "man"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "13bf41f45a4f82ec",
+   "title": "A Hot Drink",
+   "sentences": [
+    {
+     "english": "The drink is hot.",
+     "gloss": [
+      "DRINK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "Drink later.",
+     "gloss": [
+      "LATER",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic (DRINK) comes before the descriptor (HOT) with no linking verb 'is'.",
+    "Time sign (LATER) appears at the start of the sentence before the verb."
+   ],
+   "signs": [
+    "drink",
+    "hot",
+    "later"
+   ],
+   "pool": [
+    "drink",
+    "many",
+    "paper",
+    "tell",
+    "later",
+    "clothes",
+    "chair",
+    "hot"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3feb9c9d851b496b",
+   "title": "A Hot Black Bird",
+   "sentences": [
+    {
+     "english": "The black bird is hot.",
+     "gloss": [
+      "BIRD",
+      "BLACK",
+      "HOT"
+     ]
+    },
+    {
+     "english": "All is hot.",
+     "gloss": [
+      "ALL",
+      "HOT"
+     ]
+    }
+   ],
+   "structure": [
+    "The noun and its color ('BIRD BLACK') establish the topic first, followed by the condition ('HOT') with no sign for 'is'.",
+    "The topic ('ALL') is stated before the predicate adjective ('HOT') without a linking verb."
+   ],
+   "signs": [
+    "all",
+    "bird",
+    "black",
+    "hot"
+   ],
+   "pool": [
+    "black",
+    "all",
+    "hot",
+    "cook",
+    "book",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3d6e17acdaa405cd",
+   "title": "The Bird Eats All",
+   "sentences": [
+    {
+     "english": "Cooking is finished.",
+     "gloss": [
+      "COOK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "The bird eats all of it.",
+     "gloss": [
+      "BIRD",
+      "EAT",
+      "ALL"
+     ]
+    }
+   ],
+   "structure": [
+    "The completion sign FINISH is placed directly after the verb COOK instead of using a helping verb like 'is'.",
+    "ASL places the quantifier ALL after the verb to show completion without needing extra pronoun words like 'of it'."
+   ],
+   "signs": [
+    "all",
+    "bird",
+    "cook",
+    "eat",
+    "finish"
+   ],
+   "pool": [
+    "dark",
+    "finish",
+    "all",
+    "eat",
+    "time",
+    "go",
+    "need",
+    "cook",
+    "walk",
+    "who",
+    "orange",
+    "bird"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "659530709ed87931",
+   "title": "Need Many Chairs",
+   "sentences": [
+    {
+     "english": "Many chairs are needed.",
+     "gloss": [
+      "CHAIR",
+      "MANY",
+      "NEED"
+     ]
+    },
+    {
+     "english": "Go help.",
+     "gloss": [
+      "GO",
+      "HELP"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic (CHAIR) and quantity (MANY) come before the verb (NEED), omitting the English passive helper 'are'.",
+    "The action verbs GO and HELP combine directly without the English connector 'and'."
+   ],
+   "signs": [
+    "chair",
+    "go",
+    "help",
+    "many",
+    "need"
+   ],
+   "pool": [
+    "need",
+    "all",
+    "drink",
+    "year",
+    "black",
+    "no",
+    "help",
+    "go",
+    "chair",
+    "yes",
+    "paper",
+    "many"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "3462a33e9b72547c",
+   "title": "A Hot Busy Day",
+   "sentences": [
+    {
+     "english": "The man is hot.",
+     "gloss": [
+      "MAN",
+      "HOT"
+     ]
+    },
+    {
+     "english": "The man drinks.",
+     "gloss": [
+      "MAN",
+      "DRINK"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL uses topic-comment structure (MAN followed by HOT) without the English linking verb 'is'.",
+    "The subject MAN directly precedes the verb DRINK with no articles needed."
+   ],
+   "signs": [
+    "drink",
+    "hot",
+    "man"
+   ],
+   "pool": [
+    "man",
+    "hot",
+    "bird",
+    "tell",
+    "drink",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "2439e574e9388a76",
+   "title": "Mother at Home",
+   "sentences": [
+    {
+     "english": "Mother colors the book.",
+     "gloss": [
+      "BOOK",
+      "MOTHER",
+      "COLOR"
+     ]
+    },
+    {
+     "english": "Mother can cook.",
+     "gloss": [
+      "MOTHER",
+      "COOK",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic BOOK comes first, followed by the subject and verb MOTHER COLOR.",
+    "The modal CAN is placed at the end of the sentence following the verb COOK."
+   ],
+   "signs": [
+    "book",
+    "can",
+    "color",
+    "cook",
+    "mother"
+   ],
+   "pool": [
+    "can",
+    "mother",
+    "accident",
+    "drink",
+    "book",
+    "color",
+    "basketball",
+    "cook"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "37201f2e797191a3",
+   "title": "Done With Book Work",
+   "sentences": [
+    {
+     "english": "The book work is finished.",
+     "gloss": [
+      "BOOK",
+      "WORK",
+      "FINISH"
+     ]
+    },
+    {
+     "english": "It is not time for Mother to work.",
+     "gloss": [
+      "TIME",
+      "MOTHER",
+      "WORK",
+      "NO"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic 'BOOK WORK' comes first, followed by 'FINISH' to mark that the action is completed.",
+    "The time sign 'TIME' comes first, and the negation 'NO' is placed at the end of the sentence."
+   ],
+   "signs": [
+    "book",
+    "finish",
+    "mother",
+    "no",
+    "time",
+    "work"
+   ],
+   "pool": [
+    "finish",
+    "no",
+    "mother",
+    "time",
+    "work",
+    "book"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "7ae89f6122fd877c",
+   "title": "A Birthday Walk Surprise",
+   "sentences": [
+    {
+     "english": "Now is Mother's birthday.",
+     "gloss": [
+      "NOW",
+      "MOTHER",
+      "BIRTHDAY"
+     ]
+    },
+    {
+     "english": "Mother can walk!",
+     "gloss": [
+      "MOTHER",
+      "WALK",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "The time sign NOW comes first to set the time frame, and the English verb 'is' is omitted.",
+    "The modal verb CAN is placed after the action verb WALK."
+   ],
+   "signs": [
+    "birthday",
+    "can",
+    "mother",
+    "now",
+    "walk"
+   ],
+   "pool": [
+    "no",
+    "now",
+    "can",
+    "deaf",
+    "birthday",
+    "mother",
+    "walk"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "f6c82629b309878b",
+   "title": "Hot Black Apple",
+   "sentences": [
+    {
+     "english": "The apple is hot.",
+     "gloss": [
+      "APPLE",
+      "HOT"
+     ]
+    },
+    {
+     "english": "The cook is black.",
+     "gloss": [
+      "COOK",
+      "BLACK"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic APPLE first, comment HOT second.",
+    "Topic COOK first, comment BLACK second."
+   ],
+   "signs": [
+    "apple",
+    "black",
+    "cook",
+    "hot"
+   ],
+   "pool": [
+    "black",
+    "color",
+    "cook",
+    "hot",
+    "apple"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "2c72be37268848a2",
+   "title": "Deaf Man Book",
+   "sentences": [
+    {
+     "english": "Deaf man paper",
+     "gloss": [
+      "DEAF",
+      "MAN",
+      "PAPER"
+     ]
+    }
+   ],
+   "structure": [
+    "Topic-comment structure places the person before the object."
+   ],
+   "signs": [
+    "deaf",
+    "man",
+    "paper"
+   ],
+   "pool": [
+    "book",
+    "apple",
+    "africa",
+    "bird",
+    "black",
+    "paper",
+    "man",
+    "deaf"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "8cdb1181a399a8b3",
+   "title": "Work Now In Dark",
+   "sentences": [
+    {
+     "english": "Now dark.",
+     "gloss": [
+      "NOW",
+      "DARK"
+     ]
+    },
+    {
+     "english": "Hearing year work.",
+     "gloss": [
+      "YEAR",
+      "HEARING",
+      "COLOR"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign NOW comes first before DARK.",
+    "Time sign YEAR comes first before HEARING and COLOR."
+   ],
+   "signs": [
+    "color",
+    "dark",
+    "hearing",
+    "now",
+    "year"
+   ],
+   "pool": [
+    "year",
+    "color",
+    "dark",
+    "now",
+    "hearing"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "0ac873fc74b72aa6",
+   "title": "Man Apple",
+   "sentences": [
+    {
+     "english": "Now the man has an apple.",
+     "gloss": [
+      "NOW",
+      "MAN",
+      "APPLE"
+     ]
+    },
+    {
+     "english": "Yes, the man.",
+     "gloss": [
+      "YES",
+      "MAN"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign NOW comes first before the topic.",
+    "Affirmation YES precedes the topic MAN."
+   ],
+   "signs": [
+    "apple",
+    "man",
+    "now",
+    "yes"
+   ],
+   "pool": [
+    "man",
+    "yes",
+    "apple",
+    "bird",
+    "now"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "c72f2c069977ca9c",
+   "title": "Mother Walks Time",
+   "sentences": [
+    {
+     "english": "Time to walk",
+     "gloss": [
+      "TIME",
+      "WALK"
+     ]
+    },
+    {
+     "english": "Mother can walk",
+     "gloss": [
+      "MOTHER",
+      "WALK",
+      "CAN"
+     ]
+    }
+   ],
+   "structure": [
+    "Time sign is placed first in ASL",
+    "Topic comes before the modal verb"
+   ],
+   "signs": [
+    "can",
+    "mother",
+    "time",
+    "walk"
+   ],
+   "pool": [
+    "can",
+    "chair",
+    "time",
+    "apple",
+    "walk",
+    "mother"
+   ],
+   "model": "gemini-flash-lite-latest"
+  },
+  {
+   "key": "853d96d07754d501",
+   "title": "Time to Cook and Eat",
+   "sentences": [
+    {
+     "english": "It is time to cook and eat.",
+     "gloss": [
+      "TIME",
+      "COOK",
+      "EAT"
+     ]
+    }
+   ],
+   "structure": [
+    "The time concept (TIME) is placed first, followed directly by the actions without English linking words like 'it is', 'to', or 'and'."
+   ],
+   "signs": [
+    "cook",
+    "eat",
+    "time"
+   ],
+   "pool": [
+    "cook",
+    "time",
+    "clothes",
+    "drink",
+    "eat",
+    "dark"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "71f5bfe20b7738a3",
+   "title": "Helping The Bird",
+   "sentences": [
+    {
+     "english": "The Deaf person helped the bird.",
+     "gloss": [
+      "DEAF",
+      "HELP",
+      "BIRD"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits English articles like 'the' and uses the sign DEAF directly as the subject without adding 'person'."
+   ],
+   "signs": [
+    "bird",
+    "deaf",
+    "help"
+   ],
+   "pool": [
+    "help",
+    "bird",
+    "deaf",
+    "finish",
+    "clothes"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "c8ecbb822f976383",
+   "title": "Going to the Apple",
+   "sentences": [
+    {
+     "english": "The hearing person goes to the apple.",
+     "gloss": [
+      "HEARING",
+      "GO",
+      "APPLE"
+     ]
+    },
+    {
+     "english": "The apple is orange.",
+     "gloss": [
+      "APPLE",
+      "ORANGE"
+     ]
+    }
+   ],
+   "structure": [
+    "ASL omits 'the' and the preposition 'to', directly signing the subject, verb, and destination.",
+    "ASL uses topic-comment order (noun then descriptor) and omits the linking verb 'is'."
+   ],
+   "signs": [
+    "apple",
+    "go",
+    "hearing",
+    "orange"
+   ],
+   "pool": [
+    "book",
+    "go",
+    "hearing",
+    "orange",
+    "apple"
+   ],
+   "model": "gemini-flash-latest"
+  },
+  {
+   "key": "a8bfb4bab592040a",
+   "title": "Books Can Help",
+   "sentences": [
+    {
+     "english": "A book can help.",
+     "gloss": [
+      "BOOK",
+      "CAN",
+      "HELP"
+     ]
+    },
+    {
+     "english": "Drinking is finished.",
+     "gloss": [
+      "DRINK",
+      "FINISH"
+     ]
+    }
+   ],
+   "structure": [
+    "The topic BOOK comes first, with the English article 'a' omitted.",
+    "The completion sign FINISH is placed after the verb DRINK to indicate the action is done, with no linking verb 'is'."
+   ],
+   "signs": [
+    "book",
+    "can",
+    "drink",
+    "finish",
+    "help"
+   ],
+   "pool": [
+    "no",
+    "book",
+    "drink",
+    "year",
+    "finish",
+    "help",
+    "can"
+   ],
+   "model": "gemini-flash-latest"
+  }
+ ],
+ "made": "2026-11-29"
+}

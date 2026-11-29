@@ -20,7 +20,7 @@ from auth.dependencies import GUEST_EMAIL, get_current_user
 from config import settings
 from db.models import PracticeStory, SentenceAttempt, Sign, SignProgress, User
 from db.session import get_db
-from services import coach_writer, example_videos, story_service
+from services import coach_writer, example_videos, story_bank, story_service
 from services.keypoint_service import keypoint_service
 from services.model_service import model_service
 from services.signs_service import signs_service
@@ -56,16 +56,21 @@ def _sign_card(w: str, p: SignProgress | None) -> dict:
 
 
 @router.get("/pool")
-def pool(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+async def pool(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
     prog, usable = _progress(db, user.id), _story_signs()
-    if _is_guest(user):
-        return {"learned": [_sign_card(w, prog.get(w)) for w in sorted(usable)], "practising": [],
-                "min_signs": MIN_SIGNS, "unlocked": True, "ai": story_service.enabled(), "demo": True}
-    learned = sorted(w for w in usable if prog.get(w) and prog[w].completed)
-    practising = sorted(w for w in usable if prog.get(w) and not prog[w].completed and prog[w].total_attempts)
-    return {"learned": [_sign_card(w, prog.get(w)) for w in learned],
+    guest = _is_guest(user)
+    learned = sorted(usable) if guest else sorted(w for w in usable if prog.get(w) and prog[w].completed)
+    practising = [] if guest else sorted(w for w in usable if prog.get(w) and not prog[w].completed and prog[w].total_attempts)
+    unlocked = len(learned) >= MIN_SIGNS
+    ready = db.query(PracticeStory).filter(PracticeStory.user_id == user.id, PracticeStory.ready.is_(True)).count()
+    ready_made = ready + len(story_bank.fitting(set(learned), set())) if unlocked else 0
+    if unlocked:
+        story_bank.schedule_fill(user.id, usable, MIN_SIGNS, learned if guest else None)
+    return {"stories": unlocked and (story_service.enabled() or ready_made > 0), "ready_made": ready_made,
+            **({"demo": True} if guest else {}),
+            "learned": [_sign_card(w, prog.get(w)) for w in learned],
             "practising": [_sign_card(w, prog.get(w)) for w in practising],
-            "min_signs": MIN_SIGNS, "unlocked": len(learned) >= MIN_SIGNS, "ai": story_service.enabled()}
+            "min_signs": MIN_SIGNS, "unlocked": unlocked, "ai": story_service.enabled()}
 
 
 class StoryRequest(BaseModel):
@@ -74,29 +79,55 @@ class StoryRequest(BaseModel):
 
 @router.post("/story")
 async def new_story(req: StoryRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
-    if not story_service.enabled():
-        raise HTTPException(503, "Stories need an AI key (GEMINI_API_KEY) on the server.")
+    """A story for this learner: one written ahead for them, else an unseen one from the shared
+    bank that uses only their learned signs (both instant, no AI call), else written live.
+    Then their ready stories are topped up in the background."""
+    from datetime import datetime, timezone
     prog, usable = _progress(db, user.id), _story_signs()
-    learned = list(usable) if _is_guest(user) else [w for w in usable if prog.get(w) and prog[w].completed]
+    guest = _is_guest(user)
+    learned = sorted(usable) if guest else sorted(w for w in usable if prog.get(w) and prog[w].completed)
     if len(learned) < MIN_SIGNS:
         raise HTTPException(400, f"Learn {MIN_SIGNS - len(learned)} more sign(s) to unlock stories.")
-    practising = [w for w in usable if prog.get(w) and not prog[w].completed and prog[w].total_attempts]
-    stretch = None
-    if req.stretch and practising:
-        import random
-        stretch = random.choice(practising)
-    recent = db.query(PracticeStory).filter(PracticeStory.user_id == user.id).order_by(PracticeStory.created_at.desc()).limit(6).all()
-    avoid = [r.title + ": " + " / ".join(" ".join(s["gloss"]) for s in json.loads(r.content)["sentences"]) for r in recent]
-    try:
-        story = await story_service.write_story(learned, stretch, avoid)
-    except RuntimeError as e:
-        raise HTTPException(502, f"Couldn't write a story right now ({e}). Try again.")
-    row = PracticeStory(user_id=user.id, title=story["title"],
-                        content=json.dumps({"sentences": story["sentences"], "structure": story["structure"]}))
-    db.add(row)
+    now = datetime.now(timezone.utc)
+    mine = db.query(PracticeStory).filter(PracticeStory.user_id == user.id).all()
+    row, how, stretch, model, seconds = None, "", None, "", 0.0
+    if not req.stretch:
+        ready = sorted((s for s in mine if s.ready), key=lambda s: s.created_at)
+        if ready:
+            row, how = ready[0], "ready"
+            row.ready, row.shown_at = False, now
+        else:
+            seen = {s.bank_key for s in mine if s.bank_key}
+            b = story_bank.pick_from_bank(set(learned), seen)
+            if b is None and not story_service.enabled():
+                b = story_bank.pick_from_bank(set(learned), set())    # no AI: repeats beat nothing
+            if b is not None:
+                row, how = PracticeStory(user_id=user.id, title=b["title"], source="bank", bank_key=b["key"], shown_at=now,
+                                         content=json.dumps({"sentences": b["sentences"], "structure": b["structure"]})), "bank"
+                db.add(row)
+    if row is None:
+        if not story_service.enabled():
+            raise HTTPException(503, "Stories need an AI key (GEMINI_API_KEY) on the server.")
+        practising = [w for w in usable if prog.get(w) and not prog[w].completed and prog[w].total_attempts]
+        if req.stretch and practising and not guest:
+            import random
+            stretch = random.choice(practising)
+        recent = sorted(mine, key=lambda s: s.created_at)[-6:]
+        avoid = [r.title + ": " + " / ".join(" ".join(s["gloss"]) for s in json.loads(r.content)["sentences"]) for r in recent]
+        try:
+            story = await story_service.write_story(learned, stretch, avoid)
+        except RuntimeError as e:
+            raise HTTPException(502, f"Couldn't write a story right now ({e}). Try again.")
+        row, how, model, seconds = PracticeStory(user_id=user.id, title=story["title"], source="ai", shown_at=now,
+                                                 content=json.dumps({"sentences": story["sentences"], "structure": story["structure"]})), \
+            "live", story["model"], story["seconds"]
+        db.add(row)
     db.commit()
-    words = [g.lower() for s in story["sentences"] for g in s["gloss"]]
-    return {"id": row.id, **story, "stretch": stretch,
+    story_bank.schedule_fill(user.id, usable, MIN_SIGNS, learned if guest else None)
+    content = json.loads(row.content)
+    words = [g.lower() for s in content["sentences"] for g in s["gloss"]]
+    return {"id": row.id, "title": row.title, "sentences": content["sentences"], "structure": content.get("structure", []),
+            "how": how, "model": model or ("ready-made" if how != "live" else ""), "seconds": seconds, "stretch": stretch,
             "signs": [_sign_card(w, prog.get(w)) for w in words]}
 
 

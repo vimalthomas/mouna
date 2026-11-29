@@ -86,6 +86,12 @@ class PracticeStory(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True, nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)   # JSON: sentences (english + gloss), structure notes
+    # "bank" = from the shared pre-written bank (no AI call); "ai" = written for this learner
+    source: Mapped[str] = mapped_column(String(8), default="ai", server_default="ai", nullable=False)
+    bank_key: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    # written ahead in the background and not shown yet (the learner's "ready" stories)
+    ready: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    shown_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
 
 

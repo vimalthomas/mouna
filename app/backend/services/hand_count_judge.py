@@ -62,9 +62,6 @@ async def _ask(image: bytes, prompt: str) -> dict | None:
     global _client
     from google import genai
     from google.genai import types
-    if _client is None:
-        _client = genai.Client(api_key=settings.gemini_api_key,
-                               http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1)))
     loop = asyncio.get_running_loop()
     deadline = loop.time() + TOTAL_BUDGET_S
     # the models the benchmark used: Flash first, Lite if Flash is busy
@@ -72,6 +69,9 @@ async def _ask(image: bytes, prompt: str) -> dict | None:
         remaining = deadline - loop.time()
         if remaining <= 1:
             break
+        if _client is None:
+            _client = genai.Client(api_key=settings.gemini_api_key,
+                                   http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1)))
         try:
             r = await asyncio.wait_for(_client.aio.models.generate_content(
                 model=model,
@@ -81,6 +81,8 @@ async def _ask(image: bytes, prompt: str) -> dict | None:
             return {**llm_judge.parse_answer(json.loads(r.text)), "model": model}
         except Exception as e:  # noqa: BLE001 -- busy / timeout / bad JSON: next model, then give up
             logger.warning("hand-count judge: %s unavailable (%s: %s)", model, type(e).__name__, str(e)[:120])
+            if not isinstance(e, json.JSONDecodeError):
+                _client = None   # dead connection after sleep / network change: make a new client next time
     return None
 
 

@@ -379,6 +379,15 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                 })
                 if coach_writer.ai_enabled():
                     asyncio.create_task(_send_ai_wording(websocket, target_sign, description, score, coaching.attempts))
+                if newly_completed:
+                    # v5: a sign just became "learned" -- from the 5th on, write a couple of
+                    # Practice stories ahead so they're ready (no wait, no AI call when opened)
+                    try:
+                        from routers.practice import MIN_SIGNS, _story_signs
+                        from services import story_bank
+                        story_bank.schedule_fill(coaching.user_id, _story_signs(), MIN_SIGNS)
+                    except Exception:  # noqa: BLE001 -- never break the coaching result
+                        logger.exception("couldn't schedule ready stories")
                 if check_hands:
                     asyncio.create_task(_send_hand_count_check(websocket, target_sign, attempt_frames, attempt_keypoints,
                                                                score, coaching.attempts))

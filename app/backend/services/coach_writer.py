@@ -195,11 +195,11 @@ async def _gemini(system: str, turns: list[dict]) -> str | None:
     try:
         from google import genai
         from google.genai import types
-        if _gemini_client is None:
+        def make_client():
             # No SDK retries: a busy model must fail fast so the learner's
             # result isn't held up (we fall through to the next model, then
             # the template). Bug: a hung retry left "nothing happens" after recording.
-            _gemini_client = genai.Client(api_key=settings.gemini_api_key, http_options=types.HttpOptions(
+            return genai.Client(api_key=settings.gemini_api_key, http_options=types.HttpOptions(
                 retry_options=types.HttpRetryOptions(attempts=1)))  # time limit: asyncio.wait_for below
         contents = [{"role": "model" if t["role"] == "assistant" else "user", "parts": [{"text": t["content"]}]}
                     for t in turns]
@@ -213,6 +213,8 @@ async def _gemini(system: str, turns: list[dict]) -> str | None:
             remaining = deadline - loop.time()
             if remaining <= 0.5:
                 break
+            if _gemini_client is None:
+                _gemini_client = make_client()
             resp = await asyncio.wait_for(_gemini_client.aio.models.generate_content(
                 model=model, contents=contents,
                 config=types.GenerateContentConfig(
@@ -224,6 +226,9 @@ async def _gemini(system: str, turns: list[dict]) -> str | None:
                 return text
         except Exception as e:  # noqa: BLE001 -- busy/retired/key error: try the next model, then the template
             logger.warning("Gemini %s unavailable (%s: %s)", model, type(e).__name__, str(e)[:120])
+            # a long-running server's connections die after sleep / network changes and every
+            # call then hangs to its time limit: make a fresh client for the next attempt
+            _gemini_client = None
     return None
 
 

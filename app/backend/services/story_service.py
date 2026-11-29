@@ -60,6 +60,15 @@ def _gemini():
     return _client
 
 
+def reset_client() -> None:
+    """Drop the cached client after a failed call. A long-running server keeps
+    its HTTP connections; after the computer sleeps or the network changes they
+    go dead and every later call hangs until it times out (stories stopped
+    working on a backend that had run for days). The next call makes a new one."""
+    global _client
+    _client = None
+
+
 def check(story: dict, vocab: set[str]) -> str | None:
     """None if the story only uses signs in `vocab` and has the right shape, else what's wrong."""
     sents = story.get("sentences")
@@ -77,7 +86,7 @@ def check(story: dict, vocab: set[str]) -> str | None:
     return None if total <= 8 else "at most 8 signs in total"
 
 
-async def write_story(pool: list[str], stretch: str | None = None, avoid: list[str] | None = None) -> dict:
+async def write_story(pool: list[str], stretch: str | None = None, avoid: list[str] | None = None, short: bool = False) -> dict:
     """A checked story from `pool` (lowercase glosses). `stretch`: one not-yet-learned sign to include.
     Raises RuntimeError if no valid story comes back within the time budget."""
     from google.genai import types
@@ -88,7 +97,8 @@ async def write_story(pool: list[str], stretch: str | None = None, avoid: list[s
     must = (f"Use the sign {stretch.upper()} once (the learner is still practising it).\n" if stretch else "")
     av = ("Make it different from these recent stories: " + " | ".join((avoid or [])[-6:]) + "\n") if avoid else ""
     prompt = PROMPT.format(vocab=", ".join(w.upper() for w in offer), must=must, avoid=av) + \
-        f"\nLoose theme, if the signs allow: {random.choice(THEMES)}."
+        f"\nLoose theme, if the signs allow: {random.choice(THEMES)}." + \
+        ("\nMake it very short: ONE sentence of 2 or 3 signs." if short else "")
     problem, t0 = None, time.time()
     for attempt in range(4):
         text = prompt + (f"\nYour previous answer was rejected: {problem}. Fix that." if problem else "")
@@ -117,4 +127,6 @@ async def write_story(pool: list[str], stretch: str | None = None, avoid: list[s
                 break    # answered, but wrongly: ask again with the problem stated
             except Exception as e:  # noqa: BLE001 -- busy / timeout / bad JSON: next model
                 logger.warning("story: %s failed after %.0fs (%s)", model, time.time() - t0, type(e).__name__)
+                if not isinstance(e, json.JSONDecodeError):
+                    reset_client()
     raise RuntimeError(f"no valid story ({problem or 'no answer'})")

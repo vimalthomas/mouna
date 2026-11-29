@@ -6,11 +6,15 @@ import { SkinData } from '../models/sign.model';
 
 /** v5 Practice tab: stories from learned signs, the sentence avatar, sign-by-sign grading, history. */
 export interface PracticeSign { word: string; description: string; video_url: string | null; learned: boolean; tries: number; }
-export interface PracticePool { learned: PracticeSign[]; practising: PracticeSign[]; min_signs: number; unlocked: boolean; ai: boolean; demo?: boolean; }
+export interface PracticePool { learned: PracticeSign[]; practising: PracticeSign[]; min_signs: number; unlocked: boolean; ai: boolean; demo?: boolean;
+  /** a story can be served: AI is on, or a ready-made one fits the learned signs */
+  stories: boolean; ready_made: number; }
 export interface StorySentence { english: string; gloss: string[]; }
 export interface Story {
   id: number; title: string; sentences: StorySentence[]; structure: string[];
   signs: PracticeSign[]; stretch: string | null; model: string; seconds: number;
+  /** where it came from: written ahead for you, the shared bank, or live */
+  how: 'ready' | 'bank' | 'live';
 }
 export interface SentenceClip extends SkinData { segments: { sign: string; start: number; end: number }[]; }
 export interface SignScore {

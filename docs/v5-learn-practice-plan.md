@@ -88,3 +88,13 @@ Lab prototype: `~/mouna/mouna-lab/lab/stories/` (branch `lab/v5-stories`), http:
   (a WHO clip graded "good" as BIRD, both one hand at the mouth). Idea to test: within a sentence, flag a
   sign when the attempt is closer to ANOTHER sign of the same sentence than to the target.
 - Vocabulary has no pronouns yet, so stories are simple; next step is the ~40 story signs.
+
+## Pronouns and letters: status (2026-11-30)
+Clips approved: 9 pronouns (9-21 each, ASL Citizen), 26 letters (8+ each; C L X Y Z are only our own recordings).
+Decision: retraining the model with them is left to the later training phase; until then they are graded without it.
+Measured on signers held out (scripts/validate_*):
+- Pronouns, model fingerprint (untrained): right pronoun accepted 67%, another accepted 0.6%.
+- Pronouns, part scores alone: accepted 68%, another accepted 3%; HE/HIS/YOU get mistaken for THEY.
+  Main limit: only ~5 signers per pronoun in each cloud. Reviewing ~20 more ASL Citizen clips each helps now and for training.
+- Letters, model fingerprint: right letter 42%. Dedicated finger-shape check: 72% for an unseen person
+  (weak: R/U, N/M, P/Q, J/I, S/E). Needs more signers (FSboard) before letters are graded.

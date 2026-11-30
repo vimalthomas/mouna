@@ -4,7 +4,8 @@
 dedicated handshape check instead: per clip, the signing hand's shape while held
 (wrist-centred, scaled by palm size, left hands mirrored, orientation kept since
 G/H, K/P, U/H differ only in orientation; finger bend angles; J and Z also get
-the tip's path), then a simple classifier.
+the tip's path), then a simple classifier. The shape is taken from the steadiest
+10 frames (clips include raising and lowering the hand).
 Tested on people it never saw: each signer's clips are held out in turn
 (our own recordings are one signer, so when they're held out C, L, X, Y, Z can't
 be tested: no other signer made them).
@@ -35,6 +36,21 @@ def hand_frames(flat):
     return H[present], left, k[present, :33]
 
 
+def held(P, H, win=10):
+    """The steadiest stretch of the clip: clips include raising the hand into the
+    letter and lowering it after, so use the window where the shape and the hand's
+    place change least."""
+    n = len(P)
+    if n <= win:
+        return P
+    shape_move = np.r_[0, np.abs(np.diff(P[:, :, :2], axis=0)).mean((1, 2))]
+    place_move = np.r_[0, np.linalg.norm(np.diff(H[:, 0, :2], axis=0), axis=1) * 20]
+    m = shape_move + place_move
+    cost = np.convolve(m, np.ones(win), "valid")
+    i = int(np.argmin(cost))
+    return P[i:i + win]
+
+
 def features(flat):
     H, left, pose = hand_frames(flat)
     if len(H) < 5:
@@ -45,8 +61,7 @@ def features(flat):
     P = H - H[:, :1]
     scale = np.linalg.norm(P[:, 9], axis=1, keepdims=True)[..., None] + 1e-6
     P = P / scale
-    n = len(P); mid = P[n // 4: max(n // 4 + 1, 3 * n // 4)]
-    shape = np.median(mid, 0)                                      # 21x3 held shape
+    shape = np.median(held(P, H), 0)                               # 21x3 held shape
     ang = []
     for ch in CHAINS:                                              # finger bend: cos of each joint
         for a, b, c in zip(ch, ch[1:], ch[2:]):

@@ -98,3 +98,6 @@ Measured on signers held out (scripts/validate_*):
   Main limit: only ~5 signers per pronoun in each cloud. Reviewing ~20 more ASL Citizen clips each helps now and for training.
 - Letters, model fingerprint: right letter 42%. Dedicated finger-shape check: 72% for an unseen person
   (weak: R/U, N/M, P/Q, J/I, S/E). Needs more signers (FSboard) before letters are graded.
+- After reviewing ~20 more clips per pronoun (28-33 approved each), same held-out-signer test:
+  parts 76% (wrong pronoun 3%), fingerprint 76% (3%), EITHER passes 90% (5%), both 62% (1%).
+  Plan: for signs the model was not trained on, verdict "good" when the part scores OR the fingerprint pass.

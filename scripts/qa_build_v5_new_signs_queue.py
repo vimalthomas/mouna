@@ -20,6 +20,8 @@ from pathlib import Path
 BASE = Path.home() / "mouna/mouna"                      # baseline repo: data/raw, decisions, the review tool
 OUT = BASE / "data/silver/qa/review_queue_v5_new_signs.json"
 TARGET_OK, SPARE = 8, 3
+PRONOUN_TARGET_OK = 30   # pronouns: more signers make the part-score clouds usable (2026-11-30)
+N_REFERENCE = 3          # approved clips shown first for each sign, so the reviewer sees what passed
 
 PRONOUNS = {   # word -> how it's made (ASL Citizen glosses; THEY has two forms)
     "me": "Index finger points to your own chest (I / ME)",
@@ -96,21 +98,38 @@ def main() -> None:
     for w in list(PRONOUNS) + list(LETTERS):
         todo = [c for c in clips.get(w, []) if c["video_id"] not in done]
         n_ok = len([c for c in clips.get(w, []) if c["video_id"] in done and done[c["video_id"]] == "ok"])
-        if n_ok >= TARGET_OK:                 # enough approved already: nothing more to review
+        target = PRONOUN_TARGET_OK if w in PRONOUNS else TARGET_OK
+        if n_ok >= target:                    # enough approved already: nothing more to review
             summary.append(f"{w.upper()}:done ({n_ok} ok)")
             continue
         seen, first, rest = set(), [], []
         for c in todo:                        # one clip per signer first
             (rest if c["signer"] in seen else first).append(c)
             seen.add(c["signer"])
-        pick = (first + rest)[:TARGET_OK + SPARE]
+        pick = (first + rest)[:max(target - n_ok, 0) + SPARE]
         kind = "pronoun" if w in PRONOUNS else "letter"
+        if not pick:
+            continue
+        approved = [c for c in clips.get(w, []) if done.get(c["video_id"]) == "ok"]
+        refs, seen_r = [], set()
+        for c in approved:                    # different signers first
+            if c["signer"] not in seen_r:
+                refs.append(c); seen_r.add(c["signer"])
+        refs = (refs + [c for c in approved if c not in refs])[:N_REFERENCE]
+        examples = ["/raw/" + c["video_path"].removeprefix("data/raw/") for c in refs]
+        for c in refs:
+            queue.append({**{k: v for k, v in c.items() if k != "signer"}, "reference": True,
+                          "description": (PRONOUNS.get(w) or f"Letter {w.upper()}: {LETTERS[w]}"),
+                          "start_time": None, "end_time": None, "trim_status": "whole_file",
+                          "hand_detect_rate": None, "num_frames": None, "confidence": None, "flags": [],
+                          "reason": f"ALREADY APPROVED {kind} {w.upper()}: shown for comparison before the new clips"})
         for c in pick:
             queue.append({**{k: v for k, v in c.items() if k != "signer"},
                           "description": (PRONOUNS.get(w) or f"Letter {w.upper()}: {LETTERS[w]}"),
                           "start_time": None, "end_time": None, "trim_status": "whole_file",
                           "hand_detect_rate": None, "num_frames": None, "confidence": None, "flags": [],
-                          "reason": f"v5 new {kind} {w.upper()}: {len(clips.get(w, []))} clips, reviewing {len(pick)}"})
+                          "approved_examples": examples,
+                          "reason": f"v5 new {kind} {w.upper()}: {n_ok} approved so far, reviewing {len(pick)} more"})
         summary.append(f"{w.upper()}:{len(pick)}/{len(clips.get(w, []))}" + (f" ({n_ok} decided)" if n_ok else ""))
     OUT.write_text(json.dumps(queue, indent=1))
     print(f"{len(queue)} clips -> {OUT}")

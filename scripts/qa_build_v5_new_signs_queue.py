@@ -62,9 +62,9 @@ LETTERS = {
 }
 
 
-def decided() -> set[str]:
+def decided() -> dict[str, str]:
     p = BASE / "data/silver/qa/review_decisions.csv"
-    return {r["video_id"] for r in csv.DictReader(open(p))} if p.exists() else set()
+    return {r["video_id"]: r["decision"] for r in csv.DictReader(open(p))} if p.exists() else {}
 
 
 def main() -> None:
@@ -95,7 +95,10 @@ def main() -> None:
     queue, summary = [], []
     for w in list(PRONOUNS) + list(LETTERS):
         todo = [c for c in clips.get(w, []) if c["video_id"] not in done]
-        n_ok = len([c for c in clips.get(w, []) if c["video_id"] in done])
+        n_ok = len([c for c in clips.get(w, []) if c["video_id"] in done and done[c["video_id"]] == "ok"])
+        if n_ok >= TARGET_OK:                 # enough approved already: nothing more to review
+            summary.append(f"{w.upper()}:done ({n_ok} ok)")
+            continue
         seen, first, rest = set(), [], []
         for c in todo:                        # one clip per signer first
             (rest if c["signer"] in seen else first).append(c)

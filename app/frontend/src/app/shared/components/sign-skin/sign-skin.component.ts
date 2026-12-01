@@ -27,7 +27,7 @@ function loadMeshAssets() {
   return meshAssets;
 }
 
-type Hand = { g: THREE.Group; fingers: THREE.Mesh[]; tips: THREE.Mesh[]; nails: THREE.Mesh[]; palm: THREE.Mesh; pts: THREE.Vector3[] };
+type Hand = { g: THREE.Group; fingers: THREE.Mesh[]; tips: THREE.Mesh[]; palm: THREE.Mesh; pts: THREE.Vector3[] };
 
 // Each finger as one smooth tapered tube: landmark chain and relative thickness at each point.
 const FINGERS: { chain: number[]; r: number[] }[] = [
@@ -38,92 +38,51 @@ const FINGERS: { chain: number[]; r: number[] }[] = [
   { chain: [17, 18, 19, 20], r: [0.86, 0.79, 0.71, 0.65] },// pinky
 ];
 
-/** A smooth tube through `pts` whose radius follows `radii` (one per point), with UVs. */
+/** A smooth tube through `pts` whose radius follows `radii` (one per point). */
 function taperedTube(pts: THREE.Vector3[], radii: number[], segs = 18, around = 12): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
   const frames = curve.computeFrenetFrames(segs, false);
-  const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
+  const pos: number[] = [], nor: number[] = [], idx: number[] = [];
   for (let i = 0; i <= segs; i++) {
     const t = i / segs, p = curve.getPointAt(t), N = frames.normals[i], B = frames.binormals[i];
     const f = t * (radii.length - 1), k = Math.min(radii.length - 2, Math.floor(f));
     const r = radii[k] + (radii[k + 1] - radii[k]) * (f - k);
-    for (let j = 0; j <= around; j++) {
+    for (let j = 0; j < around; j++) {
       const a = (j / around) * Math.PI * 2, cx = Math.cos(a), cy = Math.sin(a);
       const n = new THREE.Vector3().addScaledVector(N, cx).addScaledVector(B, cy).normalize();
-      pos.push(p.x + n.x * r, p.y + n.y * r, p.z + n.z * r); nor.push(n.x, n.y, n.z); uv.push(j / around, t);
+      pos.push(p.x + n.x * r, p.y + n.y * r, p.z + n.z * r); nor.push(n.x, n.y, n.z);
     }
   }
-  const ring = around + 1;
   for (let i = 0; i < segs; i++) for (let j = 0; j < around; j++) {
-    const a = i * ring + j, b = i * ring + j + 1, c = (i + 1) * ring + j, d = (i + 1) * ring + j + 1;
+    const a = i * around + j, b = i * around + (j + 1) % around, c = (i + 1) * around + j, d = (i + 1) * around + (j + 1) % around;
     idx.push(a, b, c, b, d, c);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   return g;
 }
 
-// A finger as ONE blended piece: straight tapered bones, with joint balls matched to
-// the finger radius and shared-vertex smoothing so it reads as a continuous finger
-// (not beads on a string); a gentle bulge only at the base knuckle. UVs kept for the
-// skin bump. (Ported from the lab: hands/better.html.)
-const UNIT_SPHERE = new THREE.SphereGeometry(1, 16, 12);
+// A finger as RIGID bones: each phalanx is a straight tapered tube, with a rounded
+// joint sphere at every knuckle and the tip. Hinges at the joints instead of bending
+// like a smooth rubber hose (lab checkpoint hand-segmented-ok).
+const UNIT_SPHERE = new THREE.SphereGeometry(1, 14, 10);
 function boneSeg(p0: THREE.Vector3, p1: THREE.Vector3, r0: number, r1: number): THREE.BufferGeometry {
-  return taperedTube([p0.clone(), p0.clone().lerp(p1, 0.5), p1.clone()], [r0, (r0 + r1) / 2, r1], 5, 16);
+  return taperedTube([p0.clone(), p0.clone().lerp(p1, 0.5), p1.clone()], [r0, (r0 + r1) / 2, r1], 4, 12);
 }
 function jointBall(p: THREE.Vector3, r: number): THREE.BufferGeometry {
   const g = UNIT_SPHERE.clone();
+  g.deleteAttribute('uv');   // match taperedTube (no uv) so geometries can merge
   g.applyMatrix4(new THREE.Matrix4().makeScale(r, r, r).premultiply(new THREE.Matrix4().makeTranslation(p.x, p.y, p.z)));
   return g;
 }
-function buildFinger(pts: THREE.Vector3[], radii: number[], mcpBulge: boolean): THREE.BufferGeometry {
+function buildFinger(pts: THREE.Vector3[], radii: number[]): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   for (let i = 0; i < pts.length - 1; i++) parts.push(boneSeg(pts[i], pts[i + 1], radii[i], radii[i + 1]));
-  for (let i = 1; i < pts.length - 1; i++) parts.push(jointBall(pts[i], radii[i] * 0.96));            // knuckles, no bulge
-  parts.push(jointBall(pts[pts.length - 1], radii[radii.length - 1] * 0.95));                          // tip
-  if (mcpBulge) parts.push(jointBall(pts[0].clone().lerp(pts[1], 0.15), radii[0] * 1.12));             // base knuckle
-  const merged = mergeVertices(mergeGeometries(parts, false)!, 1e-3);
-  merged.computeVertexNormals();
-  return merged;
-}
-/** A curved nail plate hugging the fingertip's dorsal side. */
-function nailPlate(dip: THREE.Vector3, tip: THREE.Vector3, dn: THREE.Vector3, w: THREE.Vector3, rad: number): THREE.BufferGeometry {
-  const nLen = 6, nAr = 7, arc = 0.6;
-  const u = new THREE.Vector3().subVectors(tip, dip).normalize();
-  const base = dip.clone().lerp(tip, 0.44), len = base.distanceTo(tip);
-  const pos: number[] = [], nor: number[] = [], idx: number[] = [];
-  for (let i = 0; i <= nLen; i++) {
-    const s = i / nLen, center = base.clone().addScaledVector(u, s * len), half = arc * (0.72 + 0.28 * Math.sin(s * Math.PI));
-    for (let j = 0; j <= nAr; j++) {
-      const ang = (j / nAr * 2 - 1) * half;
-      const rn = dn.clone().multiplyScalar(Math.cos(ang)).addScaledVector(w, Math.sin(ang)).normalize();
-      const p = center.clone().addScaledVector(rn, rad * 1.03);
-      pos.push(p.x, p.y, p.z); nor.push(rn.x, rn.y, rn.z);
-    }
-  }
-  const ring = nAr + 1;
-  for (let i = 0; i < nLen; i++) for (let j = 0; j < nAr; j++) { const a = i * ring + j, b = i * ring + j + 1, c = (i + 1) * ring + j, d = (i + 1) * ring + j + 1; idx.push(a, c, b, b, c, d); }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setIndex(idx);
-  return g;
-}
-/** A small tiling bump: fine ridges + pores, so skin isn't dead-flat. */
-let SKIN_BUMP: THREE.Texture | null = null;
-function skinBump(): THREE.Texture {
-  if (SKIN_BUMP) return SKIN_BUMP;
-  const s = 256, cv = document.createElement('canvas'); cv.width = cv.height = s; const x = cv.getContext('2d')!;
-  x.fillStyle = '#808080'; x.fillRect(0, 0, s, s);
-  x.lineWidth = 1; x.strokeStyle = 'rgba(255,255,255,0.4)';
-  for (let k = 0; k < 24; k++) { x.beginPath(); for (let px = 0; px <= s; px += 4) { const py = k * s / 24 + Math.sin(px / 20 + k) * 4; px ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
-  x.fillStyle = 'rgba(0,0,0,0.3)';
-  for (let k = 0; k < 800; k++) { x.beginPath(); x.arc(Math.random() * s, Math.random() * s, Math.random() * 0.8 + 0.3, 0, 7); x.fill(); }
-  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 9); t.anisotropy = 4;
-  return (SKIN_BUMP = t);
+  for (let i = 1; i < pts.length - 1; i++) parts.push(jointBall(pts[i], radii[i] * 1.02));          // knuckles
+  parts.push(jointBall(pts[pts.length - 1], radii[radii.length - 1]));                                // tip
+  return mergeGeometries(parts, false);
 }
 type Eye = { g: THREE.Group; ball: THREE.Mesh; iris: THREE.Mesh; pupil: THREE.Mesh; corners: [number, number]; ring: number[] };
 
@@ -212,11 +171,7 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
   private sideCam = new THREE.PerspectiveCamera(30, 1, 1, 100000);
 
   private skinMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#d29c74'), roughness: 0.5, metalness: 0,
-    sheen: 0.5, sheenColor: new THREE.Color('#ffd2b8'), sheenRoughness: 0.6, bumpMap: skinBump(), bumpScale: 1.0 });
-  /** palm: vertex-coloured (pinker on the palm side); colours set per frame from the look's skin tone. */
-  private palmMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.52, metalness: 0,
-    sheen: 0.55, sheenColor: new THREE.Color('#ffd2b8'), sheenRoughness: 0.6, bumpMap: skinBump(), bumpScale: 1.0 });
-  private nailMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#f0c7ad'), roughness: 0.2, clearcoat: 0.7, clearcoatRoughness: 0.3 });
+    sheen: 0.5, sheenColor: new THREE.Color('#ffd2b8'), sheenRoughness: 0.6 });
   private faceMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.55, metalness: 0,
     sheen: 0.4, sheenColor: new THREE.Color('#ffd2b8'), side: THREE.DoubleSide });
   private browMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#3b2a20'), roughness: 0.9 });
@@ -248,7 +203,7 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     this.resizeObs?.disconnect();
     this.controls?.dispose();
     this.renderer?.dispose();
-    this.hands.forEach(h => { h.palm.geometry.dispose(); h.fingers.forEach(f => f.geometry.dispose()); h.nails.forEach(f => f.geometry.dispose()); });
+    this.hands.forEach(h => { h.palm.geometry.dispose(); h.fingers.forEach(f => f.geometry.dispose()); });
     this.faceGeo.dispose();
   }
 
@@ -277,9 +232,8 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;  // soft reflected light all round
     this.scene.environmentIntensity = 0.3;  // a touch, so skin keeps its warm tone
     this.scene.add(new THREE.HemisphereLight(0xfff4ea, 0x3a3550, 0.9));
-    const key = new THREE.DirectionalLight(0xfff0e0, 1.5); key.position.set(-0.6, 0.9, 1.2); this.scene.add(key);
+    const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-0.6, 0.9, 1.2); this.scene.add(key);
     const rim = new THREE.DirectionalLight(0x9fb4ff, 0.7); rim.position.set(1, 0.2, -0.8); this.scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(0.4, -0.4, 1.6); this.scene.add(fill);  // soft front fill
 
     const { tris, conn } = await loadMeshAssets();
     this.regions = {
@@ -378,10 +332,9 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       col.needsUpdate = true;
     }
     const style = { natural: { rough: 0.5, sheen: 0.5, coat: 0 }, clay: { rough: 0.85, sheen: 0.05, coat: 0 }, studio: { rough: 0.35, sheen: 0.3, coat: 0.35 } }[l.style];
-    for (const m of [this.skinMat, this.palmMat, this.faceMat]) {
+    for (const m of [this.skinMat, this.faceMat]) {
       m.roughness = style.rough; m.sheen = style.sheen; m.clearcoat = style.coat; m.needsUpdate = true;
     }
-    this.nailMat.color.copy(skin).lerp(new THREE.Color('#fff2e8'), 0.42);   // nails: a lighter version of the skin tone
   }
 
   private makeEye(corners: [number, number], ring: number[]): Eye {
@@ -484,10 +437,9 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     const sph = new THREE.SphereGeometry(1, 16, 12);
     const fingers = FINGERS.map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), this.skinMat); g.add(m); return m; });
     const tips = FINGERS.map(() => { const m = new THREE.Mesh(sph, this.skinMat); g.add(m); return m; });  // rounded fingertips
-    const nails = FINGERS.map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), this.nailMat); g.add(m); return m; });
-    const palm = new THREE.Mesh(new THREE.BufferGeometry(), this.palmMat); g.add(palm);
+    const palm = new THREE.Mesh(new THREE.BufferGeometry(), this.skinMat); g.add(palm);
     this.scene.add(g);
-    return { g, fingers, tips, nails, palm, pts: [] };
+    return { g, fingers, tips, palm, pts: [] };
   }
 
   /** For each frame, the closest frame (earlier preferred) where `has` is true. */
@@ -720,54 +672,33 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     // finger thickness from this hand's own size (wrist -> middle knuckle is ~90 mm)
     const r = FINGER_MM * P[9].distanceTo(P[0]) / 90;
     H.pts = P;
-    const n = new THREE.Vector3().subVectors(P[5], P[0]).cross(new THREE.Vector3().subVectors(P[17], P[0])).normalize();
-    const unit = (a: THREE.Vector3, b: THREE.Vector3) => new THREE.Vector3().subVectors(a, b).normalize();
     FINGERS.forEach((fg, k) => {
       // start a little inside the palm so finger and palm read as one piece
       const pts = fg.chain.map(j => P[j].clone());
       pts[0].lerp(P[0], fg.chain[0] === 1 ? 0.25 : 0.12);
       const radii = fg.r.map(x => x * r);
       H.fingers[k].geometry.dispose();
-      H.fingers[k].geometry = buildFinger(pts, radii, fg.chain[0] !== 1);   // blended finger; base-knuckle bulge except the thumb
-      H.tips[k].visible = false;                                            // tip is part of the finger geometry now
-      // fingernail on the finger's own dorsal side (from how it bends)
-      const [a0, b0, cj, d0] = fg.chain, tip = P[d0], prev = P[cj];
-      const palmar = new THREE.Vector3()
-        .add(unit(P[0], P[a0])).add(unit(P[b0], P[a0])).add(unit(P[a0], P[b0])).add(unit(P[cj], P[b0])).add(unit(P[b0], P[cj])).add(unit(P[d0], P[cj]));
-      let dn = palmar.lengthSq() > 0.05 ? palmar.normalize().negate() : n.clone();
-      const u = unit(tip, prev); dn.addScaledVector(u, -dn.dot(u)).normalize();
-      const w = new THREE.Vector3().crossVectors(dn, u).normalize();
-      H.nails[k].geometry.dispose();
-      H.nails[k].geometry = nailPlate(prev, tip, dn, w, fg.r[3] * r);
+      H.fingers[k].geometry = buildFinger(pts, radii);   // rigid phalanges + knuckle/tip joints
+      H.tips[k].visible = false;                          // tip is now part of the finger geometry
     });
+    const n = new THREE.Vector3().subVectors(P[5], P[0]).cross(new THREE.Vector3().subVectors(P[17], P[0])).normalize();
     const c = PALM.reduce((v, j) => v.add(P[j]), new THREE.Vector3()).multiplyScalar(1 / PALM.length);
     // rounded palm: the hull of a small ball of points around each palm landmark
-    // (a flattened ball, thinner across the palm). Dense rings so the hull is rounded
-    // by construction -- no per-frame smoothing (that shrank the palm and flickered).
+    // (a flattened ball, thinner across the palm), so the outline has soft edges
     const t1 = new THREE.Vector3().subVectors(P[5], P[17]).normalize(), t2 = new THREE.Vector3().crossVectors(n, t1).normalize();
     const pts: THREE.Vector3[] = [];
     for (const j of PALM) {
       const q = P[j].clone().lerp(c, j === 0 ? 0.1 : 0.02);
       const R = r * (j === 0 ? 1.5 : j === 1 || j === 2 ? 1.25 : 1.1);
-      for (let a = 0; a < 16; a++) for (const e of [-0.88, -0.6, -0.25, 0.25, 0.6, 0.88]) {
-        const th = (a / 16) * Math.PI * 2, ring = Math.sqrt(1 - e * e);
+      for (let a = 0; a < 10; a++) for (const e of [-0.75, -0.3, 0.3, 0.75]) {
+        const th = (a / 10) * Math.PI * 2, ring = Math.sqrt(1 - e * e);
         pts.push(q.clone().addScaledVector(t1, Math.cos(th) * ring * R).addScaledVector(t2, Math.sin(th) * ring * R).addScaledVector(n, e * R * 0.95));
       }
     }
     H.palm.geometry.dispose();
     const hull = new ConvexGeometry(pts);
     hull.deleteAttribute('normal'); hull.deleteAttribute('uv');
-    const pg = H.palm.geometry = mergeVertices(hull, 1e-3);
-    pg.computeVertexNormals();
-    // two-tone: palm side (facing the signer, -n from centre) pinker, back the skin tone
-    const pos = pg.getAttribute('position'), col = new Float32Array(pos.count * 3);
-    const back = this.skinMat.color, palmC = back.clone().lerp(new THREE.Color('#d1796a'), 0.35), v = new THREE.Vector3(), cc = new THREE.Color();
-    for (let i = 0; i < pos.count; i++) {
-      v.fromBufferAttribute(pos, i).sub(c);
-      const side = THREE.MathUtils.clamp(v.dot(n) / (r * 2) + 0.5, 0, 1);
-      cc.copy(palmC).lerp(back, side);
-      col[i * 3] = cc.r; col[i * 3 + 1] = cc.g; col[i * 3 + 2] = cc.b;
-    }
-    pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    H.palm.geometry = mergeVertices(hull, 1e-3);
+    H.palm.geometry.computeVertexNormals();
   }
 }

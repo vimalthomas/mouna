@@ -27,8 +27,10 @@ PROMPT = """You write very short practice stories for someone learning American 
 Use ONLY these signs (each gloss is one ASL sign): {vocab}
 
 Write 1 or 2 short sentences that make a tiny, natural, everyday story (2 to 5 signs per sentence,
-at most 8 signs in total). The English must say ONLY what the signs say: no extra ideas, adjectives
-or verbs that have no sign in the gloss (small words like "the", "is", "a", "to" are fine).
+at most 8 signs in total). If you write two sentences they MUST be about the SAME little scene --
+connected and making sense together, not two unrelated ideas. The English must say ONLY what the
+signs say: no extra ideas, adjectives or verbs that have no sign in the gloss (small words like
+"the", "is", "a", "to" are fine).
 Give each sentence in natural English and as ASL gloss: the signs in ASL order, in CAPITALS,
 chosen ONLY from the list above. Follow basic ASL structure:
 - time signs (NOW, LATER, YEAR, TIME) come first;
@@ -36,6 +38,11 @@ chosen ONLY from the list above. Follow basic ASL structure:
 - no words for "the", "a", "is", "are", "to" (ASL has no signs for them here);
 - question signs (WHO) go at the end of the sentence;
 - FINISH after a verb marks that it already happened; NO can go at the end to negate.
+Colour signs (BLACK, ORANGE) describe THINGS, never people: say BIRD BLACK (the bird is black);
+never put a colour on a person or a pronoun (never "you are black").
+Keep every sentence kind, sensible and meaningful. ASL is the living language of the Deaf
+community: DEAF and HEARING describe people respectfully (Deaf is a positive identity). Never
+write anything that reads as rude, odd, or a personal remark about someone.
 Do not invent signs, fingerspell, or use pronouns that are not in the list.
 {must}{avoid}
 Reply with JSON only:

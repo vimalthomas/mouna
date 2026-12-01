@@ -13978,47 +13978,6 @@
    "model": "gemini-flash-latest"
   },
   {
-   "key": "11e941fa57888d87",
-   "title": "All Black at Home",
-   "sentences": [
-    {
-     "english": "We are all black.",
-     "gloss": [
-      "WE",
-      "ALL",
-      "BLACK"
-     ]
-    },
-    {
-     "english": "Who are you?",
-     "gloss": [
-      "YOU",
-      "WHO"
-     ]
-    }
-   ],
-   "structure": [
-    "ASL omits the linking verb 'are', placing the predicate adjective directly after the subject.",
-    "The question sign 'WHO' is placed at the end of the sentence, and the verb 'are' is omitted."
-   ],
-   "signs": [
-    "all",
-    "black",
-    "we",
-    "who",
-    "you"
-   ],
-   "pool": [
-    "who",
-    "black",
-    "you",
-    "his",
-    "we",
-    "all"
-   ],
-   "model": "gemini-flash-latest"
-  },
-  {
    "key": "312b1ff8d759beb7",
    "title": "A Surprising Birthday Drink",
    "sentences": [

@@ -30,13 +30,39 @@ function loadMeshAssets() {
 type Hand = { g: THREE.Group; fingers: THREE.Mesh[]; tips: THREE.Mesh[]; palm: THREE.Mesh; pts: THREE.Vector3[] };
 
 // Each finger as one smooth tapered tube: landmark chain and relative thickness at each point.
-const FINGERS: { chain: number[]; r: number[] }[] = [
-  { chain: [1, 2, 3, 4], r: [1.28, 1.12, 1.0, 0.9] },      // thumb
-  { chain: [5, 6, 7, 8], r: [1.0, 0.93, 0.84, 0.76] },     // index
-  { chain: [9, 10, 11, 12], r: [1.04, 0.96, 0.86, 0.78] }, // middle
-  { chain: [13, 14, 15, 16], r: [0.98, 0.9, 0.81, 0.73] }, // ring
-  { chain: [17, 18, 19, 20], r: [0.86, 0.79, 0.71, 0.65] },// pinky
+const FINGERS: { chain: number[]; r: number[]; ratio: number[] }[] = [
+  // ratio = each bone's natural length as a fraction of the hand reference (wrist->middle knuckle),
+  // used to clamp tracking errors so no finger can stretch or balloon (constrainHand).
+  { chain: [1, 2, 3, 4], r: [1.28, 1.12, 1.0, 0.9], ratio: [0.50, 0.35, 0.28] },       // thumb
+  { chain: [5, 6, 7, 8], r: [1.0, 0.93, 0.84, 0.76], ratio: [0.50, 0.30, 0.22] },      // index
+  { chain: [9, 10, 11, 12], r: [1.04, 0.96, 0.86, 0.78], ratio: [0.55, 0.33, 0.24] },  // middle
+  { chain: [13, 14, 15, 16], r: [0.98, 0.9, 0.81, 0.73], ratio: [0.50, 0.30, 0.22] },  // ring
+  { chain: [17, 18, 19, 20], r: [0.86, 0.79, 0.71, 0.65], ratio: [0.42, 0.24, 0.20] }, // pinky
 ];
+
+/** Clamp each finger bone's length to a plausible range of its natural length (from
+ * `handRef`), so noisy tracking can't produce a stretched or giant bone. Directions
+ * (the pose) are kept; only lengths are corrected. A joint's correction shifts the
+ * joints past it, so the finger stays connected. Mutates nothing -- returns new points. */
+function constrainHand(P: THREE.Vector3[], handRef: number): THREE.Vector3[] {
+  const out = P.map(v => v.clone());
+  const LO = 0.55, HI = 1.6;
+  for (const fg of FINGERS) {
+    for (let i = 0; i < fg.chain.length - 1; i++) {
+      const pj = fg.chain[i], cj = fg.chain[i + 1], exp = handRef * fg.ratio[i];
+      const d = new THREE.Vector3().subVectors(out[cj], out[pj]);
+      let len = d.length();
+      if (len < 1e-4) {                                  // degenerate: point along the previous bone, or up
+        if (i > 0) d.subVectors(out[pj], out[fg.chain[i - 1]]); else d.set(0, 1, 0);
+        len = d.length() || 1;
+      }
+      const clamped = Math.min(HI * exp, Math.max(LO * exp, len));
+      const shift = d.multiplyScalar(clamped / len).add(out[pj]).sub(out[cj]);   // (new child) - (old child)
+      for (let k = i + 1; k < fg.chain.length; k++) out[fg.chain[k]].add(shift);  // move this joint + the ones past it
+    }
+  }
+  return out;
+}
 
 /** A smooth tube through `pts` whose radius follows `radii` (one per point). */
 function taperedTube(pts: THREE.Vector3[], radii: number[], segs = 18, around = 12): THREE.BufferGeometry {
@@ -668,9 +694,16 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     if (!img || !world) { H.g.visible = false; return; }
     H.g.visible = true;
     const w0 = world[0], i0 = img[0];
-    const P = world.map(p => new THREE.Vector3(i0[0] + (p[0] - w0[0]) * scale, -(i0[1] + (p[1] - w0[1]) * scale), wristZ - (p[2] - w0[2]) * scale));
+    let P = world.map(p => new THREE.Vector3(i0[0] + (p[0] - w0[0]) * scale, -(i0[1] + (p[1] - w0[1]) * scale), wristZ - (p[2] - w0[2]) * scale));
+    // hand reference length (wrist -> middle knuckle); gate out a hand that isn't
+    // really tracked rather than draw a broken shape.
+    const handRef = P[9].distanceTo(P[0]);
+    if (!(handRef > 1e-3) || !Number.isFinite(handRef)) { H.g.visible = false; return; }
+    // anatomical constraint: clamp bone lengths so no finger can stretch or balloon
+    // (noisy tracking, the learner's own uncontrolled capture especially).
+    P = constrainHand(P, handRef);
     // finger thickness from this hand's own size (wrist -> middle knuckle is ~90 mm)
-    const r = FINGER_MM * P[9].distanceTo(P[0]) / 90;
+    const r = FINGER_MM * handRef / 90;
     H.pts = P;
     FINGERS.forEach((fg, k) => {
       // start a little inside the palm so finger and palm read as one piece

@@ -1,7 +1,7 @@
 {
   "accident": {
     "n_hands": 2,
-    "similarity": 0.977,
+    "similarity": 0.931,
     "targets": {
       "location": "chest_region",
       "orientation": "+z"
@@ -100,7 +100,7 @@
   },
   "clothes": {
     "n_hands": 2,
-    "similarity": 0.95,
+    "similarity": 0.945,
     "targets": {
       "handshape": "open",
       "location": "chest_region",
@@ -177,6 +177,15 @@
       "orientation": "-z"
     }
   },
+  "he": {
+    "n_hands": 1,
+    "similarity": 0.914,
+    "targets": {
+      "handshape": "closed",
+      "location": "chest_region",
+      "orientation": "-z"
+    }
+  },
   "hearing": {
     "n_hands": 1,
     "similarity": 0.982,
@@ -192,6 +201,15 @@
     "targets": {
       "location": "chest_region",
       "orientation": "+z"
+    }
+  },
+  "his": {
+    "n_hands": 1,
+    "similarity": 0.847,
+    "targets": {
+      "handshape": "open",
+      "location": "chest_region",
+      "orientation": "-z"
     }
   },
   "hot": {
@@ -229,6 +247,15 @@
       "orientation": "+z"
     }
   },
+  "me": {
+    "n_hands": 1,
+    "similarity": 0.938,
+    "targets": {
+      "handshape": "closed",
+      "location": "chest_region",
+      "orientation": "+z"
+    }
+  },
   "mother": {
     "n_hands": 1,
     "similarity": 0.86,
@@ -236,6 +263,15 @@
       "handshape": "open",
       "location": "chest_region",
       "orientation": "+x"
+    }
+  },
+  "my": {
+    "n_hands": 1,
+    "similarity": 0.869,
+    "targets": {
+      "handshape": "open",
+      "location": "chest_region",
+      "orientation": "+z"
     }
   },
   "need": {
@@ -269,6 +305,14 @@
       "orientation": "+x"
     }
   },
+  "our": {
+    "n_hands": 1,
+    "similarity": 0.845,
+    "targets": {
+      "handshape": "open",
+      "location": "chest_region"
+    }
+  },
   "paper": {
     "n_hands": 2,
     "similarity": 0.915,
@@ -293,6 +337,14 @@
     "targets": {
       "location": "chest_region",
       "orientation": "+z"
+    }
+  },
+  "they": {
+    "n_hands": 1,
+    "similarity": 0.889,
+    "targets": {
+      "location": "chest_region",
+      "orientation": "+x"
     }
   },
   "time": {
@@ -321,7 +373,7 @@
   },
   "work": {
     "n_hands": 2,
-    "similarity": 0.981,
+    "similarity": 0.851,
     "targets": {
       "handshape": "closed",
       "location": "chest_region",
@@ -342,6 +394,24 @@
     "similarity": 0.914,
     "targets": {
       "handshape": "closed",
+      "location": "chest_region",
+      "orientation": "-z"
+    }
+  },
+  "you": {
+    "n_hands": 1,
+    "similarity": 0.881,
+    "targets": {
+      "handshape": "closed",
+      "location": "chest_region",
+      "orientation": "+x"
+    }
+  },
+  "your": {
+    "n_hands": 1,
+    "similarity": 0.892,
+    "targets": {
+      "handshape": "open",
       "location": "chest_region",
       "orientation": "-z"
     }

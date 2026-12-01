@@ -44,6 +44,7 @@ from services.signs_service import signs_service  # noqa: E402
 OUTPUT = ROOT / "data" / "references" / "example_videos.json"
 VARIANTS = ROOT / "data" / "references" / "sign_variants.json"
 CAPTURE_FPS = 10  # matches camera-view.component.ts
+MIN_SIM_FOR_PRACTICE = 0.8  # keep in step with services.example_videos.MIN_SIMILARITY
 
 
 def keypoints_for(entry: dict):
@@ -270,15 +271,24 @@ def main():
             # (MY's first pick had the flat hand on the chest, found in 18% of frames)
             arr = np.asarray(kps, dtype=np.float32).reshape(len(kps), 75, 3)
             seen = float(np.mean(np.any(arr[:, 33:75] != 0, axis=(1, 2))))
-            r = rank(score)
-            r = r[:2] + (seen >= 0.4 and bool(hand_paths(kps, times)),) + r[2:]
+            cap = cv2.VideoCapture(str(Path(settings.videos_dir) / f"{entry['video_id']}.mp4"))
+            res = min(int(cap.get(3)) or 0, int(cap.get(4)) or 0); cap.release()
+            base = rank(score)   # (good, hand_count, matched, similarity)
+            seen_ok = seen >= 0.4 and bool(hand_paths(kps, times))
+            # A clip must stay a GOOD example (grades as the sign) before we prefer it for
+            # resolution -- otherwise a sharper but worse-grading clip drops the sign out of
+            # the practice set. Among good examples: higher resolution (tracks both hands in
+            # the skin build), then both hands kept.
+            good_example = base[2] >= 3 and base[3] >= MIN_SIM_FOR_PRACTICE
+            r = (base[0], base[1], good_example, seen_ok, base[2], res // 120, round(both_hands_share(kps), 1), base[3])
             if best is None or r > best[0]:
                 best = (r, entry, score, kps, times)
         if best is None:
             print(f"{word:12s} no usable candidate")
             continue
         r, entry, score, kps, times = best
-        r = r[:2] + r[3:]
+        params = score.get("parameters") or {}
+        params_matched = sum(1 for p in params.values() if p.get("match") is not False)
         bbox, hands_up = hand_info(kps, times)
         out[word] = {
             "video_id": entry["video_id"],
@@ -288,7 +298,7 @@ def main():
             "verdict": score["overall_verdict"],
             "similarity": round(float(score["embedding_similarity"]), 3),
             "hand_count_match": score["hand_count_match"],
-            "params_matched": r[2],
+            "params_matched": params_matched,
             # signs the model wasn't trained on: their verdict is an estimate, and the
             # example also counts as typical when every part is in the fluent range
             "untrained": bool(score.get("verdict_estimate")),

@@ -253,14 +253,21 @@ const CHECK_HOLD_MS = 1200;
                 </div>
               </div>
               @if (referenceVideoUrl && phaseCards.length) {
-                <div class="grid grid-cols-3 gap-2 mt-3">
+                <p class="text-sm font-medium text-ink mt-3 mb-2">Copy these positions in order — each ticks off as you match it:</p>
+                <div class="grid grid-cols-3 gap-2">
                   @for (ph of phaseCards; track ph.label; let i = $index) {
-                    <div class="rounded-lg overflow-hidden border-2 transition-colors" [class]="movePhase === i ? 'border-accent' : 'border-border/40 opacity-70'">
+                    <div class="relative rounded-lg overflow-hidden border-2 transition-all"
+                      [class]="i < movePhase ? 'border-emerald-500/70' : i === movePhase ? 'border-accent ring-2 ring-accent/40' : 'border-border/40 opacity-55'">
                       <app-sign-frame [mirror]="lefty" [src]="referenceVideoUrl" [paths]="handPaths" [phase]="ph.phase" [label]="(i + 1) + '. ' + ph.label" />
+                      @if (i < movePhase) {
+                        <span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center">✓</span>
+                      } @else if (i === movePhase) {
+                        <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-semibold animate-pulse">match now</span>
+                      }
                     </div>
                   }
                 </div>
-                <p class="text-[11px] text-ink-muted mt-1.5">Match your hand to each picture — the highlighted one is the position you're on now.</p>
+                <p class="text-[11px] text-ink-muted mt-1.5">Copy the highlighted picture in your camera; when it looks right I tick it and move to the next.</p>
               }
             </div>
 

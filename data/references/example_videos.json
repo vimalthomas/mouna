@@ -288,7 +288,7 @@
     "variations": []
   },
   "africa": {
-    "video_id": "01388",
+    "video_id": "01387",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -730,7 +730,7 @@
     "variations": []
   },
   "apple": {
-    "video_id": "02999",
+    "video_id": "03003",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -886,7 +886,7 @@
     "variations": []
   },
   "basketball": {
-    "video_id": "05231",
+    "video_id": "05232",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -1614,7 +1614,7 @@
     "variations": []
   },
   "bird": {
-    "video_id": "06331",
+    "video_id": "06333",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -3100,7 +3100,7 @@
     "variations": []
   },
   "color": {
-    "video_id": "11770",
+    "video_id": "11768",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -3412,7 +3412,7 @@
     "variations": []
   },
   "dark": {
-    "video_id": "14675",
+    "video_id": "14674",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -4166,7 +4166,7 @@
     "variations": []
   },
   "drink": {
-    "video_id": "17713",
+    "video_id": "17712",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -5206,7 +5206,7 @@
     "variations": []
   },
   "go": {
-    "video_id": "24943",
+    "video_id": "24946",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -5492,7 +5492,7 @@
     "variations": []
   },
   "hearing": {
-    "video_id": "26971",
+    "video_id": "26975",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -6714,7 +6714,7 @@
     "variations": []
   },
   "many": {
-    "video_id": "34826",
+    "video_id": "34825",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -7156,7 +7156,7 @@
     "variations": []
   },
   "need": {
-    "video_id": "37881",
+    "video_id": "37884",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -7468,7 +7468,7 @@
     "variations": []
   },
   "now": {
-    "video_id": "38995",
+    "video_id": "69413",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -7910,7 +7910,7 @@
     "variations": []
   },
   "paper": {
-    "video_id": "41025",
+    "video_id": "41030",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,
@@ -9514,7 +9514,7 @@
     "variations": []
   },
   "tell": {
-    "video_id": "57277",
+    "video_id": "57278",
     "frame_start": 1,
     "frame_end": -1,
     "fps": 25,

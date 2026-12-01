@@ -26,12 +26,14 @@ let faceConn: Promise<Record<string, number[][]>> | null = null;
   template: `
     <div class="relative rounded-xl overflow-hidden bg-black border border-border/50" style="aspect-ratio: 4/3;">
       @if (src) {
-        <video #videoRef [src]="src" autoplay loop [muted]="true" playsinline class="absolute inset-0 w-full h-full object-contain"
-          [style.transform]="mirror ? 'scaleX(-1)' : ''"></video>
+        <div #frameRef class="absolute inset-0" style="transform-origin: center center; will-change: transform;">
+          <video #videoRef [src]="src" autoplay loop [muted]="true" playsinline class="absolute inset-0 w-full h-full object-contain"
+            [style.transform]="mirror ? 'scaleX(-1)' : ''"></video>
+          <canvas #canvasRef class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        </div>
       } @else {
         <div class="absolute inset-0 flex items-center justify-center text-white/60 text-xs">{{ emptyText }}</div>
       }
-      <canvas #canvasRef class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
       <span class="absolute top-2 left-2 text-[11px] font-medium text-white/90 bg-black/45 px-2 py-0.5 rounded-md">{{ label }}</span>
     </div>
   `,
@@ -45,8 +47,18 @@ export class VideoBonesComponent implements AfterViewInit, OnChanges, OnDestroy 
   @Input() speed = 1;
   @Input() label = '';
   @Input() emptyText = 'No video';
+  /** Crop/scale the clip so the signer's head+shoulders sit centred and at the
+   * same size as any other normalized clip beside it (both videos match). */
+  @Input() normalize = false;
   @ViewChild('videoRef') private videoRef?: ElementRef<HTMLVideoElement>;
   @ViewChild('canvasRef') private canvasRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('frameRef') private frameRef?: ElementRef<HTMLDivElement>;
+
+  // shared target the crop aims every clip at: shoulders span this fraction of
+  // the width, mid-shoulder sits here vertically (headroom above, hands below).
+  private static readonly TARGET_SW = 0.40;
+  private static readonly TARGET_Y = 0.56;
+  private anchor: { cx: number; cy: number; sw: number } | null = null;
 
   private zone = inject(NgZone);
   private data: SkinData | null = null;
@@ -70,20 +82,58 @@ export class VideoBonesComponent implements AfterViewInit, OnChanges, OnDestroy 
   ngOnDestroy(): void { cancelAnimationFrame(this.raf); }
 
   private async load(): Promise<void> {
-    if (this.skin) { this.data = this.skin; return; }
-    this.data = null;
+    if (this.skin) { this.data = this.skin; this.computeAnchor(); return; }
+    this.data = null; this.anchor = null;
     if (!this.word) return;
     try {
       const r = await fetch(`${environment.apiBaseUrl}/signs/${encodeURIComponent(this.word)}/skin`);
       this.data = r.ok ? await r.json() : null;
     } catch { this.data = null; }
+    this.computeAnchor();
+  }
+
+  /** Median mid-shoulder point and shoulder width (data px) over the clip. */
+  private computeAnchor(): void {
+    const d = this.data;
+    this.anchor = null;
+    if (!d) return;
+    const xs: number[] = [], ys: number[] = [], sw: number[] = [];
+    for (const f of d.frames) {
+      const p = f.p; if (!p || !p[11] || !p[12]) continue;
+      const a = p[11], b = p[12];
+      if ((a[0] === 0 && a[1] === 0) || (b[0] === 0 && b[1] === 0)) continue;
+      xs.push((a[0] + b[0]) / 2); ys.push((a[1] + b[1]) / 2); sw.push(Math.hypot(a[0] - b[0], a[1] - b[1]));
+    }
+    if (sw.length < 3) return;
+    const med = (arr: number[]) => { const s = [...arr].sort((x, y) => x - y); return s[s.length >> 1]; };
+    this.anchor = { cx: med(xs), cy: med(ys), sw: med(sw) };
+  }
+
+  /** CSS transform that brings this clip's anchor to the shared target. */
+  private cropTransform(d: SkinData, v: HTMLVideoElement): string {
+    const a = this.anchor;
+    const W = v.clientWidth, H = v.clientHeight;
+    if (!a || !W || !H || a.sw <= 0) return '';
+    const vw = v.videoWidth || d.width, vh = v.videoHeight || d.height;
+    const s = Math.min(W / vw, H / vh), ox = (W - vw * s) / 2, oy = (H - vh * s) / 2;
+    const sx = vw / d.width, sy = vh / d.height;
+    const fx = (ox + a.cx * sx * s) / W, fy = (oy + a.cy * sy * s) / H;
+    const swFrac = (a.sw * sx * s) / W;
+    const k = Math.min(2.6, Math.max(0.6, VideoBonesComponent.TARGET_SW / swFrac));
+    const txFrac = -k * (fx - 0.5);
+    const tyFrac = VideoBonesComponent.TARGET_Y - 0.5 - k * (fy - 0.5);
+    return `translate(${(txFrac * 100).toFixed(2)}%, ${(tyFrac * 100).toFixed(2)}%) scale(${k.toFixed(3)})`;
   }
 
   private draw(): void {
-    const c = this.canvasRef?.nativeElement;
-    if (!c) return;
     const v = this.videoRef?.nativeElement;
     if (v && v.playbackRate !== this.speed) v.playbackRate = this.speed;
+    if (this.frameRef && v) {
+      const t = this.normalize && this.data && v.readyState >= 1 ? this.cropTransform(this.data, v) : '';
+      if (this.frameRef.nativeElement.style.transform !== t) this.frameRef.nativeElement.style.transform = t;
+    }
+    const c = this.canvasRef?.nativeElement;
+    if (!c) return;
     const dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
     if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     const ctx = c.getContext('2d')!;

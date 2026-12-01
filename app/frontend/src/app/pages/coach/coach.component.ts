@@ -433,9 +433,9 @@ const CHECK_HOLD_MS = 1200;
                   <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" [(ngModel)]="showTargetBones"> Target bones</label>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
-                  <app-video-bones [src]="recordedAttemptUrl" [skin]="lastResult?.attempt_skin ?? null" [mirror]="true"
+                  <app-video-bones [src]="recordedAttemptUrl" [skin]="lastResult?.attempt_skin ?? null" [mirror]="true" [normalize]="true"
                     [showBones]="showMyBones" [speed]="skeletonSpeed" label="You" emptyText="Your recording isn't available" />
-                  <app-video-bones [src]="referenceVideoUrl" [mirror]="lefty" [word]="targetSignWord" [showBones]="showTargetBones" [speed]="skeletonSpeed" label="Target" />
+                  <app-video-bones [src]="referenceVideoUrl" [mirror]="lefty" [word]="targetSignWord" [normalize]="true" [showBones]="showTargetBones" [speed]="skeletonSpeed" label="Target" />
                 </div>
                 <p class="text-xs text-ink-muted mb-4">Your video is mirrored, as you saw yourself while recording.</p>
               }

@@ -4,7 +4,7 @@ import {
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
-import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeVertices, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { environment } from '../../../../environments/environment';
 import { SkinData, SkinFrame } from '../../../core/models/sign.model';
@@ -62,6 +62,27 @@ function taperedTube(pts: THREE.Vector3[], radii: number[], segs = 18, around = 
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setIndex(idx);
   return g;
+}
+
+// A finger as RIGID bones: each phalanx is a straight tapered tube, with a rounded
+// joint sphere at every knuckle and the tip. Hinges at the joints instead of bending
+// like a smooth rubber hose (lab checkpoint hand-segmented-ok).
+const UNIT_SPHERE = new THREE.SphereGeometry(1, 14, 10);
+function boneSeg(p0: THREE.Vector3, p1: THREE.Vector3, r0: number, r1: number): THREE.BufferGeometry {
+  return taperedTube([p0.clone(), p0.clone().lerp(p1, 0.5), p1.clone()], [r0, (r0 + r1) / 2, r1], 4, 12);
+}
+function jointBall(p: THREE.Vector3, r: number): THREE.BufferGeometry {
+  const g = UNIT_SPHERE.clone();
+  g.deleteAttribute('uv');   // match taperedTube (no uv) so geometries can merge
+  g.applyMatrix4(new THREE.Matrix4().makeScale(r, r, r).premultiply(new THREE.Matrix4().makeTranslation(p.x, p.y, p.z)));
+  return g;
+}
+function buildFinger(pts: THREE.Vector3[], radii: number[]): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < pts.length - 1; i++) parts.push(boneSeg(pts[i], pts[i + 1], radii[i], radii[i + 1]));
+  for (let i = 1; i < pts.length - 1; i++) parts.push(jointBall(pts[i], radii[i] * 1.02));          // knuckles
+  parts.push(jointBall(pts[pts.length - 1], radii[radii.length - 1]));                                // tip
+  return mergeGeometries(parts, false);
 }
 type Eye = { g: THREE.Group; ball: THREE.Mesh; iris: THREE.Mesh; pupil: THREE.Mesh; corners: [number, number]; ring: number[] };
 
@@ -655,9 +676,8 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       pts[0].lerp(P[0], fg.chain[0] === 1 ? 0.25 : 0.12);
       const radii = fg.r.map(x => x * r);
       H.fingers[k].geometry.dispose();
-      H.fingers[k].geometry = taperedTube(pts, radii);
-      H.tips[k].position.copy(pts[pts.length - 1]);
-      H.tips[k].scale.setScalar(radii[radii.length - 1]);
+      H.fingers[k].geometry = buildFinger(pts, radii);   // rigid phalanges + knuckle/tip joints
+      H.tips[k].visible = false;                          // tip is now part of the finger geometry
     });
     const n = new THREE.Vector3().subVectors(P[5], P[0]).cross(new THREE.Vector3().subVectors(P[17], P[0])).normalize();
     const c = PALM.reduce((v, j) => v.add(P[j]), new THREE.Vector3()).multiplyScalar(1 / PALM.length);

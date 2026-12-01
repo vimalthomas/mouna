@@ -273,7 +273,13 @@ def score_attempt(
         except Exception:  # noqa: BLE001
             import logging
             logging.getLogger(__name__).exception("untrained parts check failed")
-    if embedding_similarity >= GOOD_SIMILARITY_THRESHOLD or (parts_check and parts_check["pass"]):
+    # Per-sign "good" floor (scripts/calibrate_good_floor.py): diffuse signs whose
+    # fluent signers vary a lot -- YOU and the other pointing pronouns -- have a
+    # looser floor than the flat 0.6, calibrated to their own spread and clamped to
+    # [0.45, 0.60] so it only ever loosens and never below a sign that would then
+    # accept look-alikes. Tight signs keep 0.60.
+    good_floor = float(references[target_word].get("good_floor") or GOOD_SIMILARITY_THRESHOLD)
+    if embedding_similarity >= good_floor or (parts_check and parts_check["pass"]):
         verdict = "good"
     elif embedding_similarity >= WRONG_SIGN_SIMILARITY_THRESHOLD:
         verdict = "needs_work"

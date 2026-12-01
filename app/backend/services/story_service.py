@@ -32,12 +32,14 @@ connected and making sense together, not two unrelated ideas. The English must s
 signs say: no extra ideas, adjectives or verbs that have no sign in the gloss (small words like
 "the", "is", "a", "to" are fine).
 Give each sentence in natural English and as ASL gloss: the signs in ASL order, in CAPITALS,
-chosen ONLY from the list above. Follow basic ASL structure:
-- time signs (NOW, LATER, YEAR, TIME) come first;
-- topic first, then the comment about it (e.g. BIRD BLACK = "the bird is black");
-- no words for "the", "a", "is", "are", "to" (ASL has no signs for them here);
-- question signs (WHO) go at the end of the sentence;
-- FINISH after a verb marks that it already happened; NO can go at the end to negate.
+chosen ONLY from the list above. Follow basic ASL structure (see docs/asl-grammar-reference.md):
+- a time sign (NOW, LATER, YEAR, TIME), if any, usually comes first;
+- the usual order is subject-verb-object, like English ("topic first" just means name
+  what you're talking about, then comment: BIRD BLACK = "the bird is black");
+- leave out "the", "a", "is", "am", "are" (and usually "to") -- ASL has no signs for them;
+- a WH question sign (WHO) usually goes at the END (it may also come first);
+- FINISH means an action is ALREADY DONE / completed (it is NOT a past-tense marker):
+  use it only to mean "already", never just to make a sentence past. NO at the end negates.
 Colour signs (BLACK, ORANGE) describe THINGS, never people: say BIRD BLACK (the bird is black);
 never put a colour on a person or a pronoun (never "you are black").
 Keep every sentence kind, sensible and meaningful. ASL is the living language of the Deaf

@@ -5,7 +5,6 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { CameraViewComponent } from '../../shared/components/camera-view/camera-view.component';
-import { SkeletonCompareComponent } from '../../shared/components/skeleton-compare/skeleton-compare.component';
 import { Hand3dComponent } from '../../shared/components/hand-3d/hand-3d.component';
 import { SignSkinComponent } from '../../shared/components/sign-skin/sign-skin.component';
 import { VideoBonesComponent } from '../../shared/components/video-bones/video-bones.component';
@@ -61,7 +60,7 @@ const CHECK_HOLD_MS = 1200;
 @Component({
   selector: 'app-coach',
   standalone: true,
-  imports: [CameraViewComponent, SkeletonCompareComponent, Hand3dComponent, SignSkinComponent, VideoBonesComponent, LookPickerComponent, AttemptChartsComponent, SignFrameComponent, ScoreCardComponent, FormsModule],
+  imports: [CameraViewComponent, Hand3dComponent, SignSkinComponent, VideoBonesComponent, LookPickerComponent, AttemptChartsComponent, SignFrameComponent, ScoreCardComponent, FormsModule],
   template: `
     <div class="max-w-7xl mx-auto" [style.paddingRight]="showChat && chatMode === 'side' ? '380px' : '0'">
 
@@ -388,17 +387,17 @@ const CHECK_HOLD_MS = 1200;
               <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 mb-4">
                 <p class="text-sm text-ink"><strong class="capitalize">Heads up:</strong> your handshape, location, and palm direction actually matched <strong class="capitalize">"{{ lastResult?.looks_like }}"</strong> more closely than "{{ targetSignWord }}". Here's that sign next to yours:</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-                  <app-skeleton-compare
-                    [frames]="lastResult?.attempt_skeleton_raw ?? null"
-                    [speedMultiplier]="skeletonSpeed"
-                    color="#3f5fc4"
+                  <app-sign-skin
+                    [data]="lastResult?.attempt_skin ?? null"
+                    show="all"
                     label="Your motion"
+                    [speed]="skeletonSpeed"
                   />
-                  <app-skeleton-compare
-                    [frames]="lastResult?.looks_like_skeleton ?? null"
-                    [speedMultiplier]="skeletonSpeed"
-                    color="#ab7a14"
+                  <app-sign-skin
+                    [word]="lastResult?.looks_like ?? ''"
+                    show="all"
                     [label]="looksLikeLabel"
+                    [speed]="skeletonSpeed"
                   />
                 </div>
               </div>

@@ -499,7 +499,9 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       const handLen = Math.max(med(lens), 20), spread = med(spreads);
       this.split = any > 0 && both / any >= 0.3 && spread > 2.6 * handLen;
       // capped at 4 hand-lengths: a stray far-off detection must not shrink the hands
-      this.frameBox = { cx: 0, cy: 0, size: this.split ? handLen * 1.9 : Math.min(Math.max(handLen * 2.2, spread + handLen * 1.3), handLen * 4) };
+      // tighter than before so the hand dominates the panel (it's the key artifact),
+      // sized from the hand itself so small and large signs fill the frame equally.
+      this.frameBox = { cx: 0, cy: 0, size: this.split ? handLen * 1.6 : Math.min(Math.max(handLen * 1.8, spread + handLen * 1.1), handLen * 3.4) };
       this.followAt = null;
       this.sideAt = [null, null];
       this.resetView();

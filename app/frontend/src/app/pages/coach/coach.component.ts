@@ -170,32 +170,20 @@ const CHECK_HOLD_MS = 1200;
               <!-- v3: hands and face as separate 3D close-ups, following the video.
                    Only a sign with no skin data falls back to the older 3D hand (hands panel only). -->
               <div class="flex flex-col gap-3">
+                <!-- the hand is the key artifact: keep it big and framed on itself -->
                 @if (skinAvailable !== false) {
-                  <app-sign-skin [word]="targetSignWord" show="hands" label="Hands, close up" aspect="16/10"
+                  <app-sign-skin [word]="targetSignWord" show="hands" label="The hand, close up" aspect="4/3"
                     [videoHost]="previewVideos" (available)="skinAvailable = $event" />
                 } @else if (referenceSkeleton?.length) {
                   <app-hand-3d [targetOnly]="true" [referenceFrames]="referenceSkeleton" [speedMultiplier]="playbackRate" [loopSeconds]="signSeconds" />
                 }
-                <app-sign-skin [word]="targetSignWord" show="face" label="Face, close up" aspect="16/10"
+                <app-sign-skin [word]="targetSignWord" show="face" label="Face" aspect="16/9"
                   emptyText="No face in this example." [videoHost]="previewVideos" />
               </div>
               <p class="mt-2 text-[11px] text-ink-muted">Both follow the video and its speed. Drag to turn, scroll to zoom.</p>
               <div class="mt-3"><app-look-picker /></div>
             </div>
           </div>
-
-          <!-- the steps of the sign: start / middle / end positions -->
-          @if (referenceVideoUrl) {
-            <h2 class="font-display text-2xl text-ink mt-8 mb-3">How it moves</h2>
-            <div class="grid grid-cols-3 gap-3">
-              @for (ph of phaseCards; track ph.label; let i = $index) {
-                <div>
-                  <app-sign-frame [mirror]="lefty" [src]="referenceVideoUrl" [paths]="handPaths" [phase]="ph.phase" [label]="(i + 1) + '. ' + ph.label" />
-                  <p class="text-sm text-ink-muted mt-2">{{ ph.caption }}</p>
-                </div>
-              }
-            </div>
-          }
 
           @if (targetSignInfo?.nms_required) {
             <div class="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3">
@@ -204,30 +192,36 @@ const CHECK_HOLD_MS = 1200;
             </div>
           }
 
-          <!-- other recordings of the same sign -->
-          @if (variations.length) {
-            <h2 class="font-display text-2xl text-ink mt-8 mb-1">Other people signing it</h2>
-            @if (variantLabel) {
-              <p class="text-[11px] text-ink-muted mb-2">This sign also has a {{ variantLabel.toLowerCase() }}, which is correct ASL too. Practice here uses the main example above, and the coach grades against it.</p>
-            } @else {
-              <p class="text-[11px] text-ink-muted mb-2">Signers vary, and some use a different version. The coach grades against the main example above.</p>
-            }
-            <div class="grid grid-cols-3 gap-2">
-              @for (v of variations; track v.video_url) {
-                <div class="relative rounded-lg overflow-hidden bg-black border border-border/50" style="aspect-ratio: 16/10;">
-                  <video [src]="apiBase + v.video_url" autoplay loop [muted]="true" playsinline class="w-full h-full object-cover" [style.transform]="lefty ? 'scaleX(-1)' : null"></video>
-                  @if (v.label) {
-                    <span class="absolute left-1.5 top-1.5 px-1.5 py-0.5 rounded bg-surface/90 text-ink text-[10px] font-medium">{{ v.label }}</span>
-                  }
-                </div>
-              }
-            </div>
-          }
-
-          <div class="mt-6 flex items-center gap-3">
+          <div class="mt-6 flex items-center gap-3 flex-wrap">
             <button (click)="goToReady()" class="px-6 h-11 bg-accent hover:bg-accent/90 text-white rounded-xl font-medium text-sm">Start prep →</button>
+            @if (variations.length) {
+              <button (click)="showVariations = !showVariations" class="text-xs font-medium text-ink-muted hover:text-ink underline underline-offset-4 decoration-border">
+                {{ showVariations ? 'Hide' : 'See' }} other signers ({{ variations.length }})
+              </button>
+            }
             <span class="text-xs text-ink-muted">Next, the camera turns on and I'll walk you through the position.</span>
           </div>
+
+          <!-- other recordings of the same sign: hidden until asked -->
+          @if (showVariations && variations.length) {
+            <div class="mt-4 rounded-xl bg-surface-sunk border border-border/50 p-4">
+              @if (variantLabel) {
+                <p class="text-[11px] text-ink-muted mb-2">This sign also has a {{ variantLabel.toLowerCase() }}, which is correct ASL too. The coach grades against the main example on this screen.</p>
+              } @else {
+                <p class="text-[11px] text-ink-muted mb-2">Signers vary, and some use a different version. The coach grades against the main example.</p>
+              }
+              <div class="grid grid-cols-3 gap-2">
+                @for (v of variations; track v.video_url) {
+                  <div class="relative rounded-lg overflow-hidden bg-black border border-border/50" style="aspect-ratio: 16/10;">
+                    <video [src]="apiBase + v.video_url" autoplay loop [muted]="true" playsinline class="w-full h-full object-cover" [style.transform]="lefty ? 'scaleX(-1)' : null"></video>
+                    @if (v.label) {
+                      <span class="absolute left-1.5 top-1.5 px-1.5 py-0.5 rounded bg-surface/90 text-ink text-[10px] font-medium">{{ v.label }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
         </div>
       }
 
@@ -258,6 +252,16 @@ const CHECK_HOLD_MS = 1200;
                   }
                 </div>
               </div>
+              @if (referenceVideoUrl && phaseCards.length) {
+                <div class="grid grid-cols-3 gap-2 mt-3">
+                  @for (ph of phaseCards; track ph.label; let i = $index) {
+                    <div class="rounded-lg overflow-hidden border-2 transition-colors" [class]="movePhase === i ? 'border-accent' : 'border-border/40 opacity-70'">
+                      <app-sign-frame [mirror]="lefty" [src]="referenceVideoUrl" [paths]="handPaths" [phase]="ph.phase" [label]="(i + 1) + '. ' + ph.label" />
+                    </div>
+                  }
+                </div>
+                <p class="text-[11px] text-ink-muted mt-1.5">Match your hand to each picture — the highlighted one is the position you're on now.</p>
+              }
             </div>
 
             <!-- one prep step at a time -->
@@ -769,9 +773,18 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     { label: 'End', phase: 'end', caption: 'The arrowhead shows where it finishes.' },
   ];
   variations: { video_url: string; label?: string }[] = [];
+  /** Other signers' recordings are reference only: hidden behind a button on step 1. */
+  showVariations = false;
   /** v3: null while the 3D skin loads, false if this sign has none (show the older 3D hand). */
   skinAvailable: boolean | null = null;
   get variantLabel(): string | null { return this.variations.find(v => v.label)?.label ?? null; }
+  /** Which of the start/middle/end stills (0/1/2) the prep is on now, to highlight it. */
+  get movePhase(): number {
+    const n = this.prepSteps.length;
+    if (this.prepIndex <= 0) return 0;
+    if (this.currentPrep?.id === 'move' || this.prepIndex >= n - 1) return 2;
+    return 1;
+  }
   unavailableNotice = '';
 
   /** Each hand's path through the example video (for the direction marks). */

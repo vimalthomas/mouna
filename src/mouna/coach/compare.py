@@ -259,7 +259,21 @@ def score_attempt(
         for name, result in parameters.items():
             result["reliable"] = reliability.get(name, {}).get("reliable", True)
 
-    if embedding_similarity >= GOOD_SIMILARITY_THRESHOLD:
+    # Signs the model was never trained on (v5 pronouns, references[...]["untrained"]):
+    # its fingerprint is blurrier there, so "good" also when every part score is
+    # within the fluent range. Held-out signers: 90% of right pronouns accepted,
+    # 5% of other pronouns (scripts/validate_pronoun_parts.py). Marked an estimate.
+    untrained = bool(references[target_word].get("untrained"))
+    parts_check = None
+    if untrained:
+        try:
+            from mouna.coach.param_scores import untrained_parts_pass
+            w, h = frame_size or (640, 480)
+            parts_check = untrained_parts_pass(canon, target_word, int(w), int(h))
+        except Exception:  # noqa: BLE001
+            import logging
+            logging.getLogger(__name__).exception("untrained parts check failed")
+    if embedding_similarity >= GOOD_SIMILARITY_THRESHOLD or (parts_check and parts_check["pass"]):
         verdict = "good"
     elif embedding_similarity >= WRONG_SIGN_SIMILARITY_THRESHOLD:
         verdict = "needs_work"
@@ -293,7 +307,10 @@ def score_attempt(
         if verdict == "good" and reliability["hand_count"]["reliable"]:
             verdict = "needs_work"
 
-    if coarse_prediction != target_word:
+    if untrained:
+        notes.append("this sign is new to Mouna's model, so this verdict is an estimate "
+                     "(it also counts as good when every part is within fluent signers' range).")
+    if coarse_prediction != target_word and not untrained:
         notes.append(
             f"coarse classifier's top guess was '{coarse_prediction}' "
             f"({coarse_confidence:.2f} confidence), not '{target_word}' -- "
@@ -323,7 +340,10 @@ def score_attempt(
         # why it looked like another sign: only when it wasn't judged good and the recognizer
         # confidently saw a different sign (both gates keep correct signers from hearing it)
         "confusion": confusion_cause(canon, target_word, coarse_prediction, coarse_confidence)
-        if verdict != "good" else None,
+        if verdict != "good" and not untrained else None,
+        # untrained signs: the verdict is an estimate; parts_check is what made it (or not)
+        "verdict_estimate": untrained,
+        "parts_check": parts_check,
         "hand_count_match": hand_count_match,
         "parameters": parameters,
         "divergent_frames": divergent_frames,

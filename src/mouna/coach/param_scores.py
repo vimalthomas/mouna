@@ -90,3 +90,29 @@ def parameter_scores(canon: np.ndarray, target: str, width: int = 640, height: i
                     entry["evidence"] = [{**e, "unit": UNITS[p]} for e in cloud.evidence(vec, NAMES[p], top=3)]
         out[p] = entry
     return out
+
+
+def untrained_parts_pass(canon: np.ndarray, target: str, width: int = 640, height: int = 480) -> dict | None:
+    """For signs the model was never trained on (v5 pronouns): does every part
+    (handshape, palm, location, movement) sit within the fluent signers' range?
+    "Within" = no more unusual than the most unusual 10% of fluent signers
+    (cut 0.9). Clouds built by scripts/add_v5_pronouns.py exactly as measured in
+    scripts/validate_pronoun_parts.py. None if the sign has no such clouds or a
+    part can't be measured. {"pass": bool, "unusual": {part: 0..1}}"""
+    un = _refs().get("untrained") or {}
+    if target not in un.get("signs", []):
+        return None
+    from mouna.coach.vectors import palm_vector
+    fns = {"handshape": handshape_vector, "palm": palm_vector, "location": location_vector}
+    u = {}
+    for p, fn in fns.items():
+        v = fn(canon, width, height)
+        if v is None:
+            return None
+        u[p] = un["clouds"][p][target].unusualness(v)
+    path = movement_path(canon, width, height)
+    if path is None:
+        return None
+    pc = un["clouds"]["movement"][target]
+    u["movement"] = float(np.searchsorted(pc.null, pc.distances(path[None])[0], side="right") / len(pc.null))
+    return {"pass": all(x <= un["cut"] for x in u.values()), "unusual": {k: round(v, 2) for k, v in u.items()}}

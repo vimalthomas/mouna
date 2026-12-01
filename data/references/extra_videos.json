@@ -1,0 +1,776 @@
+{
+ "we": [
+  {
+   "video_id": "aslc-6868122993341472-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-16945345648483068-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6356514187581743-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6062829066450051-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7484839279145117-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8279377520732154-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8906582989498535-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-4544218531641271-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9125917375808354-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5516631277912989-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 25,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6913451457780051-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 25,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-2541378389097124-WE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  }
+ ],
+ "they": [
+  {
+   "video_id": "aslc-9566049112694803-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9802753357268721-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 17,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8999403469318679-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8902733237714864-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-39433246279112355-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-09925483539097146-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5781985412875206-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-2595760307657029-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-043586308791437656-seedTHEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9598803772091737-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-38731487247930807-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-2008258349616816-THEY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 15,
+   "source": "asl_citizen"
+  }
+ ],
+ "his": [
+  {
+   "video_id": "aslc-4440746367181474-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-15864000938153322-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-37682711344124065-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3961472727605333-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5695540664061918-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3691812206957721-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-23480785448562846-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6061539773395033-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7262872200367188-seedHIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8336694263458977-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7612298222361966-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8955906340253117-HIS",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  }
+ ],
+ "you": [
+  {
+   "video_id": "aslc-7590157290604365-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-08882787638193945-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5547769757240029-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6515372118413638-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-298155207775465-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-4615046990058205-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9902995590504236-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-39734251970462897-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9739021665350334-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6298308396800849-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-17987836792170242-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 15,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3273120364218567-YOU",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  }
+ ],
+ "our": [
+  {
+   "video_id": "aslc-8722565902421502-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-40789532802368833-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7163309260574133-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5019998183770455-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-642747642076875-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8773281544903357-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3921416525659833-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8190388557778636-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-799628866128629-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3930752895836436-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-1140810919385793-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6876871652257572-OUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  }
+ ],
+ "he": [
+  {
+   "video_id": "aslc-9540803227058581-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-33789633569338906-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-2147980308534052-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5251028200471013-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-335915499727792-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3997168861475149-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-48540972876704047-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-1724846081232847-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-71363394216049-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5477484945014501-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-053732365300724894-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-634315397642317-HE",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  }
+ ],
+ "my": [
+  {
+   "video_id": "aslc-15876391998161066-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9567263704149651-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-763533172470803-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9101190053850159-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-26402390265466935-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5701892416175667-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-45496556401826393-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-016094158151485072-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-1967585753703054-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-4806377586588719-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-019419810771881707-MY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5095314542128282-seedMY",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  }
+ ],
+ "me": [
+  {
+   "video_id": "aslc-22192344699736766-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6421087005073287-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5691724461344478-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7378759651365803-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-6411588958209695-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-35429744496101856-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5724078705072562-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-03554605558492718-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-1506254664622797-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 31,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-5400816124395869-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-31080382328753453-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7227128162421703-ME",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  }
+ ],
+ "your": [
+  {
+   "video_id": "aslc-19741660770603775-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-4175719914055973-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-37150818596578294-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8911482652584646-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-9151466310951184-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3909320209952225-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7652691083354926-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-8007476360665744-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-1178260244339504-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-7663640970446304-seedYOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-16110924695348516-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  },
+  {
+   "video_id": "aslc-3028554929015699-YOUR",
+   "frame_start": 1,
+   "frame_end": -1,
+   "fps": 30,
+   "source": "asl_citizen"
+  }
+ ]
+}

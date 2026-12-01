@@ -1499,6 +1499,141 @@
       "nms_required": false,
       "nms_type": null,
       "nms_notes": null
+    },
+    {
+      "word": "me",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Index finger points to your own chest (I / ME)",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "you",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Index finger points at the person you're talking to",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "he",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Index finger points to the side, at someone not here (HE / SHE / IT)",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "we",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Index finger touches one shoulder, then arcs to the other",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "they",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Index finger sweeps to the side across several people",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "my",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Flat open hand on your chest",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "your",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Flat open hand, palm out, toward the person",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "our",
+      "category": "pronouns",
+      "difficulty": "medium",
+      "description": "Bent hand touches one side of the chest, then arcs to the other",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
+    },
+    {
+      "word": "his",
+      "category": "pronouns",
+      "difficulty": "easy",
+      "description": "Flat open hand, palm out, toward the side (HIS / HER / ITS)",
+      "manual_checks": [
+        "handshape",
+        "location",
+        "orientation",
+        "hand_count"
+      ],
+      "nms_required": false,
+      "nms_type": null,
+      "nms_notes": null
     }
   ],
   "categories": [
@@ -1517,6 +1652,7 @@
     "questions",
     "sports",
     "technology",
-    "time"
+    "time",
+    "pronouns"
   ]
 }

@@ -18,6 +18,7 @@ Output: data/references/example_videos.json, read by signs_service.get_video
 and the /signs-with-reference practice-set endpoint. Run from repo root:
     ./venv/bin/python scripts/pick_example_videos.py [max_candidates_per_sign]
     ./venv/bin/python scripts/pick_example_videos.py --paths-only   # refresh paths for current picks
+    ./venv/bin/python scripts/pick_example_videos.py --only me you  # just these signs; others kept as they are
 """
 import base64
 import json
@@ -239,14 +240,17 @@ def main():
     if "--paths-only" in sys.argv:
         paths_only()
         return
-    max_candidates = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    only = sys.argv[sys.argv.index("--only") + 1:] if "--only" in sys.argv else None
+    max_candidates = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 12
     model_service.load_model()
     keypoint_service.initialize()
     signs_service.load()
 
     words = sorted(w for w in model_service.references if model_service.get_reference_buckets(w) is not None)
+    if only:
+        words = [w for w in words if w in only]
     variants = json.loads(VARIANTS.read_text()) if VARIANTS.exists() else {}
-    out = {}
+    out = json.loads(OUTPUT.read_text()) if only and OUTPUT.exists() else {}
     for word in words:
         entries = signs_service.video_index.get(word, [])[:max_candidates]
         best = None
@@ -262,13 +266,19 @@ def main():
             n = count_hands(kps)
             if n in alt_hands and (n not in alt_best or score["embedding_similarity"] > alt_best[n][0]):
                 alt_best[n] = (score["embedding_similarity"], entry)
+            # a learner must be able to see the hand: prefer clips where it is tracked
+            # (MY's first pick had the flat hand on the chest, found in 18% of frames)
+            arr = np.asarray(kps, dtype=np.float32).reshape(len(kps), 75, 3)
+            seen = float(np.mean(np.any(arr[:, 33:75] != 0, axis=(1, 2))))
             r = rank(score)
+            r = r[:2] + (seen >= 0.4 and bool(hand_paths(kps, times)),) + r[2:]
             if best is None or r > best[0]:
                 best = (r, entry, score, kps, times)
         if best is None:
             print(f"{word:12s} no usable candidate")
             continue
         r, entry, score, kps, times = best
+        r = r[:2] + r[3:]
         bbox, hands_up = hand_info(kps, times)
         out[word] = {
             "video_id": entry["video_id"],
@@ -279,6 +289,10 @@ def main():
             "similarity": round(float(score["embedding_similarity"]), 3),
             "hand_count_match": score["hand_count_match"],
             "params_matched": r[2],
+            # signs the model wasn't trained on: their verdict is an estimate, and the
+            # example also counts as typical when every part is in the fluent range
+            "untrained": bool(score.get("verdict_estimate")),
+            "parts_pass": bool((score.get("parts_check") or {}).get("pass")),
             "hand_bbox": bbox,
             "hands_up_seconds": hands_up,
             "hand_paths": hand_paths(kps, times),

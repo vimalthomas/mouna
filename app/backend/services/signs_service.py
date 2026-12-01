@@ -149,6 +149,15 @@ class SignsService:
             if available:
                 self.video_index[gloss] = available
 
+        # v5: signs whose clips aren't in WLASL (pronouns from ASL Citizen, copied to the
+        # videos folder as aslc-*.mp4 by scripts/add_v5_pronouns.py)
+        extra = Path(__file__).resolve().parents[3] / "data/references/extra_videos.json"
+        if extra.exists():
+            for gloss, entries in json.loads(extra.read_text()).items():
+                have = [e for e in entries if e["video_id"] in self.available_videos]
+                if have:
+                    self.video_index[gloss] = have
+
         logger.info(
             "Indexed %d glosses with available videos", len(self.video_index)
         )

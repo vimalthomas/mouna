@@ -101,3 +101,8 @@ Measured on signers held out (scripts/validate_*):
 - After reviewing ~20 more clips per pronoun (28-33 approved each), same held-out-signer test:
   parts 76% (wrong pronoun 3%), fingerprint 76% (3%), EITHER passes 90% (5%), both 62% (1%).
   Plan: for signs the model was not trained on, verdict "good" when the part scores OR the fingerprint pass.
+- BUILT (2026-11-30): the 9 pronouns are practice signs (scripts/add_v5_pronouns.py). Verdict for these
+  "untrained" signs: good when the fingerprint OR every part is in the fluent range (compare.py),
+  flagged verdict_estimate. Videos: ASL Citizen clips copied to app/wlasl/videos as aslc-*.mp4,
+  indexed via data/references/extra_videos.json. Practice set 41 -> 50 signs; story bank 254 -> 400
+  (116 stories use a pronoun). Retraining with them: later phase.

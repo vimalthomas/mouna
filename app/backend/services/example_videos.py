@@ -40,5 +40,6 @@ def practice_ready(word: str) -> bool:
     c = get(word)
     return bool(
         c and c.get("verdict") == "good" and c.get("hand_count_match")
-        and c.get("params_matched") == 3 and (c.get("similarity") or 0) >= MIN_SIMILARITY
+        and c.get("params_matched") == 3
+        and ((c.get("similarity") or 0) >= MIN_SIMILARITY or (c.get("untrained") and c.get("parts_pass")))
     )

@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Input, NgZone, OnDestroy, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Input, NgZone, OnChanges, OnDestroy, SimpleChanges, ViewChild, inject } from '@angular/core';
 import { HandPath } from '../../../core/models/sign.model';
 
 type Phase = 'start' | 'middle' | 'end' | 'full' | 'live';
@@ -69,7 +69,7 @@ const HAND_COLORS = ['#F48C77', '#75B4B4'];
     </div>
   `,
 })
-export class SignFrameComponent implements AfterViewInit, OnDestroy {
+export class SignFrameComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() src: string | null = null;
   @Input() paths: HandPath[] = [];
   @Input() phase: Phase = 'full';
@@ -115,6 +115,19 @@ export class SignFrameComponent implements AfterViewInit, OnDestroy {
       };
       this.raf = requestAnimationFrame(loop);
     });
+  }
+
+  /** The hand paths (which set the start/middle/end time) often arrive AFTER the video's
+   * metadata, so the first seek used an empty span and every panel showed frame 0. Re-seek
+   * a still (non-live) panel whenever the paths, source or phase change. */
+  ngOnChanges(ch: SimpleChanges): void {
+    if (this.phase === 'live') return;
+    const v = this.videoRef?.nativeElement;
+    if (v && v.readyState >= 1 && (ch['paths'] || ch['src'] || ch['phase'])) {
+      v.currentTime = this.targetTime();
+      this.now = this.targetTime();
+      this.cdr.detectChanges();
+    }
   }
 
   ngOnDestroy(): void { cancelAnimationFrame(this.raf); }

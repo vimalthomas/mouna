@@ -490,7 +490,13 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     return h[0][1] < (p[11][1] + p[12][1]) / 2 + 0.85 * sw;
   }
 
-  /** 3D-shape units -> video pixels for a hand: its typical size on video / in 3D. */
+  /** 3D-shape units -> video pixels for a hand: its true size on video / in 3D.
+   * The ratio is the video wrist->knuckle span over the (constant) 3D one, so it is
+   * largest when the hand is flattest to the camera and shrinks under foreshortening
+   * -- for signs where the hand points toward/away from the camera (e.g. "can") the
+   * median collapses to a fraction of the truth and the hand is drawn tiny. The true
+   * scale is the upper envelope, so take a high percentile of the least-foreshortened
+   * frames rather than the median. */
   private handScale(d: SkinData, k: number): number {
     const r: number[] = [];
     for (const f of d.frames) {
@@ -501,7 +507,7 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       if (b > 1e-6) r.push(a / b);
     }
     r.sort((x, y) => x - y);
-    return r.length ? r[Math.floor(r.length / 2)] : 1;
+    return r.length ? r[Math.min(r.length - 1, Math.floor(r.length * 0.9))] : 1;
   }
 
   /** Frame the view on what is shown (over the whole clip). */

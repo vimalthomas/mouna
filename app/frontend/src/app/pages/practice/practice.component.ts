@@ -63,7 +63,7 @@ const SAMPLE_STORY = (): Story => {
 
       @if (!pool) {
         <p class="text-sm text-ink-muted">Loading your signs…</p>
-      } @else if (mode === 'review' || !pool.unlocked || !pool.stories) {
+      } @else if (mode === 'review' || !pool.unlocked || (!pool.stories && !isSample)) {
         @if (pool.unlocked && !pool.stories) {
           <div class="rounded-xl border border-border/60 bg-surface px-5 py-4 mb-6">
             <p class="text-ink font-medium">Stories aren't switched on here yet</p>

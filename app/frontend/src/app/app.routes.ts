@@ -64,6 +64,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/dictionary/dictionary.component').then(m => m.DictionaryComponent),
   },
+  // DEV-ONLY: per-sign 3D skin verification harness (no auth), /__hand?sign=can&show=hands
+  {
+    path: '__hand',
+    loadComponent: () =>
+      import('./pages/handcheck/handcheck.component').then(m => m.HandcheckComponent),
+  },
   // v4 links (/coach?sign=...) still work: Learn is the same page
   { path: 'coach', redirectTo: 'learn' },
   {

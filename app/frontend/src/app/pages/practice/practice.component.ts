@@ -10,6 +10,24 @@ import { SignSkinComponent } from '../../shared/components/sign-skin/sign-skin.c
 type Mode = 'stories' | 'review';
 const LEVEL: Record<string, string> = { fluent: 'Fluent', close: 'Close', needs_work: 'Needs work' };
 
+/** A fixed, built-in sample story for the public demo, used when the backend can't write one
+ * yet (no AI key, or a backend that predates the ready-made story bank). Uses only practice-ready
+ * signs so the avatar can sign the whole sentence; the real backend stories take over once available. */
+const SAMPLE_STORY = (): Story => {
+  const sentences = [
+    { english: 'Mother finished cooking.', gloss: ['MOTHER', 'COOK', 'FINISH'] },
+    { english: 'Now, eat.', gloss: ['NOW', 'EAT'] },
+  ];
+  const sign = (word: string): PracticeSign => ({ word, description: '', video_url: null, learned: true, tries: 0 });
+  return {
+    id: -1, title: 'A sample story',
+    sentences, signs: sentences.flatMap(s => s.gloss.map(g => sign(g.toLowerCase()))),
+    structure: ['FINISH comes at the end — it marks the cooking as already done, not just past tense.',
+                'The time sign NOW leads the sentence in ASL.'],
+    stretch: null, model: 'sample', seconds: 0, how: 'ready',
+  };
+};
+
 /**
  * v5 Practice: short stories made only from the signs this learner has learned
  * (shown in English and in ASL order), the avatar signing the whole sentence,
@@ -95,11 +113,14 @@ const LEVEL: Record<string, string> = { fluent: 'Fluent', close: 'Close', needs_
           } @else if (story) {
             <div class="flex items-baseline justify-between gap-3">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">{{ story.title }}</span>
-              <label class="flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer select-none" title="Include one sign you're still practising">
-                <input type="checkbox" [checked]="stretch" (change)="setStretch($any($event.target).checked)"> Add a sign I'm still practising
-              </label>
+              @if (pool.stories && !isSample) {
+                <label class="flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer select-none" title="Include one sign you're still practising">
+                  <input type="checkbox" [checked]="stretch" (change)="setStretch($any($event.target).checked)"> Add a sign I'm still practising
+                </label>
+              }
             </div>
             @for (s of story.sentences; track $index) { <p class="font-display text-2xl text-ink mt-2 leading-snug">{{ s.english }}</p> }
+            @if (isSample) { <p class="text-xs text-ink-muted mt-2">A sample of what Practice does — watch the avatar sign it, then try it yourself below.</p> }
             @if (story.stretch) { <p class="text-xs text-amber-500 mt-2">Includes <strong class="uppercase">{{ story.stretch }}</strong>, a sign you're still practising.</p> }
           }
         </section>
@@ -241,6 +262,7 @@ export class PracticeComponent implements OnInit, OnDestroy {
   practising = false;
   results: SignScore[] = [];
   saved = false;
+  isSample = false;        // showing the built-in demo sample story (not a backend-written one)
   overlay: { kind: 'none' | 'count' | 'rec' | 'check'; sign: string; n: number; i: number } = { kind: 'none', sign: '', n: 0, i: 0 };
   private recording = false;
   private frames: string[] = [];
@@ -252,8 +274,9 @@ export class PracticeComponent implements OnInit, OnDestroy {
     this.api.pool().subscribe({
       next: p => {
         this.pool = p;
-        if (!p.stories) this.mode = 'review';     // nothing to serve: no AI key and no ready-made story fits
-        else if (p.unlocked) this.newStory();
+        if (p.stories) { if (p.unlocked) this.newStory(); }   // backend can write/serve real stories
+        else if (p.demo) this.loadSample();                   // public demo on a backend with no stories yet: built-in sample
+        else this.mode = 'review';                            // real account, nothing to serve
       },
       error: () => (this.error = "Couldn't load your signs."),
     });
@@ -269,8 +292,21 @@ export class PracticeComponent implements OnInit, OnDestroy {
     try { localStorage.setItem('mouna_story_stretch', on ? '1' : '0'); } catch { /* private mode */ }
   }
 
+  /** Public demo: show the fixed built-in sample story, signed by the avatar via the sentence
+   * endpoint. Used when the backend can't write one (no AI key / pre-story-bank backend). */
+  loadSample(): void {
+    this.stop();
+    this.isSample = true; this.loadingStory = false; this.error = ''; this.results = []; this.saved = false;
+    this.story = SAMPLE_STORY(); this.clip = null;
+    this.api.sentence(this.story.signs.map(x => x.word)).subscribe({
+      next: c => (this.clip = c),
+      error: () => (this.error = "Couldn't load the sample."),
+    });
+  }
+
   newStory(): void {
     this.stop();
+    this.isSample = false;
     this.loadingStory = true; this.error = ''; this.story = null; this.clip = null; this.results = []; this.saved = false;
     this.api.story(this.stretch).subscribe({
       next: s => {

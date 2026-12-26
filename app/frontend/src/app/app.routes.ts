@@ -65,6 +65,12 @@ export const routes: Routes = [
   },
   { path: 'how', redirectTo: '' },
   {
+    path: 'codes',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/codes/codes.component').then(m => m.CodesComponent),
+  },
+  {
     path: 'dictionary',
     canActivate: [authGuard],
     loadComponent: () =>

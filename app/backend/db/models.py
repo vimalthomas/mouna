@@ -109,3 +109,20 @@ class SentenceAttempt(Base):
     signs_total: Mapped[int] = mapped_column(Integer, nullable=False)
     all_good: Mapped[bool] = mapped_column(Boolean, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
+
+
+class AccessCode(Base):
+    """A study access code. A participant who redeems one gets the AI features
+    (AI-worded coach messages, chat, AI-written stories); everyone else keeps
+    the app's own messages and ready-made stories. One code, one account."""
+    __tablename__ = "access_codes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(32), unique=True, index=True, nullable=False)
+    label: Mapped[str] = mapped_column(String(100), default="", server_default="", nullable=False)   # e.g. "P03"
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    redeemed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)  # one ACTIVE code per account, checked in code
+    redeemed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revoked: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)

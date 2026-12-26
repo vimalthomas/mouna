@@ -20,7 +20,7 @@ from auth.dependencies import GUEST_EMAIL, get_current_user
 from config import settings
 from db.models import PracticeStory, SentenceAttempt, Sign, SignProgress, User
 from db.session import get_db
-from services import coach_writer, example_videos, story_bank, story_service
+from services import access, coach_writer, example_videos, story_bank, story_service
 from services.keypoint_service import keypoint_service
 from services.model_service import model_service
 from services.signs_service import signs_service
@@ -64,13 +64,14 @@ async def pool(user: User = Depends(get_current_user), db: Session = Depends(get
     unlocked = len(learned) >= MIN_SIGNS
     ready = db.query(PracticeStory).filter(PracticeStory.user_id == user.id, PracticeStory.ready.is_(True)).count()
     ready_made = ready + len(story_bank.fitting(set(learned), set())) if unlocked else 0
-    if unlocked:
+    ai_ok = story_service.enabled() and access.ai_allowed(db, user)   # AI stories: per learner (study code)
+    if unlocked and ai_ok:
         story_bank.schedule_fill(user.id, usable, MIN_SIGNS, learned if guest else None)
-    return {"stories": unlocked and (story_service.enabled() or ready_made > 0), "ready_made": ready_made,
+    return {"stories": unlocked and (ai_ok or ready_made > 0), "ready_made": ready_made,
             **({"demo": True} if guest else {}),
             "learned": [_sign_card(w, prog.get(w)) for w in learned],
             "practising": [_sign_card(w, prog.get(w)) for w in practising],
-            "min_signs": MIN_SIGNS, "unlocked": unlocked, "ai": story_service.enabled()}
+            "min_signs": MIN_SIGNS, "unlocked": unlocked, "ai": ai_ok}
 
 
 class StoryRequest(BaseModel):
@@ -89,6 +90,7 @@ async def new_story(req: StoryRequest, user: User = Depends(get_current_user), d
     if len(learned) < MIN_SIGNS:
         raise HTTPException(400, f"Learn {MIN_SIGNS - len(learned)} more sign(s) to unlock stories.")
     now = datetime.now(timezone.utc)
+    ai_ok = story_service.enabled() and access.ai_allowed(db, user)   # AI stories: per learner (study code)
     mine = db.query(PracticeStory).filter(PracticeStory.user_id == user.id).all()
     row, how, stretch, model, seconds = None, "", None, "", 0.0
     if not req.stretch:
@@ -99,14 +101,16 @@ async def new_story(req: StoryRequest, user: User = Depends(get_current_user), d
         else:
             seen = {s.bank_key for s in mine if s.bank_key}
             b = story_bank.pick_from_bank(set(learned), seen)
-            if b is None and not story_service.enabled():
+            if b is None and not ai_ok:
                 b = story_bank.pick_from_bank(set(learned), set())    # no AI: repeats beat nothing
             if b is not None:
                 row, how = PracticeStory(user_id=user.id, title=b["title"], source="bank", bank_key=b["key"], shown_at=now,
                                          content=json.dumps({"sentences": b["sentences"], "structure": b["structure"]})), "bank"
                 db.add(row)
     if row is None:
-        if not story_service.enabled():
+        if not ai_ok:
+            if story_service.enabled():
+                raise HTTPException(403, "New AI stories are part of the study's AI assistance. Add your study code in Profile.")
             raise HTTPException(503, "Stories need an AI key (GEMINI_API_KEY) on the server.")
         practising = [w for w in usable if prog.get(w) and not prog[w].completed and prog[w].total_attempts]
         if req.stretch and practising and not guest:
@@ -123,7 +127,8 @@ async def new_story(req: StoryRequest, user: User = Depends(get_current_user), d
             "live", story["model"], story["seconds"]
         db.add(row)
     db.commit()
-    story_bank.schedule_fill(user.id, usable, MIN_SIGNS, learned if guest else None)
+    if ai_ok:
+        story_bank.schedule_fill(user.id, usable, MIN_SIGNS, learned if guest else None)
     content = json.loads(row.content)
     words = [g.lower() for s in content["sentences"] for g in s["gloss"]]
     return {"id": row.id, "title": row.title, "sentences": content["sentences"], "structure": content.get("structure", []),

@@ -7,7 +7,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from auth.dependencies import get_current_user_ws
 from db.session import SessionLocal
-from services import coach_writer, hand_count_judge
+from services import access, coach_writer, hand_count_judge
 from services.attempts_service import record_attempt
 from services.coaching_session import CoachingSession
 from services.keypoint_service import keypoint_service
@@ -88,6 +88,8 @@ async def _send_hand_count_check(websocket: WebSocket, target: str, frames: list
 async def coach_from_frames(websocket: WebSocket) -> None:
     with SessionLocal() as auth_db:
         user = await get_current_user_ws(websocket, auth_db)
+        # AI wording, chat and AI stories are per learner (study access code); decided once per connection
+        ai_ok = access.ai_allowed(auth_db, user) if user is not None else False
     if user is None:
         await websocket.close(code=4401)
         return
@@ -377,9 +379,9 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                         "completed": sign_progress.completed,
                     } if sign_progress else None,
                 })
-                if coach_writer.ai_enabled():
+                if ai_ok and coach_writer.ai_enabled():
                     asyncio.create_task(_send_ai_wording(websocket, target_sign, description, score, coaching.attempts))
-                if newly_completed:
+                if newly_completed and ai_ok:
                     # v5: a sign just became "learned" -- from the 5th on, write a couple of
                     # Practice stories ahead so they're ready (no wait, no AI call when opened)
                     try:
@@ -400,7 +402,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                 sign_info = signs_service.signs_by_word.get((coaching.target_sign or "").lower())
                 reply, _source = await coach_writer.answer_chat(
                     user_text, coaching.target_sign, sign_info.description if sign_info else "",
-                    last_feedback, chat_history,
+                    last_feedback, chat_history, allow_ai=ai_ok,
                 )
                 chat_history += [{"role": "user", "content": user_text}, {"role": "assistant", "content": reply}]
                 chat_history = chat_history[-12:]

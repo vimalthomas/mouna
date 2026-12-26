@@ -355,7 +355,7 @@ Answer in plain, friendly words, 1 to 4 short sentences. If you don't know from 
 
 
 async def answer_chat(question: str, target: str, description: str, last_feedback: str | None,
-                      history: list[dict]) -> tuple[str, str]:
+                      history: list[dict], allow_ai: bool = True) -> tuple[str, str]:
     """Returns (reply, source). Claude when ANTHROPIC_API_KEY is set; otherwise
     a truthful fixed answer for the common question, and a plain note that
     free-form chat needs a key -- never a fake 'connection' error."""
@@ -364,17 +364,20 @@ async def answer_chat(question: str, target: str, description: str, last_feedbac
         return "Ask me about your last try, or how to do this sign.", "template"
     if len(question) > MAX_QUESTION_CHARS:
         return f"Please keep questions short (under {MAX_QUESTION_CHARS} characters) and about the sign you're practicing.", "template"
-    client = _get_client()
+    client = _get_client() if allow_ai else None
     context = f"Sign being practiced: '{target}'. Sign description: {description or 'n/a'}.\n"
     context += f"Latest attempt feedback shown to the learner:\n{last_feedback}" if last_feedback else "No attempt recorded yet."
     messages = [*history[-6:], {"role": "user", "content": f"{context}\n\nLearner's question: {question}"}]
-    if client is None and settings.gemini_api_key:
+    if client is None and allow_ai and settings.gemini_api_key:
         text = await _gemini(CHAT_SYSTEM, messages)
         return (text, "gemini") if text else ("I couldn't reach the AI coach just now. Please try again in a moment.", "template")
     if client is None:
         q = question.lower()
         if any(w in q for w in ("grade", "graded", "movement", "motion", "move")):
             return MOVEMENT_EXPLAINER, "template"
+        if not allow_ai and ai_enabled():
+            return ("Free-form questions are part of the study's AI assistance. If you have a study code, add it in "
+                    "Profile. Your results above don't need it: they come from the app's own checks.", "template")
         return (
             "I can only answer free-form questions once an AI key is set up for the app (ANTHROPIC_API_KEY or GEMINI_API_KEY "
             "in the backend .env). Your results above don't need it: they come from the app's own checks.",

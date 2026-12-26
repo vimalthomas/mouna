@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     # login. Fine locally; turned off in the public container image.
     enable_debug_routes: bool = True
     anthropic_api_key: str = ""
+    # Comma-separated emails that can make study access codes (and always get the AI features).
+    admin_emails: str = ""
     coach_llm_model: str = "claude-opus-5-5"
     # Optional alternative when no Claude key is set: Google Gemini writes the
     # same messages from the same facts (services/coach_writer.py).

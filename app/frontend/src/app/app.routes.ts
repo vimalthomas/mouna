@@ -30,6 +30,11 @@ export const routes: Routes = [
       import('./pages/auth/signup.component').then(m => m.SignupComponent),
   },
   {
+    path: 'study/how-it-works',
+    loadComponent: () =>
+      import('./pages/study/study-figure.component').then(m => m.StudyFigureComponent),
+  },
+  {
     path: 'welcome',
     loadComponent: () =>
       import('./pages/welcome/welcome.component').then(m => m.WelcomeComponent),
@@ -58,6 +63,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/profile/profile.component').then(m => m.ProfileComponent),
   },
+  { path: 'how', redirectTo: '' },
   {
     path: 'dictionary',
     canActivate: [authGuard],

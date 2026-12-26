@@ -88,8 +88,8 @@ const CHECK_HOLD_MS = 1200;
       <!-- ============== INTRO: HOW PRACTICE WORKS ============== -->
       @if (screen === 'intro') {
         <div class="max-w-4xl mx-auto pt-4">
-          <h1 class="font-display text-5xl text-ink">How practice works</h1>
-          <p class="text-ink-muted mt-3 text-lg">Three short steps. About two minutes for each sign.</p>
+          <h1 class="font-display text-5xl text-ink">Learn a sign</h1>
+          <p class="text-ink-muted mt-3 text-lg">Three steps, about two minutes.</p>
 
           <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
             @for (step of introSteps; track step.title; let i = $index) {
@@ -104,7 +104,7 @@ const CHECK_HOLD_MS = 1200;
 
           <div class="mt-8 flex items-center gap-5 flex-wrap">
             <button (click)="finishIntro()" class="h-12 px-7 rounded-xl bg-accent text-white font-medium hover:bg-accent/90 transition-colors">
-              Start with <span class="capitalize">{{ targetSignWord }}</span> →
+              Learn <span class="capitalize">{{ targetSignWord }}</span> →
             </button>
             <label class="flex items-center gap-2 text-sm text-ink-muted cursor-pointer select-none">
               <input type="checkbox" [(ngModel)]="hideIntro" class="w-4 h-4 accent-[rgb(var(--color-accent))]" />
@@ -127,7 +127,7 @@ const CHECK_HOLD_MS = 1200;
             <div class="min-w-0">
               <h1 class="font-display text-5xl text-ink capitalize">{{ targetSignWord }}</h1>
               @if (targetSignInfo?.description) { <p class="text-ink-muted mt-2">{{ targetSignInfo?.description }}</p> }
-              <p class="text-sm text-ink mt-3"><span class="text-ink-faint">Now:</span> watch how the hand moves, then press <strong class="font-medium">Start prep</strong>.</p>
+              <p class="text-sm text-ink mt-3"><span class="text-ink-faint">Now:</span> watch the sign, then press <strong class="font-medium">Get set</strong>.</p>
             </div>
             <select
               [(ngModel)]="targetSignWord"
@@ -142,7 +142,7 @@ const CHECK_HOLD_MS = 1200;
           </div>
 
           <!-- the sign itself: real video + the hand in 3D -->
-          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-3">
+          <div [class]="showMoreViews ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-3' : 'max-w-3xl'">
             <div>
               <div #previewVideos>
                 @if (referenceVideoUrl) {
@@ -164,8 +164,11 @@ const CHECK_HOLD_MS = 1200;
                   <button (click)="stepFrame(-1)" class="text-xs font-semibold w-8 h-7 rounded-full border bg-surface-sunk text-ink-muted border-border/50">◀</button>
                   <button (click)="stepFrame(1)" class="text-xs font-semibold w-8 h-7 rounded-full border bg-surface-sunk text-ink-muted border-border/50">▶</button>
                 }
+                <span class="flex-1"></span>
+                <button (click)="showMoreViews = !showMoreViews" class="text-xs font-medium text-ink-muted hover:text-ink underline underline-offset-4 decoration-border">{{ showMoreViews ? 'Fewer views' : 'More views' }}</button>
               </div>
             </div>
+            @if (showMoreViews) {
             <div>
               <!-- v3: hands and face as separate 3D close-ups, following the video.
                    Only a sign with no skin data falls back to the older 3D hand (hands panel only). -->
@@ -182,7 +185,13 @@ const CHECK_HOLD_MS = 1200;
               </div>
               <p class="mt-2 text-[11px] text-ink-muted">Both follow the video and its speed. Drag to turn, scroll to zoom.</p>
               <div class="mt-3"><app-look-picker /></div>
+              @if (variations.length) {
+                <button (click)="showVariations = !showVariations" class="mt-3 text-xs font-medium text-ink-muted hover:text-ink underline underline-offset-4 decoration-border">
+                  {{ showVariations ? 'Hide' : 'See' }} other signers ({{ variations.length }})
+                </button>
+              }
             </div>
+            }
           </div>
 
           @if (targetSignInfo?.nms_required) {
@@ -193,17 +202,11 @@ const CHECK_HOLD_MS = 1200;
           }
 
           <div class="mt-6 flex items-center gap-3 flex-wrap">
-            <button (click)="goToReady()" class="px-6 h-11 bg-accent hover:bg-accent/90 text-white rounded-xl font-medium text-sm">Start prep →</button>
-            @if (variations.length) {
-              <button (click)="showVariations = !showVariations" class="text-xs font-medium text-ink-muted hover:text-ink underline underline-offset-4 decoration-border">
-                {{ showVariations ? 'Hide' : 'See' }} other signers ({{ variations.length }})
-              </button>
-            }
-            <span class="text-xs text-ink-muted">Next, the camera turns on and I'll walk you through the position.</span>
+            <button (click)="goToReady()" class="px-6 h-11 bg-accent hover:bg-accent/90 text-white rounded-xl font-medium text-sm">Get set →</button>
           </div>
 
           <!-- other recordings of the same sign: hidden until asked -->
-          @if (showVariations && variations.length) {
+          @if (showMoreViews && showVariations && variations.length) {
             <div class="mt-4 rounded-xl bg-surface-sunk border border-border/50 p-4">
               @if (variantLabel) {
                 <p class="text-[11px] text-ink-muted mb-2">This sign also has a {{ variantLabel.toLowerCase() }}, which is correct ASL too. The coach grades against the main example on this screen.</p>
@@ -380,7 +383,7 @@ const CHECK_HOLD_MS = 1200;
                 </button>
               }
               <button (click)="jumpToScreen('ready')" class="px-4 h-11 bg-surface-sunk border border-border/50 text-ink rounded-xl text-sm">
-                ← Back to prep
+                ← Back to Get set
               </button>
             </div>
           } @else {
@@ -572,10 +575,12 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
   private subs: Subscription[] = [];
   private shouldScroll = false;
 
+  /** Step 1 shows just the video; the 3D close-ups, look and other signers are one click away. */
+  showMoreViews = false;
   readonly screenSteps: { id: Screen; label: string }[] = [
-    { id: 'preview', label: 'Learn the sign' },
-    { id: 'ready', label: 'Prep' },
-    { id: 'record', label: 'Record & feedback' },
+    { id: 'preview', label: 'Watch' },
+    { id: 'ready', label: 'Get set' },
+    { id: 'record', label: 'Your turn' },
   ];
 
   screen: Screen = 'preview';
@@ -1168,9 +1173,9 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
       `<svg width="150" height="90" viewBox="0 0 150 90" fill="none"><circle cx="45" cy="45" r="20" stroke="${ink}" stroke-width="2"/><circle cx="45" cy="45" r="11" fill="#ef4444"/><text x="80" y="54" font-family="Georgia, serif" font-size="26" fill="${accent}">3·2·1</text></svg>`,
     ];
     const text = [
-      { title: 'Learn the sign', body: 'Watch the sign. Arrows show where the hand starts, which way it moves, and where it ends. No camera yet.' },
-      { title: 'Get set', body: 'The camera turns on. Copy each position and hold it. Mouna checks it and moves on by itself.' },
-      { title: 'Your turn', body: 'Press Record. After 3-2-1, sign once. You get a short note on what to keep and what to fix.' },
+      { title: 'Watch', body: 'See how the hand moves. No camera yet.' },
+      { title: 'Get set', body: 'Copy the start position and hold still.' },
+      { title: 'Your turn', body: 'Sign it once. See what to fix.' },
     ];
     (this as { introSteps: { title: string; body: string; art: SafeHtml }[] }).introSteps.splice(0, 3,
       ...text.map((t, i) => ({ ...t, art: this.sanitizer.bypassSecurityTrustHtml(art[i]) })));

@@ -43,17 +43,10 @@ const SAMPLE_STORY = (): Story => {
     <div class="max-w-6xl mx-auto">
       <div class="flex items-end justify-between gap-4 flex-wrap mb-6">
         <div>
-          <h1 class="font-display text-3xl text-ink">Practice</h1>
-          <p class="text-sm text-ink-muted mt-1">{{ pool?.demo ? 'Short stories made from the practice signs (in your own account, only from the signs you have learned).' : "Short stories made only from the signs you've learned." }} Watch them, then sign them yourself.</p>
+          <h1 class="font-display text-3xl text-ink">Stories</h1>
+          <p class="text-sm text-ink-muted mt-1">Made from the signs you've learned. Watch, then sign.</p>
         </div>
         <div class="flex items-center gap-3">
-          <div class="flex items-center gap-1 rounded-full bg-surface-sunk border border-border/50 p-1" role="tablist">
-            @for (m of modes; track m.id) {
-              <button role="tab" [attr.aria-selected]="mode === m.id" (click)="mode = m.id"
-                class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors"
-                [class]="mode === m.id ? 'bg-accent text-white' : 'text-ink-muted hover:text-ink'">{{ m.label }}</button>
-            }
-          </div>
           @if (mode === 'stories' && pool?.unlocked && pool?.stories) {
             <button (click)="newStory()" [disabled]="loadingStory || practising"
               class="px-4 h-9 rounded-xl bg-accent text-white text-sm font-medium disabled:opacity-50">Another story</button>

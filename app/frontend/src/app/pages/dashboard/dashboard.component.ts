@@ -2,6 +2,7 @@ import { PracticeApiService, PracticeSummary } from '../../core/services/practic
 import { Component, inject, OnInit } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { JourneyPanelComponent } from '../../shared/components/journey-panel/journey-panel.component';
 import { UserProgressService } from '../../core/services/user-progress.service';
 import { AuthService } from '../../core/services/auth.service';
 import { SignsApiService } from '../../core/services/signs-api.service';
@@ -10,7 +11,7 @@ import { ReviewDueSign, Sign, SignProgressDetail, UserStats } from '../../core/m
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, DecimalPipe, JourneyPanelComponent],
   template: `
     <div class="max-w-5xl mx-auto pt-2">
       <!-- Greeting -->
@@ -19,6 +20,11 @@ import { ReviewDueSign, Sign, SignProgressDetail, UserStats } from '../../core/m
         <p class="text-ink-muted mt-2">{{ subline }}</p>
       </header>
 
+      <!-- How it works: open until stories unlock, then one link -->
+      <app-journey-panel class="block mb-8" />
+
+      <!-- Everything below needs some history: hidden for a brand-new learner, whose Home is just the journey -->
+      @if (!isNew) {
       <!-- Numbers -->
       <section class="grid grid-cols-2 md:grid-cols-4 rounded-2xl bg-surface border border-border/70 mb-6 transition-opacity" [class.opacity-60]="loading">
         @for (s of stats; track s.label; let i = $index) {
@@ -86,7 +92,7 @@ import { ReviewDueSign, Sign, SignProgressDetail, UserStats } from '../../core/m
             } @else {
               <div class="rounded-2xl border border-dashed border-border px-6 py-10 text-center">
                 <p class="text-ink">No sentences yet.</p>
-                <p class="text-sm text-ink-muted mt-1">In <a routerLink="/practice" class="text-accent">Practice</a>, the signs you've learned become short stories to sign.</p>
+                <p class="text-sm text-ink-muted mt-1">In <a routerLink="/practice" class="text-accent">Stories</a>, the signs you've learned become short stories to sign.</p>
               </div>
             }
           } @else if (shownSigns.length) {
@@ -144,11 +150,12 @@ import { ReviewDueSign, Sign, SignProgressDetail, UserStats } from '../../core/m
             <p class="text-sm text-ink-muted leading-relaxed">Signs you've practiced come back here when it's time to review them, so they stick.</p>
           }
           <a routerLink="/practice" class="block mt-6 rounded-2xl bg-surface border border-border/70 px-5 py-4 hover:border-accent/50 transition-colors">
-            <p class="text-xs text-ink-faint">Practice</p>
+            <p class="text-xs text-ink-faint">Stories</p>
             <p class="text-[15px] text-ink mt-1">{{ (latest?.signsLearned ?? 0) >= 5 ? 'Sign a short story made from your ' + latest!.signsLearned + ' learned signs' : 'Learn ' + (5 - (latest?.signsLearned ?? 0)) + ' more signs to unlock stories' }} →</p>
           </a>
         </aside>
       </div>
+      }
     </div>
   `,
 })
@@ -193,9 +200,11 @@ export class DashboardComponent implements OnInit {
     return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
   }
 
+  /** No sign practised yet (the sign-progress list is empty, and loading has finished). */
+  get isNew(): boolean { return !this.loading && this.signs.length === 0; }
   get subline(): string {
     const st = this.latest;
-    if (!st || st.totalSessions === 0) return 'Pick a sign, learn how it moves, then try it on camera.';
+    if (!st || st.totalSessions === 0) return 'Welcome to Mouna.';
     if (st.streak >= 2) return `You've practiced ${st.streak} days in a row. Keep it going.`;
     if (st.streak === 1) return 'You practiced today. A few minutes tomorrow keeps it going.';
     return 'Welcome back. A few minutes of practice is enough.';
@@ -251,7 +260,7 @@ export class DashboardComponent implements OnInit {
     this.stats = [
       { label: 'Day streak', value: st.streak, note: st.streak ? 'days in a row' : 'practice today to start one' },
       { label: 'Signs learned', value: st.signsLearned, note: total ? `of ${total} in the practice set` : '3 of the last 5 tries right' },
-      { label: 'Sentences signed well', value: this.practice?.sentences_all_good ?? 0, note: this.practice?.sentences_total ? `of ${this.practice.sentences_total} tried in Practice` : 'in Practice stories' },
+      { label: 'Sentences signed well', value: this.practice?.sentences_all_good ?? 0, note: this.practice?.sentences_total ? `of ${this.practice.sentences_total} tried in Stories` : 'in Stories' },
       { label: 'Accuracy', value: `${st.accuracy}%`, note: 'across all tries' },
     ];
   }

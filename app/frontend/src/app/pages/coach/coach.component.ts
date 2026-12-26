@@ -1,4 +1,5 @@
 import { AuthService } from '../../core/services/auth.service';
+import { AccessApiService } from '../../core/services/access-api.service';
 import { Component, inject, OnDestroy, OnInit, ViewChild, ElementRef, AfterViewChecked, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -14,7 +15,7 @@ import { ScoreCardComponent } from '../../shared/components/score-card/score-car
 import { SignFrameComponent } from '../../shared/components/sign-frame/sign-frame.component';
 import { CoachSessionService } from '../../core/services/coach-session.service';
 import { SignsApiService } from '../../core/services/signs-api.service';
-import { BBox, CoachingMessage, PrepStep, ReferenceBuckets, Sign, SkeletonFrame, StepResult, HandPath, HandCountCheck } from '../../core/models/sign.model';
+import { BBox, CoachingMessage, PrepStep, ReferenceBuckets, Sign, SkeletonFrame, StepResult, HandPath, HandCountCheck, CoachCard } from '../../core/models/sign.model';
 import { environment } from '../../../environments/environment';
 
 type Screen = 'intro' | 'preview' | 'ready' | 'record';
@@ -127,6 +128,9 @@ const CHECK_HOLD_MS = 1200;
             <div class="min-w-0">
               <h1 class="font-display text-5xl text-ink capitalize">{{ targetSignWord }}</h1>
               @if (targetSignInfo?.description) { <p class="text-ink-muted mt-2">{{ targetSignInfo?.description }}</p> }
+              @if (coachOpening?.text) {
+                <p class="mt-3 inline-flex items-start gap-2 rounded-xl bg-accent/10 px-3 py-2 text-sm text-ink"><span class="font-semibold text-accent">Coach</span> {{ coachOpening?.text }}</p>
+              }
               <p class="text-sm text-ink mt-3"><span class="text-ink-faint">Now:</span> watch the sign, then press <strong class="font-medium">Get set</strong>.</p>
             </div>
             <select
@@ -391,11 +395,39 @@ const CHECK_HOLD_MS = 1200;
             <h1 class="font-display text-3xl text-ink mb-4">How it went</h1>
 
             <div class="flex items-center justify-between gap-3 rounded-xl border px-4 py-2.5 mb-4" [class]="lastResult?.verdict === 'good' ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-amber-500/40 bg-amber-500/5'">
-              <span class="text-sm text-ink">{{ lastResult?.graded === false ? 'Not graded: no reference recording for' : 'vs.' }} "<span class="capitalize">{{ targetSignWord }}</span>" — the coach's notes are in the chat{{ chatMode === 'side' ? ' →' : '' }}</span>
+              <span class="text-sm text-ink">{{ lastResult?.graded === false ? 'Not graded: no reference recording for' : 'vs.' }} "<span class="capitalize">{{ targetSignWord }}</span>"</span>
               <span class="text-xs font-medium px-3 py-1 rounded-full shrink-0"
                 [class]="lastResult?.verdict === 'good' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'"
               >{{ verdictLabel }}</span>
             </div>
+
+            <!-- the coach: one short, history-aware message for this try (services/coach.py) -->
+            @if (coachCard && coachCard.kind !== 'silence' && coachCard.text) {
+              <div class="rounded-2xl border border-accent/30 bg-surface px-5 py-4 mb-4" aria-live="polite">
+                <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-teal">{{ coachKindLabel(coachCard.kind) }}</p>
+                <p class="text-[17px] text-ink mt-1 leading-snug">{{ coachCard.text }}</p>
+                @if (coachCard.parts) {
+                  <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                    @for (pt of coachParts; track pt.key) {
+                      <span class="text-[12px] font-semibold rounded-md px-2 py-0.5 bg-surface-sunk"
+                        [class]="pt.state === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : pt.state === 'miss' ? 'text-amber-600 dark:text-amber-400' : 'text-ink-faint'"
+                        [title]="pt.state === 'unsure' ? 'Not checked for this sign' : ''">{{ pt.state === 'ok' ? '✓' : pt.state === 'miss' ? '~' : '·' }} {{ pt.label }}</span>
+                    }
+                    <button (click)="showChecks = !showChecks" class="text-xs text-ink-muted hover:text-ink underline underline-offset-4 decoration-border ml-1">{{ showChecks ? 'Hide details' : 'Details' }}</button>
+                  </div>
+                  @if (showChecks && lastResult?.feedback) {
+                    <pre class="mt-2 whitespace-pre-wrap font-sans text-[13px] text-ink-muted leading-relaxed">{{ lastResult?.feedback }}</pre>
+                  }
+                }
+                @if (coachCard.options.length) {
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    @for (o of coachCard.options; track o) {
+                      <button (click)="coachOption(o)" class="h-9 px-3.5 rounded-lg border border-border/70 text-sm text-accent hover:bg-surface-sunk">{{ o }}</button>
+                    }
+                  </div>
+                }
+              </div>
+            }
 
             @if (lastResult?.looks_like) {
               <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 mb-4">
@@ -447,7 +479,7 @@ const CHECK_HOLD_MS = 1200;
                   <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" [(ngModel)]="showTargetBones"> Target bones</label>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
-                  <app-video-bones [src]="recordedAttemptUrl" [skin]="lastResult?.attempt_skin ?? null" [mirror]="true" [normalize]="true"
+                  <app-video-bones id="coach-replay" [src]="recordedAttemptUrl" [skin]="lastResult?.attempt_skin ?? null" [mirror]="true" [normalize]="true"
                     [showBones]="showMyBones" [speed]="skeletonSpeed" label="You" emptyText="Your recording isn't available" />
                   <app-video-bones [src]="referenceVideoUrl" [mirror]="lefty" [word]="targetSignWord" [normalize]="true" [showBones]="showTargetBones" [speed]="skeletonSpeed" label="Target" />
                 </div>
@@ -926,7 +958,7 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     const shapeCps = (['handshape', 'orientation'] as PrepStep[]).filter(need);
     if (shapeCps.length) {
       steps.push({
-        id: 'shape', label: 'Hand shape & palm', cps: shapeCps, tone: tone(shapeCps),
+        id: 'shape', label: 'Start position: hand shape & palm', cps: shapeCps, tone: tone(shapeCps),
         instruction: [howto.handshape, howto.orientation].filter(Boolean).join(' ') || 'Match the hand shape and palm direction in the picture.',
         shots: [{ label: 'Shape and palm', frac: 0.5, zoom: true }],
       });
@@ -934,7 +966,7 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     const placeCps = (['location', 'hand_count'] as PrepStep[]).filter(need);
     if (placeCps.length) {
       steps.push({
-        id: 'place', label: 'Where to sign', cps: placeCps, tone: tone(placeCps),
+        id: 'place', label: 'Start position: where to sign', cps: placeCps, tone: tone(placeCps),
         instruction: `${this.handPaths.length === 2 ? 'Use both hands. ' : this.handPaths.length === 1 ? 'Use one hand. ' : ''}${this.signStaysInPlace
           ? `Hold your hand${this.handPaths.length === 2 ? 's' : ''} where the dashed ring${this.handPaths.length === 2 ? 's are' : ' is'}. The movement is small, so copy it from the clip.`
           : `Start where the ${this.handPaths.length === 2 ? 'rings are' : 'ring is'}, then follow the arrow${this.handPaths.length === 2 ? 's' : ''}.`}`,
@@ -959,6 +991,7 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
   }
 
   ngOnInit(): void {
+    this.accessApi.me().subscribe({ next: a => this.isAdmin = a.admin, error: () => this.isAdmin = false });
     try { this.hideIntro = localStorage.getItem(CoachComponent.INTRO_KEY) === '1'; } catch { this.hideIntro = false; }
     this.screen = this.hideIntro ? 'preview' : 'intro';
     this.buildIntroArt();
@@ -1010,7 +1043,36 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
 
   // --- Screen 1: Preview ---
 
+  /** The coach's message for the latest try, and its opening line for this sign (if any). */
+  private accessApi = inject(AccessApiService);
+  coachCard: CoachCard | null = null;
+  showChecks = false;
+  isAdmin = false;
+  get coachParts(): { key: string; label: string; state: string }[] {
+    const p = this.coachCard?.parts ?? {};
+    const L: Record<string, string> = { handshape: 'Handshape', location: 'Position', palm: 'Palm', movement: 'Movement' };
+    return Object.keys(L).filter(k => p[k] && !(k === 'movement' && p[k] === 'ok')).map(k => ({ key: k, label: L[k], state: p[k] }));
+  }
+  coachOpening: CoachCard | null = null;
+  coachKindLabel(kind: string): string {
+    return ({ welcome: 'Welcome back', correction: 'Try this', explain: 'Same as last time', stuck: 'Stuck? Try another way',
+      reminder: 'Quick reminder', praise: 'Fixed', confirm: 'Right', hint: 'Right', milestone: 'Learned' } as Record<string, string>)[kind] ?? '';
+  }
+  coachOption(o: string): void {
+    if (o === 'Try again' || o === 'One more for practice') { this.retryRecording(); return; }
+    if (o === 'Show me the moment') { document.getElementById('coach-replay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (o === 'Watch it slowly') { this.jumpToScreen('preview'); this.setPlaybackRate(0.5); return; }
+    if (o.startsWith('Practise just')) { this.jumpToScreen('ready'); return; }
+    if (o === 'Next sign' || o.startsWith('Move on')) {
+      const i = this.practiceSigns.findIndex(s => s.word === this.targetSignWord);
+      const next = this.practiceSigns[(i + 1) % Math.max(1, this.practiceSigns.length)];
+      if (next) { this.targetSignWord = next.word; this.onTargetChange(); }
+      this.jumpToScreen('preview');
+    }
+  }
+
   onTargetChange(): void {
+    this.coachCard = null; this.coachOpening = null;
     const info = this.targetSignInfo;
     this.requiredSteps = info ? [...(info.manual_checks as PrepStep[]), ...(info.nms_required ? ['facial' as PrepStep] : [])] : [];
     this.loadReferenceVideo();
@@ -1196,7 +1258,8 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
   private static wide(): boolean { return typeof window === 'undefined' || window.innerWidth >= 1280; }
   private static initialChatMode(): 'side' | 'sheet' | 'min' {
     // narrow screens start minimised, so the chat doesn't cover the results; the button shows new messages
-    if (CoachComponent.readPref('mouna_chat_min') === '1' || !CoachComponent.wide()) return 'min';
+    // the coach card under each try is the main voice; the chat (questions, the detailed checklist) starts closed
+    if (CoachComponent.readPref('mouna_chat_min') !== '0' || !CoachComponent.wide()) return 'min';
     return 'side';
   }
   /** Where the chat docks when it isn't minimised or full: the side on wide screens, the bottom otherwise. */
@@ -1383,14 +1446,23 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
   private onCoachingMessage(msg: CoachingMessage): void {
     if (msg.type === 'session_start') {
       this.pushChat({ role: 'system', text: msg.message || 'Session started' });
+    } else if (msg.type === 'coach_opening') {
+      this.coachOpening = msg.coach ?? null;
+    } else if (msg.type === 'coach_update') {
+      // Gemini's wording of a coach message already shown (decided by the rules): swap it in
+      if (msg.attempt_number === 0) { if (msg.coach) this.coachOpening = msg.coach; return; }
+      if (!this.lastResult || msg.attempt_number !== this.lastResult.attempt_number) return;
+      this.coachCard = msg.coach ?? this.coachCard;
     } else if (msg.type === 'coaching') {
       this.lastResult = msg;
+      this.coachCard = msg.coach ?? null;
       this.recordState = 'done';
       this.attemptCount = msg.attempt_number || this.attemptCount + 1;
       if (msg.correct) this.correctCount++;
       this.sessionAccuracy = Math.round((msg.session_accuracy || 0) * 100);
       this.pushChat({ role: 'coach', text: msg.feedback || '', coachingData: msg });
-      if (msg.prediction && msg.prediction !== this.targetSignWord) {
+      this.showChecks = false;
+      if (this.isAdmin && msg.prediction && msg.prediction !== this.targetSignWord) {
         this.pushChat({ role: 'system', text: `Recognizer's own guess: "${msg.prediction}" (${Math.round((msg.confidence || 0) * 100)}%), a second opinion, not your grade` });
       }
     } else if (msg.type === 'coaching_update') {

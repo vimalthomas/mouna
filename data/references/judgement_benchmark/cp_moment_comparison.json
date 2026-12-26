@@ -1,0 +1,51 @@
+{
+  "n_targets": 43,
+  "n_attempts": 7998,
+  "results": {
+    "whole": {
+      "handshape": {
+        "false_alarm_correct": 0.278,
+        "catches": 0.681,
+        "false_alarm_same": 0.416
+      },
+      "location": {
+        "false_alarm_correct": 0.157,
+        "catches": 0.189,
+        "false_alarm_same": 0.221
+      },
+      "orientation": {
+        "false_alarm_correct": 0.386
+      }
+    },
+    "sign": {
+      "handshape": {
+        "false_alarm_correct": 0.311,
+        "catches": 0.672,
+        "false_alarm_same": 0.419
+      },
+      "location": {
+        "false_alarm_correct": 0.152,
+        "catches": 0.202,
+        "false_alarm_same": 0.231
+      },
+      "orientation": {
+        "false_alarm_correct": 0.4
+      }
+    },
+    "holds": {
+      "handshape": {
+        "false_alarm_correct": 0.299,
+        "catches": 0.671,
+        "false_alarm_same": 0.412
+      },
+      "location": {
+        "false_alarm_correct": 0.152,
+        "catches": 0.21,
+        "false_alarm_same": 0.238
+      },
+      "orientation": {
+        "false_alarm_correct": 0.4
+      }
+    }
+  }
+}

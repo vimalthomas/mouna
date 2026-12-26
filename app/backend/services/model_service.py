@@ -230,7 +230,8 @@ class ModelService:
         targets = ref.get("target_buckets") or {}
         for k, t in targets.items():
             buckets[k] = t["value"]
-        uncertain = [k for k, t in targets.items() if not t.get("settled", True)]
+        from mouna.coach.parameters import part_graded
+        uncertain = [k for k, t in targets.items() if not part_graded(t)]
         return {
             **buckets,
             "uncertain": uncertain,

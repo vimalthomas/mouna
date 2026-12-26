@@ -142,8 +142,23 @@ export interface SignProgress {
   completed: boolean;
 }
 
+/** The coach's message for one try (or the opening line): the rules chose kind/focus, a template or Gemini the words. */
+export interface CoachCard {
+  kind: 'welcome' | 'correction' | 'explain' | 'stuck' | 'reminder' | 'praise' | 'confirm' | 'hint' | 'silence' | 'milestone';
+  focus: string | null;
+  fixed: string[];
+  streak: number;
+  options: string[];
+  text: string;
+  source: 'template' | 'ai' | 'none';
+  reason: string;
+  parts?: Record<string, 'ok' | 'miss' | 'unsure'> | null;
+  reliable?: Record<string, boolean> | null;
+}
+
 export interface CoachingMessage {
   type: string;
+  coach?: CoachCard | null;
   prediction?: string;
   confidence?: number;
   correct?: boolean;

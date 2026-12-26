@@ -286,6 +286,29 @@ CLASSIFIERS = {
 # approved clips agree; below it, signers genuinely differ (or the sign sits
 # on a bucket border), so the part isn't graded for that sign.
 MIN_AGREEMENT = 0.6
+# Grading a learner needs more than a majority: with 64% agreement (CLOTHES' location,
+# 7 of 11 clips) about a third of fluent signers would themselves be flagged. So a part is
+# only checked when at least this share of approved clips agree (applied at scoring time,
+# no rebuild of the references needed). Below it: "signers vary here", never "worth a look".
+GRADE_AGREEMENT = 0.75
+# Where fluent signers agree this strongly on a sign's LOCATION, the location check meets the
+# app's reliability bar for that sign: 6% false alarm on correct signing (17 signs), vs 11% at
+# 75% and 12% overall (scripts/judgement_benchmark.py rows, Dec 2026). Handshape and palm never
+# get there (13% and 23% even at 85%), so they stay "worth a look" hints.
+TRUSTED_AGREEMENT = {"location": 0.85}
+
+
+def part_trusted(name: str, target: dict | None) -> bool:
+    """Is this check trustworthy for THIS sign (direct wording, not 'worth a look')?"""
+    bar = TRUSTED_AGREEMENT.get(name)
+    return bool(target and bar is not None and part_graded(target) and float(target.get("agreement", 0)) >= bar)
+
+
+def part_graded(target: dict | None) -> bool:
+    """Is this part checked for this sign? (Get set and the result use the same rule.)"""
+    if not target:
+        return True
+    return bool(target.get("settled", True)) and float(target.get("agreement", 1.0)) >= GRADE_AGREEMENT
 
 
 def majority_targets(signals: list[dict]) -> dict:
@@ -323,11 +346,11 @@ def compare_discrete(attempt_signal: dict, reference_signal: dict, targets: dict
         t = (targets or {}).get(name)
         target_bucket = t["value"] if t else classify(reference_signal)
         yours_bucket = classify(attempt_signal)
-        if t and not t.get("settled", True):
-            # Approved signers split on this part: don't grade it.
+        if t and not part_graded(t):
+            # Fluent signers often do this part differently: don't grade it.
             out[name] = {
                 "target": target_bucket, "yours": yours_bucket, "match": None, "uncertain": True,
-                "why": "Signers do this part in different ways, so it isn't graded for this sign.",
+                "why": "Fluent signers do this part in different ways, so it isn't checked for this sign.",
                 "target_plain": None, "yours_plain": plain_bucket(name, yours_bucket),
             }
             continue

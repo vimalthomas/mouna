@@ -56,6 +56,13 @@ class Attempt(Base):
     correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
     confidence: Mapped[float] = mapped_column(Float, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
+    # the coach (services/coach_policy.py): what this try's checks said, and what the coach said back
+    parts: Mapped[str | None] = mapped_column(Text, nullable=True)          # JSON {part: ok|miss|unsure}
+    verdict: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    coach_kind: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    coach_focus: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    coach_source: Mapped[str | None] = mapped_column(String(12), nullable=True)   # template | ai | none
+    coach_text: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     user: Mapped["User"] = relationship(back_populates="attempts")
     sign: Mapped["Sign"] = relationship(back_populates="attempts")

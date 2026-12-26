@@ -256,8 +256,11 @@ def score_attempt(
     notes: list[str] = []
     reliability = check_reliability()
     if parameters:
+        from mouna.coach.parameters import part_trusted
+        tb = references[target_word].get("target_buckets") or {}
         for name, result in parameters.items():
-            result["reliable"] = reliability.get(name, {}).get("reliable", True)
+            # trusted overall (benchmark), or for this sign where fluent signers agree strongly
+            result["reliable"] = reliability.get(name, {}).get("reliable", True) or part_trusted(name, tb.get(name))
 
     # Signs the model was never trained on (v5 pronouns, references[...]["untrained"]):
     # its fingerprint is blurrier there, so "good" also when every part score is

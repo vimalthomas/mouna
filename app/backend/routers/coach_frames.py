@@ -7,7 +7,8 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from auth.dependencies import get_current_user_ws
 from db.session import SessionLocal
-from services import access, coach_writer, hand_count_judge
+from services import access, coach, coach_writer, hand_count_judge
+from services.coach_policy import decide, opening
 from services.attempts_service import record_attempt
 from services.coaching_session import CoachingSession
 from services.keypoint_service import keypoint_service
@@ -84,6 +85,51 @@ async def _send_hand_count_check(websocket: WebSocket, target: str, frames: list
         logger.info("hand-count check not delivered (%s)", type(e).__name__)
 
 
+def _coach_context(user_id: int, sign: str, session_id: str) -> tuple[str | None, bool]:
+    """(last session's open issue on this sign, already learned?) from the database."""
+    from db.models import Attempt, Sign, SignProgress
+    with SessionLocal() as db:
+        s = db.query(Sign).filter(Sign.gloss == sign.lower()).first()
+        if s is None:
+            return None, False
+        prog = db.query(SignProgress).filter(SignProgress.user_id == user_id, SignProgress.sign_id == s.id).first()
+        last = (db.query(Attempt).filter(Attempt.user_id == user_id, Attempt.sign_id == s.id, Attempt.session_id != session_id)
+                .order_by(Attempt.id.desc()).first())
+        issue = last.coach_focus if last is not None and last.verdict and last.verdict != "good" else None
+        return issue, bool(prog and prog.completed)
+
+
+def _save_coach(attempt_id: int | None, cur: dict | None, card: dict) -> None:
+    if attempt_id is None:
+        return
+    from db.models import Attempt
+    with SessionLocal() as db:
+        a = db.get(Attempt, attempt_id)
+        if a is None:
+            return
+        if cur is not None:
+            a.parts, a.verdict = json.dumps(cur["parts"]), cur.get("verdict")
+        a.coach_kind, a.coach_focus = card["kind"], card["focus"]
+        a.coach_source, a.coach_text = card["source"], card["text"]
+        db.commit()
+
+
+async def _send_coach_ai(websocket: WebSocket, sign: str, d, cur, prev, said: list[str], try_number: int,
+                         attempt_id: int | None) -> None:
+    """Follow-up to the coach card: Gemini's wording of the same decision. Silent on failure (the template stays)."""
+    try:
+        text = await coach.ai_word(sign, d, cur, prev, said, try_number)
+        if not text:
+            return
+        if said:
+            said[-1] = text
+        c = coach.card(d, text, "ai", cur)
+        await websocket.send_json({"type": "coach_update", "attempt_number": try_number, "coach": c})
+        _save_coach(attempt_id, None, c)
+    except Exception as e:  # noqa: BLE001 -- learner left, etc.
+        logger.info("coach wording not delivered (%s)", type(e).__name__)
+
+
 @router.websocket("/ws/coach-frames")
 async def coach_from_frames(websocket: WebSocket) -> None:
     with SessionLocal() as auth_db:
@@ -96,6 +142,30 @@ async def coach_from_frames(websocket: WebSocket) -> None:
 
     await websocket.accept()
     session_id = str(uuid.uuid4())
+    # the coach's memory for this connection, per sign: tries, what it said, AI messages used
+    coach_tries: dict[str, list[dict]] = {}
+    coach_said: dict[str, list[str]] = {}
+    coach_ai_used: dict[str, int] = {}
+    coach_ctx: dict[str, tuple[str | None, bool]] = {}
+    coach_start: dict[str, dict[str, bool | None]] = {}   # Get set: was each part right at the START position?
+    last_checks = ""
+
+    async def coach_open(sign: str) -> None:
+        """When a sign is opened: one line, only if there's history to mention."""
+        if not sign:
+            return
+        key = sign.lower()
+        if key not in coach_ctx:
+            coach_ctx[key] = _coach_context(user.id, key, session_id)
+        o = opening(*coach_ctx[key])
+        if o is None or coach_tries.get(key):
+            return
+        text = coach.template(o, None, 0)
+        coach_said.setdefault(key, []).append(text)
+        await websocket.send_json({"type": "coach_opening", "coach": coach.card(o, text, "template")})
+        if ai_ok and coach.ai_available() and o.use_ai:
+            coach_ai_used[key] = coach_ai_used.get(key, 0) + 1
+            asyncio.create_task(_send_coach_ai(websocket, key, o, None, None, coach_said[key], 0, None))
     coaching = CoachingSession(session_id=session_id, user_id=user.id)
     keypoint_buffer: list[list[float]] = []
     frame_size: tuple[int, int] | None = None
@@ -123,6 +193,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
 
             if msg_type == "start_session":
                 coaching.target_sign = data.get("target_sign", "")
+                await coach_open(coaching.target_sign)
                 supported = not coaching.target_sign or _is_supported(coaching.target_sign)
                 message = (
                     f"Great! Show me your '{coaching.target_sign}' sign!"
@@ -190,6 +261,9 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                     else:
                         results[st] = {"applicable": True, **params.get(st, {"target": None, "yours": None, "match": None})}
                 await websocket.send_json({"type": "group_result", "steps": steps, "results": results})
+                start = coach_start.setdefault((target_sign or "").lower(), {})
+                for st, r in results.items():
+                    start[{"orientation": "palm"}.get(st, st)] = r.get("match")
                 keypoint_buffer = []
                 frame_buffer = []
                 face_buffer = []
@@ -312,11 +386,11 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                 # Don't count it as a failed attempt in the learner's progress.
                 graded = score["embedding_similarity"] is not None
                 is_correct = graded and score["overall_verdict"] == "good"
-                sign_progress, newly_completed = None, False
+                sign_progress, newly_completed, attempt_id = None, False, None
                 if graded:
                     coaching.record_attempt(prediction_label, is_correct)
                     with SessionLocal() as attempt_db:
-                        _, sign_progress, newly_completed = record_attempt(
+                        attempt_row, sign_progress, newly_completed = record_attempt(
                             attempt_db,
                             user_id=coaching.user_id,
                             gloss=target_sign,
@@ -324,6 +398,29 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                             confidence=prediction_confidence,
                             session_id=session_id,
                         )
+                        attempt_id = attempt_row.id
+
+                # The coach: history-aware, one message per try (services/coach.py)
+                coach_card, coach_task = None, None
+                if graded:
+                    key = target_sign.lower()
+                    if key not in coach_ctx:
+                        coach_ctx[key] = _coach_context(user.id, key, session_id)
+                    prior_issue, already = coach_ctx[key]
+                    hist, said = coach_tries.setdefault(key, []), coach_said.setdefault(key, [])
+                    cur = coach.try_from_score(score)
+                    cur["start_ok"] = {k: v for k, v in coach_start.get(key, {}).items() if v is True}
+                    d = decide(hist, cur, prior_issue=prior_issue, already_learned=already, ai_used=coach_ai_used.get(key, 0))
+                    text = coach.template(d, cur, len(hist) + 1)
+                    coach_card = coach.card(d, text, "template" if text else "none", cur)
+                    _save_coach(attempt_id, cur, coach_card)
+                    prev = hist[-1] if hist else None
+                    hist.append(cur)
+                    if text:
+                        said.append(text)
+                    if ai_ok and coach.ai_available() and d.use_ai and text:
+                        coach_ai_used[key] = coach_ai_used.get(key, 0) + 1
+                        coach_task = (key, d, cur, prev, said, len(hist), attempt_id)
 
                 # Decided locally first: the verdict and checklist come from
                 # the app's own checks and go out immediately. Only then is
@@ -332,6 +429,9 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                 sign_info = signs_service.signs_by_word.get(target_sign.lower())
                 description = sign_info.description if sign_info else ""
                 feedback_text, feedback_source = coach_writer.local_feedback(target_sign, description, score), "template"
+                if coach_card is not None and graded:
+                    feedback_text = coach_writer.checklist(coach_writer._facts(target_sign, description, score)) or feedback_text
+                last_checks = feedback_text
                 feedback_data = {"feedback": feedback_text, "tips": []}
                 last_feedback = feedback_text
                 if not feedback_data.get("tips"):
@@ -362,6 +462,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                     "divergent_frames": divergent_frames,
                     "looks_like": looks_like,
                     "looks_like_skeleton": looks_like_skeleton,
+                    "coach": coach_card,
                     "feedback": feedback_data.get("feedback", ""),
                     "feedback_source": feedback_source,
                     "tips": feedback_data.get("tips", []),
@@ -379,8 +480,8 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                         "completed": sign_progress.completed,
                     } if sign_progress else None,
                 })
-                if ai_ok and coach_writer.ai_enabled():
-                    asyncio.create_task(_send_ai_wording(websocket, target_sign, description, score, coaching.attempts))
+                if coach_task:
+                    asyncio.create_task(_send_coach_ai(websocket, *coach_task))
                 if newly_completed and ai_ok:
                     # v5: a sign just became "learned" -- from the 5th on, write a couple of
                     # Practice stories ahead so they're ready (no wait, no AI call when opened)
@@ -400,9 +501,11 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                     continue
 
                 sign_info = signs_service.signs_by_word.get((coaching.target_sign or "").lower())
+                said_now = coach_said.get((coaching.target_sign or "").lower(), [])
+                context = (f"Coach's note: {said_now[-1]}\n" if said_now else "") + (f"Checks:\n{last_checks}" if last_checks else (last_feedback or ""))
                 reply, _source = await coach_writer.answer_chat(
                     user_text, coaching.target_sign, sign_info.description if sign_info else "",
-                    last_feedback, chat_history, allow_ai=ai_ok,
+                    context or last_feedback, chat_history, allow_ai=ai_ok,
                 )
                 chat_history += [{"role": "user", "content": user_text}, {"role": "assistant", "content": reply}]
                 chat_history = chat_history[-12:]
@@ -414,6 +517,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
 
             elif msg_type == "change_target":
                 coaching.target_sign = data.get("target_sign", "")
+                await coach_open(coaching.target_sign)
                 keypoint_buffer = []
                 frame_buffer = []
                 face_buffer = []

@@ -56,7 +56,7 @@ const SAMPLE_STORY = (): Story => {
 
       @if (!pool) {
         <p class="text-sm text-ink-muted">Loading your signs…</p>
-      } @else if (mode === 'review' || !pool.unlocked || (!pool.stories && !isSample)) {
+      } @else if (mode === 'review' || (!pool.stories && !isSample)) {
         @if (pool.unlocked && !pool.stories) {
           <div class="rounded-xl border border-border/60 bg-surface px-5 py-4 mb-6">
             <p class="text-ink font-medium">Stories aren't switched on here yet</p>
@@ -97,6 +97,15 @@ const SAMPLE_STORY = (): Story => {
           </div>
         }
       } @else {
+        @if (!pool.unlocked) {
+          <div class="rounded-xl border border-border/60 bg-surface px-5 py-4 mb-4">
+            <p class="text-ink font-medium">Learn {{ pool.min_signs - pool.learned.length }} more sign{{ pool.min_signs - pool.learned.length === 1 ? '' : 's' }} to get your own stories</p>
+            <div class="h-2 rounded-full bg-surface-sunk overflow-hidden mt-3 max-w-md">
+              <div class="h-full bg-accent rounded-full" [style.width.%]="100 * pool.learned.length / pool.min_signs"></div>
+            </div>
+            <p class="text-sm text-ink-muted mt-2">{{ pool.learned.length }} of {{ pool.min_signs }} learned. Meanwhile, here's an example story to watch and try. <a routerLink="/learn" class="text-accent">Learn a sign →</a></p>
+          </div>
+        }
         <!-- the story -->
         <section class="rounded-xl border border-border/60 bg-surface px-5 py-4 mb-4">
           @if (loadingStory) {
@@ -113,7 +122,7 @@ const SAMPLE_STORY = (): Story => {
               }
             </div>
             @for (s of story.sentences; track $index) { <p class="font-display text-2xl text-ink mt-2 leading-snug">{{ s.english }}</p> }
-            @if (isSample) { <p class="text-xs text-ink-muted mt-2">A sample of what Practice does — watch the avatar sign it, then try it yourself below.</p> }
+            @if (isSample) { <p class="text-xs text-ink-muted mt-2">An example story. Watch the avatar sign it, then try it yourself below. Your own stories use only the signs you've learned.</p> }
             @if (story.stretch) { <p class="text-xs text-amber-500 mt-2">Includes <strong class="uppercase">{{ story.stretch }}</strong>, a sign you're still practising.</p> }
           }
         </section>
@@ -267,7 +276,8 @@ export class PracticeComponent implements OnInit, OnDestroy {
     this.api.pool().subscribe({
       next: p => {
         this.pool = p;
-        if (p.stories) { if (p.unlocked) this.newStory(); }   // backend can write/serve real stories
+        if (!p.unlocked) this.loadSample();                   // not unlocked yet: show what a story is, with the example
+        else if (p.stories) this.newStory();                  // backend can write/serve real stories
         else if (p.demo) this.loadSample();                   // public demo on a backend with no stories yet: built-in sample
         else this.mode = 'review';                            // real account, nothing to serve
       },

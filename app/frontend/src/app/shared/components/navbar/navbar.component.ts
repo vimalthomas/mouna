@@ -5,6 +5,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
+import { AccessApiService } from '../../../core/services/access-api.service';
 
 @Component({
   selector: 'app-navbar',
@@ -35,10 +36,10 @@ import { AuthService } from '../../../core/services/auth.service';
               <span class="shrink-0 w-8 h-8 rounded-full bg-surface-sunk text-ink-muted text-xs font-semibold flex items-center justify-center uppercase">{{ initials(user.name || user.email) }}</span>
               <div class="min-w-0 flex-1">
                 <p class="text-sm text-ink truncate">{{ user.name || 'You' }}</p>
-                <p class="text-[11px] text-ink-faint truncate">{{ auth.guestMode ? 'Demo, no sign-in needed' : 'Profile & settings' }}</p>
+                <p class="text-[11px] text-ink-faint truncate">{{ auth.isDemoGuest ? 'Demo, no sign-in needed' : 'Profile & settings' }}</p>
               </div>
             </a>
-            @if (!auth.guestMode) {
+            @if (isAdmin || (!auth.guestMode && !auth.isDemoGuest)) {
               <button (click)="onLogout()" title="Log out" aria-label="Log out" class="shrink-0 text-ink-faint hover:text-ink transition-colors p-1">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>
               </button>
@@ -99,6 +100,12 @@ export class NavbarComponent {
   i18n = inject(I18nService);
   auth = inject(AuthService);
   private router = inject(Router);
+  private accessApi = inject(AccessApiService);
+  /** Only study admins sign in/out on the public site; participants switch by entering a new code. */
+  isAdmin = false;
+  constructor() {
+    if (this.auth.accessToken) this.accessApi.me().subscribe({ next: a => this.isAdmin = a.admin, error: () => this.isAdmin = false });
+  }
   langEntries = Object.entries(this.i18n.languages);
   readonly exact = { exact: true };
   readonly inexact = { exact: false };

@@ -16,7 +16,7 @@ from auth.dependencies import get_current_user
 from auth.security import hash_password
 from db.models import Attempt, Participant, ParticipantCode, SignProgress, User
 from db.session import get_db
-from services import access
+from services import access, study
 
 router = APIRouter(prefix="/study", tags=["study"])
 
@@ -41,7 +41,8 @@ def _row(db: Session, p: Participant) -> dict:
     learned = db.query(func.count(SignProgress.id)).filter(SignProgress.user_id == p.user_id, SignProgress.completed.is_(True)).scalar() or 0
     return {"id": p.id, "label": p.label, "ai_enabled": p.ai_enabled, "active": p.active,
             "created_at": p.created_at, "last_login_at": p.last_login_at, "attempts": attempts, "signs_learned": learned,
-            "code": {"code": code.code, "expires_at": code.expires_at} if code else None}
+            "code": {"code": code.code, "expires_at": code.expires_at} if code else None,
+            "study": {b: {"set": a["set"], "title": a["title"]} for b, a in (study.assignment(p.label) or {}).items() if b in ("dictionary", "mouna")}}
 
 
 def _num(label: str) -> int:

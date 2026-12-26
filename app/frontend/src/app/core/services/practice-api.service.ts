@@ -34,6 +34,8 @@ export class PracticeApiService {
   private base = `${environment.apiBaseUrl}/practice`;
 
   pool(): Observable<PracticePool> { return this.http.get<PracticePool>(`${this.base}/pool`); }
+  /** A study participant's assigned story for the Mouna block (fixed study materials). */
+  studyStory(): Observable<Story> { return this.http.get<Story>(`${this.base}/study-story`); }
   story(stretch: boolean): Observable<Story> { return this.http.post<Story>(`${this.base}/story`, { stretch }); }
   sentence(signs: string[]): Observable<SentenceClip> {
     return this.http.get<SentenceClip>(`${this.base}/sentence`, { params: { signs: signs.join(',') } });

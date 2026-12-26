@@ -1,0 +1,99 @@
+{
+  "name": "Mouna evaluation study, v1 (fixed 2026-12-26)",
+  "tries_per_sign": 3,
+  "sets": {
+    "A": {
+      "story_key": "9f6795fcbf37ea7c",
+      "title": "Black Chair at Home",
+      "signs": [
+        "chair",
+        "black",
+        "go",
+        "eat",
+        "who"
+      ],
+      "sentences": [
+        {
+          "english": "The chair is black.",
+          "gloss": [
+            "CHAIR",
+            "BLACK"
+          ]
+        },
+        {
+          "english": "Who goes to eat?",
+          "gloss": [
+            "GO",
+            "EAT",
+            "WHO"
+          ]
+        }
+      ],
+      "structure": [
+        "The noun CHAIR comes first, followed by the description BLACK, with no linking verb.",
+        "The question sign WHO goes at the end of the sentence."
+      ]
+    },
+    "B": {
+      "story_key": "e10f7801aabe8f87",
+      "title": "Walk to School",
+      "signs": [
+        "me",
+        "walk",
+        "school",
+        "finish",
+        "hot"
+      ],
+      "sentences": [
+        {
+          "english": "I walked to school.",
+          "gloss": [
+            "ME",
+            "WALK",
+            "SCHOOL",
+            "FINISH"
+          ]
+        },
+        {
+          "english": "The school is hot.",
+          "gloss": [
+            "SCHOOL",
+            "HOT"
+          ]
+        }
+      ],
+      "structure": [
+        "ASL places the completion marker FINISH after the verb phrase to indicate past tense and omits the preposition 'to'.",
+        "ASL states the topic SCHOOL first followed by the description HOT, omitting the linking verb 'is'."
+      ]
+    }
+  },
+  "assignment": {
+    "odd": {
+      "dictionary": "A",
+      "mouna": "B"
+    },
+    "even": {
+      "dictionary": "B",
+      "mouna": "A"
+    }
+  },
+  "matching": {
+    "A": {
+      "two_handed": 2,
+      "asl_lex_frequency": 6.1,
+      "iconicity": 3.6,
+      "parts_checked_per_sign": 1.8
+    },
+    "B": {
+      "two_handed": 2,
+      "asl_lex_frequency": 6.3,
+      "iconicity": 3.6,
+      "parts_checked_per_sign": 1.8
+    }
+  },
+  "backup_pair": [
+    "Time to Help Africa",
+    "The Bird Eats All"
+  ]
+}

@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { AccessApiService } from '../../core/services/access-api.service';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -47,7 +48,7 @@ const SAMPLE_STORY = (): Story => {
           <p class="text-sm text-ink-muted mt-1">Made from the signs you've learned. Watch, then sign.</p>
         </div>
         <div class="flex items-center gap-3">
-          @if (mode === 'stories' && pool?.unlocked && pool?.stories) {
+          @if (mode === 'stories' && pool?.unlocked && pool?.stories && !isStudy) {
             <button (click)="newStory()" [disabled]="loadingStory || practising"
               class="px-4 h-9 rounded-xl bg-accent text-white text-sm font-medium disabled:opacity-50">Another story</button>
           }
@@ -56,7 +57,7 @@ const SAMPLE_STORY = (): Story => {
 
       @if (!pool) {
         <p class="text-sm text-ink-muted">Loading your signs…</p>
-      } @else if (mode === 'review' || (!pool.stories && !isSample)) {
+      } @else if (!isStudy && (mode === 'review' || (!pool.stories && !isSample))) {
         @if (pool.unlocked && !pool.stories) {
           <div class="rounded-xl border border-border/60 bg-surface px-5 py-4 mb-6">
             <p class="text-ink font-medium">Stories aren't switched on here yet</p>
@@ -97,7 +98,7 @@ const SAMPLE_STORY = (): Story => {
           </div>
         }
       } @else {
-        @if (!pool.unlocked) {
+        @if (!pool.unlocked && !isStudy) {
           <div class="rounded-xl border border-border/60 bg-surface px-5 py-4 mb-4">
             <p class="text-ink font-medium">Learn {{ pool.min_signs - pool.learned.length }} more sign{{ pool.min_signs - pool.learned.length === 1 ? '' : 's' }} to get your own stories</p>
             <div class="h-2 rounded-full bg-surface-sunk overflow-hidden mt-3 max-w-md">
@@ -115,13 +116,14 @@ const SAMPLE_STORY = (): Story => {
           } @else if (story) {
             <div class="flex items-baseline justify-between gap-3">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">{{ story.title }}</span>
-              @if (pool.stories && !isSample) {
+              @if (pool.stories && !isSample && !isStudy) {
                 <label class="flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer select-none" title="Include one sign you're still practising">
                   <input type="checkbox" [checked]="stretch" (change)="setStretch($any($event.target).checked)"> Add a sign I'm still practising
                 </label>
               }
             </div>
             @for (s of story.sentences; track $index) { <p class="font-display text-2xl text-ink mt-2 leading-snug">{{ s.english }}</p> }
+            @if (isStudy) { <p class="text-xs text-ink-muted mt-2">Your story for today's session. Watch the avatar sign it, then sign it yourself below, one sign at a time.</p> }
             @if (isSample) { <p class="text-xs text-ink-muted mt-2">An example story. Watch the avatar sign it, then try it yourself below. Your own stories use only the signs you've learned.</p> }
             @if (story.stretch) { <p class="text-xs text-amber-500 mt-2">Includes <strong class="uppercase">{{ story.stretch }}</strong>, a sign you're still practising.</p> }
           }
@@ -273,9 +275,11 @@ export class PracticeComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     try { this.stretch = localStorage.getItem('mouna_story_stretch') === '1'; } catch { /* private mode */ }
     this.subs.push(this.auth.user$.subscribe(u => (this.lefty = u?.dominant_hand === 'left')));
+    this.accessApi.me().subscribe({ next: a => { if (a.study) { this.studyTitle = a.study.mouna.title; this.loadStudy(); } }, error: () => {} });
     this.api.pool().subscribe({
       next: p => {
         this.pool = p;
+        if (this.isStudy || this.studyTitle) return;           // study participant: their assigned story is loading
         if (!p.unlocked) this.loadSample();                   // not unlocked yet: show what a story is, with the example
         else if (p.stories) this.newStory();                  // backend can write/serve real stories
         else if (p.demo) this.loadSample();                   // public demo on a backend with no stories yet: built-in sample
@@ -297,6 +301,22 @@ export class PracticeComponent implements OnInit, OnDestroy {
 
   /** Public demo: show the fixed built-in sample story, signed by the avatar via the sentence
    * endpoint. Used when the backend can't write one (no AI key / pre-story-bank backend). */
+  /** Study participants: the fixed Mouna-block story (services/study.py), not a learned-signs story. */
+  private accessApi = inject(AccessApiService);
+  isStudy = false;
+  studyTitle = '';
+  loadStudy(): void {
+    this.stop();
+    this.isStudy = true; this.isSample = false; this.loadingStory = true; this.error = ''; this.results = []; this.saved = false;
+    this.api.studyStory().subscribe({
+      next: s => {
+        this.story = s; this.loadingStory = false; this.clip = null;
+        this.api.sentence(s.signs.map(x => x.word)).subscribe(c => (this.clip = c));
+      },
+      error: () => { this.loadingStory = false; this.isStudy = false; this.error = "Couldn't load your study story."; },
+    });
+  }
+
   loadSample(): void {
     this.stop();
     this.isSample = true; this.loadingStory = false; this.error = ''; this.results = []; this.saved = false;

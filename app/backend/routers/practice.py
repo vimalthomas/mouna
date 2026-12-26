@@ -136,6 +136,21 @@ async def new_story(req: StoryRequest, user: User = Depends(get_current_user), d
             "signs": [_sign_card(w, prog.get(w)) for w in words]}
 
 
+@router.get("/study-story")
+def study_story(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+    """A study participant's assigned story for the Mouna block (services/study.py), whatever they've learned."""
+    from services import study
+    p = access.participant_for(db, user)
+    a = study.assignment(p.label if p else None)
+    if a is None:
+        raise HTTPException(404, "No study story for this account.")
+    m, prog = a["mouna"], _progress(db, user.id)
+    words = [g.lower() for s in m["sentences"] for g in s["gloss"]]
+    return {"id": None, "title": m["title"], "sentences": m["sentences"], "structure": m["structure"],
+            "how": "study", "model": "study", "seconds": 0, "stretch": None,
+            "signs": [_sign_card(w, prog.get(w)) for w in words], "study_set": m["set"]}
+
+
 @router.get("/sentence")
 def sentence(signs: str, user: User = Depends(get_current_user)) -> JSONResponse:
     words = [w.strip().lower() for w in signs.split(",") if w.strip()][:12]

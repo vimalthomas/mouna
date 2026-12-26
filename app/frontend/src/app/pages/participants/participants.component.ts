@@ -39,6 +39,9 @@ import { AccessApiService, AccessMe, StudyParticipant } from '../../core/service
           @for (p of people; track p.id) {
             <div class="px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2" [class.opacity-50]="!p.active">
               <span class="w-12 font-semibold text-ink">{{ p.label }}</span>
+              @if (p.study?.dictionary && p.study?.mouna) {
+                <span class="text-[11px] text-ink-muted w-full sm:w-auto order-last sm:order-none">Dictionary: Set {{ p.study?.dictionary?.set }} ({{ p.study?.dictionary?.title }}) · Mouna: Set {{ p.study?.mouna?.set }} ({{ p.study?.mouna?.title }})</span>
+              }
               <div class="min-w-[220px] flex items-center gap-2">
                 @if (p.code) {
                   <code class="text-lg tracking-[0.15em] text-ink">{{ p.code.code }}</code>

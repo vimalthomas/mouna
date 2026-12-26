@@ -20,10 +20,7 @@ import { environment } from '../../../environments/environment';
         <img [src]="theme.isDark() ? 'brand/mouna-logo-dark.png' : 'brand/mouna-logo.png'" alt="mouna" class="h-11 w-auto" />
         <div class="flex items-center gap-2">
           <button (click)="theme.toggle()" class="hidden sm:flex h-9 px-3 rounded-lg border border-border/70 text-xs text-ink-muted hover:text-ink items-center">{{ theme.isDark() ? 'Dark' : 'Light' }}</button>
-          <a routerLink="/enter" class="hidden sm:flex h-9 px-3 rounded-lg text-sm text-ink-muted hover:text-ink items-center">Study participant?</a>
-          @if (!signedIn || demo) {
-            <a routerLink="/login" class="hidden sm:flex h-9 px-4 rounded-lg border border-border/70 text-sm text-ink items-center">Sign in</a>
-          }
+          <a routerLink="/profile" class="hidden sm:flex h-9 px-3 rounded-lg text-sm text-ink-muted hover:text-ink items-center">Study participant?</a>
           <a [routerLink]="ctaLink" (click)="enter()" class="h-9 px-4 rounded-lg bg-accent text-white text-sm font-medium flex items-center">{{ headerCta }}</a>
         </div>
       </header>
@@ -38,7 +35,7 @@ import { environment } from '../../../environments/environment';
               <a [routerLink]="ctaLink" (click)="enter()" class="h-12 px-6 rounded-xl bg-accent hover:bg-accent/90 text-white font-medium flex items-center">{{ cta }}</a>
               <a href="#how" class="h-12 px-6 rounded-xl border border-border/70 text-ink flex items-center">How it works</a>
             </div>
-            <p class="text-xs text-ink-faint mt-3">{{ fineprint }} · <a routerLink="/enter" class="underline underline-offset-2 hover:text-ink">Study participant? Enter your code</a></p>
+            <p class="text-xs text-ink-faint mt-3">{{ fineprint }} · <a routerLink="/profile" class="underline underline-offset-2 hover:text-ink">Study participant? Enter your code</a></p>
           </div>
 
           <div>

@@ -5,10 +5,13 @@ import { environment } from '../../../environments/environment';
 
 /** What this learner may use (admin, AI features, participant label) and, for
  * study admins, the participants and their one-time sign-in codes. */
-export interface AccessMe { admin: boolean; ai: boolean; participant: string | null; server: { coach: boolean; stories: boolean }; }
+export interface StudyBlock { set: string; title: string; signs?: string[] }
+export interface AccessMe { admin: boolean; ai: boolean; participant: string | null; server: { coach: boolean; stories: boolean };
+  study?: { dictionary: StudyBlock; mouna: StudyBlock; tries_per_sign: number } | null; }
 export interface StudyParticipant {
   id: number; label: string; ai_enabled: boolean; active: boolean; created_at: string; last_login_at: string | null;
   attempts: number; signs_learned: number; code: { code: string; expires_at: string } | null;
+  study?: { dictionary?: StudyBlock; mouna?: StudyBlock };
 }
 
 @Injectable({ providedIn: 'root' })

@@ -28,6 +28,11 @@ export class AuthService {
     return !!(environment as { guestMode?: boolean }).guestMode;
   }
 
+  /** The public demo's shared guest (guest-mode build and nobody signed in) -- not a real sign-in. */
+  get isDemoGuest(): boolean {
+    return this.guestMode && !this.accessToken;
+  }
+
   get isAuthenticated(): boolean {
     return this.guestMode || !!this.accessToken;
   }

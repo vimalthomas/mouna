@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     # Comma-separated emails that can make study access codes (and always get the AI features).
     admin_emails: str = ""
+    # A participant's sign-in lasts this long after entering a one-time code (one study session).
+    participant_session_hours: int = 12
     coach_llm_model: str = "claude-opus-5-5"
     # Optional alternative when no Claude key is set: Google Gemini writes the
     # same messages from the same facts (services/coach_writer.py).

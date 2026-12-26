@@ -20,7 +20,13 @@ def _load_user(db: Session, token: str, expected_type: str = "access") -> User |
     user_id = payload.get("sub")
     if user_id is None:
         return None
-    return db.query(User).filter(User.id == int(user_id)).first()
+    user = db.query(User).filter(User.id == int(user_id)).first()
+    if user is not None and (user.email or "").lower().endswith("@participants.mouna"):
+        from services.access import participant_for   # local import: avoids an import cycle
+        p = participant_for(db, user)
+        if p is None or not p.active:   # a deactivated participant is signed out everywhere
+            return None
+    return user
 
 
 GUEST_EMAIL = "guest@mouna.demo"

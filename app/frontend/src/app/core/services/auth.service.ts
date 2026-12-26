@@ -44,6 +44,13 @@ export class AuthService {
       .pipe(tap(res => this.storeSession(res)));
   }
 
+  /** Study participants: a one-time code from the study team signs them into their own profile. */
+  participantLogin(code: string): Observable<AuthResponse> {
+    return this.http
+      .post<AuthResponse>(`${this.baseUrl}/auth/participant`, { code })
+      .pipe(tap(res => this.storeSession(res)));
+  }
+
   refresh(): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.baseUrl}/auth/refresh`, { refresh_token: this.refreshToken })

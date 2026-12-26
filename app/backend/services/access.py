@@ -1,10 +1,13 @@
-"""Who may use the AI features.
+"""Who may use the AI features, and study participants' one-time sign-in codes.
 
 The AI-worded coach messages, free-form chat and AI-written stories cost money
-per call, so in the study they are switched on per participant: an admin makes
-codes on the Study codes page, a participant redeems one in Profile. Admins
-(ADMIN_EMAILS) always have access. Everyone else -- and the shared guest of the
-public demo -- keeps the app's own feedback and ready-made stories.
+per call. They run for study admins (ADMIN_EMAILS) and for study participants
+whose AI switch is on. Everyone else -- including the public demo's shared
+guest -- keeps the app's own feedback and the ready-made story bank.
+
+Participants (P1, P2, ...) never get an email or password: a study admin makes
+a fresh one-time code before each session, and the code signs the participant
+into their own profile.
 """
 import secrets
 from datetime import datetime, timezone
@@ -12,9 +15,10 @@ from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 
 from config import settings
-from db.models import AccessCode, User
+from db.models import Participant, User
 
-# no 0/O, 1/I/L: easy to read out or copy by hand
+PARTICIPANT_DOMAIN = "participants.mouna"   # placeholder emails; nobody can sign in with them
+# no 0/O, 1/I/L: easy to read out or type from a sheet
 _ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
 
@@ -26,34 +30,31 @@ def is_admin(user: User | None) -> bool:
     return bool(user and user.email and user.email.lower() in admin_emails())
 
 
-def active_code(db: Session, user: User | None) -> AccessCode | None:
-    if user is None:
+def participant_for(db: Session, user: User | None) -> Participant | None:
+    if user is None or not (user.email or "").lower().endswith("@" + PARTICIPANT_DOMAIN):
         return None
-    code = db.query(AccessCode).filter(AccessCode.redeemed_by == user.id, AccessCode.revoked.is_(False)).first()
-    if code and code.expires_at and _aware(code.expires_at) < datetime.now(timezone.utc):
-        return None
-    return code
+    return db.query(Participant).filter(Participant.user_id == user.id).first()
 
 
 def ai_allowed(db: Session, user: User | None) -> bool:
     """True if this learner may use the AI features (a key must still be set for them to run)."""
-    from auth.dependencies import GUEST_EMAIL  # local import: avoids an import cycle
-    if user is None or (user.email or "").lower() == GUEST_EMAIL:
+    if user is None:
         return False
-    return is_admin(user) or active_code(db, user) is not None
+    if is_admin(user):
+        return True
+    p = participant_for(db, user)
+    return bool(p and p.active and p.ai_enabled)
 
 
 def new_code() -> str:
     raw = "".join(secrets.choice(_ALPHABET) for _ in range(8))
-    return f"MOUNA-{raw[:4]}-{raw[4:]}"
+    return f"{raw[:4]}-{raw[4:]}"
 
 
 def normalise(code: str) -> str:
     c = "".join(ch for ch in (code or "").upper() if ch.isalnum())
-    if c.startswith("MOUNA"):
-        c = c[5:]
-    return f"MOUNA-{c[:4]}-{c[4:8]}" if len(c) == 8 else ""
+    return f"{c[:4]}-{c[4:]}" if len(c) == 8 else ""
 
 
-def _aware(dt: datetime) -> datetime:
-    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+def aware(dt: datetime | None) -> datetime | None:
+    return dt if dt is None or dt.tzinfo else dt.replace(tzinfo=timezone.utc)

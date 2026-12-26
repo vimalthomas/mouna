@@ -60,6 +60,9 @@ import { ThemeService } from '../../core/services/theme.service';
           Don't have an account?
           <a routerLink="/signup" class="text-accent hover:text-accent/80 font-medium">Sign up</a>
         </p>
+        <p class="text-center text-sm text-ink-muted mt-2">
+          Study participant? <a routerLink="/enter" class="text-accent hover:text-accent/80 font-medium">Enter your code</a>
+        </p>
       </div>
     </div>
   `,

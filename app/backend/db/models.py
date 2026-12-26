@@ -111,18 +111,31 @@ class SentenceAttempt(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
 
 
-class AccessCode(Base):
-    """A study access code. A participant who redeems one gets the AI features
-    (AI-worded coach messages, chat, AI-written stories); everyone else keeps
-    the app's own messages and ready-made stories. One code, one account."""
-    __tablename__ = "access_codes"
+
+class Participant(Base):
+    """A study participant (P1, P2, ...). Has its own profile (a User row with a
+    placeholder email nobody can sign in with) and signs in only with a one-time
+    code that a study admin makes before each session."""
+    __tablename__ = "participants"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    code: Mapped[str] = mapped_column(String(32), unique=True, index=True, nullable=False)
-    label: Mapped[str] = mapped_column(String(100), default="", server_default="", nullable=False)   # e.g. "P03"
+    label: Mapped[str] = mapped_column(String(20), unique=True, index=True, nullable=False)   # "P1"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), unique=True, nullable=False)
+    ai_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1", nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
-    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
-    redeemed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)  # one ACTIVE code per account, checked in code
-    redeemed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    revoked: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class ParticipantCode(Base):
+    """A one-time sign-in code for one participant. Used once, then dead; making a
+    new one cancels any unused older code for the same participant."""
+    __tablename__ = "participant_codes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    participant_id: Mapped[int] = mapped_column(ForeignKey("participants.id"), index=True, nullable=False)
+    code: Mapped[str] = mapped_column(String(16), unique=True, index=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    cancelled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)

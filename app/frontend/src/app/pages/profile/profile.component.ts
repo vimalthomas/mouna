@@ -26,38 +26,28 @@ import { SignSkinComponent } from '../../shared/components/sign-skin/sign-skin.c
           <label class="block">
             <span class="text-xs text-ink-muted">Name</span>
             <div class="flex gap-2 mt-1">
-              <input [(ngModel)]="name" [disabled]="auth.guestMode" maxlength="80"
+              <input [(ngModel)]="name" [disabled]="auth.guestMode || !!access?.participant" maxlength="80"
                 class="flex-1 bg-background border border-border/60 rounded-lg px-3 h-10 text-sm text-ink focus:outline-none focus:border-accent/60 disabled:opacity-50" />
-              <button (click)="saveName()" [disabled]="auth.guestMode || !name.trim() || name === user?.name"
+              <button (click)="saveName()" [disabled]="auth.guestMode || !!access?.participant || !name.trim() || name === user?.name"
                 class="px-4 h-10 rounded-lg bg-accent text-white text-sm disabled:opacity-40">Save</button>
             </div>
             @if (nameSaved) { <span class="text-[11px] text-emerald-500">Saved</span> }
           </label>
           <div>
             <span class="text-xs text-ink-muted">Email</span>
-            <p class="text-sm text-ink mt-3">{{ auth.guestMode ? 'Demo, no sign-in' : user?.email }}</p>
+            <p class="text-sm text-ink mt-3">{{ access?.participant ? 'Study participant, no email' : auth.guestMode ? 'Demo, no sign-in' : user?.email }}</p>
           </div>
         </div>
       </section>
 
-      <!-- study code: switches on the AI features for this account -->
-      @if (!auth.guestMode && access) {
+      <!-- study: participant status (read-only) and, for admins, the participants page -->
+      @if (access && (access.participant || access.admin)) {
         <section class="rounded-xl border border-border/60 bg-surface p-5 mb-4">
-          <h2 class="text-sm font-semibold text-ink">Study code</h2>
-          @if (access.ai && access.code) {
-            <p class="text-sm text-ink mt-2">AI assistance is on <span class="text-ink-muted">(code {{ access.label || access.code }})</span>: coach messages, chat, and new stories.</p>
-          } @else if (access.ai) {
-            <p class="text-sm text-ink mt-2">AI assistance is on for your account.</p>
-          } @else {
-            <p class="text-xs text-ink-muted mt-1">If you're taking part in the study, enter the code you were given to switch on the AI coach messages, chat, and new stories.</p>
-            <div class="flex gap-2 mt-3 max-w-md">
-              <input [(ngModel)]="codeInput" placeholder="MOUNA-XXXX-XXXX" maxlength="40" (keyup.enter)="redeem()"
-                class="flex-1 bg-background border border-border/60 rounded-lg px-3 h-10 text-sm text-ink uppercase tracking-wide focus:outline-none focus:border-accent/60" />
-              <button (click)="redeem()" [disabled]="!codeInput.trim() || redeeming" class="px-4 h-10 rounded-lg bg-accent text-white text-sm disabled:opacity-40">Add code</button>
-            </div>
-            @if (codeError) { <p class="text-xs text-red-600 mt-1.5">{{ codeError }}</p> }
+          <h2 class="text-sm font-semibold text-ink">Study</h2>
+          @if (access.participant) {
+            <p class="text-sm text-ink mt-2">Participant {{ access.participant }} · AI assistance {{ access.ai ? 'on' : 'off' }}</p>
           }
-          @if (access.admin) { <a routerLink="/codes" class="inline-block mt-3 text-sm font-medium text-accent hover:underline">Manage study codes →</a> }
+          @if (access.admin) { <a routerLink="/participants" class="inline-block mt-2 text-sm font-medium text-accent hover:underline">Study participants and codes →</a> }
         </section>
       }
 
@@ -99,9 +89,6 @@ import { SignSkinComponent } from '../../shared/components/sign-skin/sign-skin.c
 export class ProfileComponent implements OnDestroy {
   private accessApi = inject(AccessApiService);
   access: AccessMe | null = null;
-  codeInput = '';
-  codeError = '';
-  redeeming = false;
   auth = inject(AuthService);
   theme = inject(ThemeService);
   i18n = inject(I18nService);
@@ -121,13 +108,6 @@ export class ProfileComponent implements OnDestroy {
   ngOnDestroy(): void { this.sub.unsubscribe(); }
 
   loadAccess(): void { this.accessApi.me().subscribe({ next: a => this.access = a, error: () => this.access = null }); }
-  redeem(): void {
-    this.redeeming = true; this.codeError = '';
-    this.accessApi.redeem(this.codeInput.trim()).subscribe({
-      next: () => { this.redeeming = false; this.codeInput = ''; this.loadAccess(); },
-      error: e => { this.redeeming = false; this.codeError = e?.error?.detail || 'Couldn’t add that code.'; },
-    });
-  }
 
   saveName(): void {
     this.auth.updateMe({ name: this.name.trim() }).subscribe(() => { this.nameSaved = true; setTimeout(() => (this.nameSaved = false), 2000); });

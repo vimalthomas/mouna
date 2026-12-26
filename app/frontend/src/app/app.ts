@@ -5,7 +5,7 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { ThemeService } from './core/services/theme.service';
 import { AuthService } from './core/services/auth.service';
 
-const STANDALONE_ROUTES = ['/login', '/signup', '/welcome', '/__hand', '/study/how-it-works'];  // no sidebar (/__hand = dev render harness)
+const STANDALONE_ROUTES = ['/login', '/signup', '/welcome', '/__hand', '/study/how-it-works', '/enter'];  // no sidebar (/__hand = dev render harness)
 
 @Component({
   selector: 'app-root',

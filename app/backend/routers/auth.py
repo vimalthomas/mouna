@@ -36,6 +36,9 @@ def _token_response(user: User) -> TokenResponse:
 def signup(payload: SignupRequest, db: Session = Depends(get_db)) -> TokenResponse:
     if payload.email.lower().endswith("@" + access.PARTICIPANT_DOMAIN):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="That email can't be used.")
+    if settings.allow_guest and not access.is_admin(User(email=payload.email)):
+        # the public demo runs in guest mode: only study admins can make an account there
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sign-up is closed on the demo. Study participants: use your code.")
     existing = db.query(User).filter(User.email == payload.email).first()
     if existing is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already registered")

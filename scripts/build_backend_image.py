@@ -98,6 +98,7 @@ python-jose[cryptography]==3.5.0
 email-validator==2.3.0
 anthropic==2.12.0
 google-genai==2.34.0
+psycopg2-binary>=2.9.10
 """
 
 README = """\
@@ -145,7 +146,7 @@ def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    ignore_backend = shutil.ignore_patterns("__pycache__", "*.pyc", "*.db", ".env", "trained_model", "tgcn_wlasl")
+    ignore_backend = shutil.ignore_patterns("__pycache__", "*.pyc", "*.db", "*.db.*", "*.db-*", "*.bak*", ".env", ".env.*", "trained_model", "tgcn_wlasl")
     shutil.copytree(BACKEND, OUT / "app/backend", ignore=ignore_backend)
     shutil.copytree(ROOT / "src/mouna", OUT / "src/mouna", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     (OUT / "data").mkdir()

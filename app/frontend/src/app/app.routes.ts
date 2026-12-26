@@ -14,18 +14,15 @@ const homeOrWelcome: CanActivateFn = () => {
   if (!auth.isAuthenticated || (auth.guestMode && !seen)) return inject(Router).createUrlTree(['/welcome']);
   return true;
 };
-const noLoginInGuestMode: CanActivateFn = () => inject(AuthService).guestMode ? inject(Router).createUrlTree(['/']) : true;
 
 export const routes: Routes = [
   {
     path: 'login',
-    canActivate: [noLoginInGuestMode],
     loadComponent: () =>
       import('./pages/auth/login.component').then(m => m.LoginComponent),
   },
   {
     path: 'signup',
-    canActivate: [noLoginInGuestMode],
     loadComponent: () =>
       import('./pages/auth/signup.component').then(m => m.SignupComponent),
   },

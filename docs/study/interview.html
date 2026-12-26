@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouna study session</title>
+<style>
+  :root { --bg:#F3F1EC; --surface:#FFFEFB; --sunk:#ECE9E3; --accent:#3B3170; --teal:#3E8A8D; --ink:#1F1B2C; --muted:#605B6C; --faint:#8E8998; --border:#DFDBD3; --warn:#B7791F; --good:#2F855A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15131C; --surface:#1D1A26; --sunk:#262231; --accent:#7A6CD0; --teal:#7FC0BF; --ink:#ECE9F2; --muted:#AAA5B8; --faint:#787388; --border:#342F40; --warn:#F6C26B; --good:#68D391; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--surface); border-bottom:1px solid var(--border); }
+  .bar { max-width:1180px; margin:0 auto; padding:10px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .bar h1 { font:600 17px/1 inherit; margin:0 12px 0 0; }
+  input, select, textarea, button { font:inherit; color:inherit; }
+  input[type=text], input[type=date], select, textarea { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:6px 9px; }
+  textarea { width:100%; min-height:64px; resize:vertical; }
+  .btn { border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.small { padding:3px 9px; font-size:13px; }
+  .saved { font-size:12px; color:var(--faint); margin-left:auto; }
+  .wrap { max-width:1180px; margin:0 auto; padding:18px 20px 80px; display:grid; grid-template-columns: 250px 1fr; gap:22px; }
+  nav.steps { position:sticky; top:66px; align-self:start; }
+  nav.steps button { display:flex; gap:8px; width:100%; text-align:left; border:1px solid transparent; background:transparent; border-radius:10px; padding:8px 10px; cursor:pointer; color:var(--muted); }
+  nav.steps button.on { background:var(--surface); border-color:var(--border); color:var(--ink); font-weight:600; }
+  nav.steps button.done::after { content:"✓"; margin-left:auto; color:var(--good); }
+  .n { width:22px; height:22px; flex:none; border-radius:999px; background:var(--sunk); display:grid; place-items:center; font-size:12px; font-weight:700; }
+  section.step { display:none; } section.step.on { display:block; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  h2 { margin:0 0 4px; font-size:22px; } h3 { margin:0 0 8px; font-size:15px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  .timer { display:flex; align-items:center; gap:10px; font-variant-numeric:tabular-nums; }
+  .timer b { font-size:20px; }
+  .over { color:var(--warn); }
+  .assign { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .set { border:1px solid var(--border); border-radius:12px; padding:12px; background:var(--bg); }
+  .set .lab { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); }
+  .gloss { font-weight:700; letter-spacing:.04em; }
+  .check { display:flex; gap:8px; align-items:flex-start; padding:4px 0; }
+  .q { padding:10px 0; border-top:1px solid var(--border); }
+  .q:first-of-type { border-top:0; }
+  .q .t { margin-bottom:6px; }
+  .likert { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  .likert button { width:34px; height:30px; border:1px solid var(--border); border-radius:7px; background:var(--bg); cursor:pointer; }
+  .likert button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .likert .na { width:auto; padding:0 8px; }
+  .anchor { font-size:11px; color:var(--faint); margin:0 4px; }
+  .note { font-size:13px; color:var(--muted); }
+  .warn { background:color-mix(in srgb, var(--warn) 14%, transparent); border-radius:8px; padding:8px 10px; font-size:13px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .chips span { display:inline-block; border:1px solid var(--border); border-radius:7px; padding:2px 8px; margin:2px; font-weight:600; }
+  .rank { display:grid; grid-template-columns: 60px 1fr; gap:6px 10px; align-items:center; }
+  .rank input { width:52px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns:1fr; } nav.steps { position:static; } .assign { grid-template-columns:1fr; } }
+  @media print { header, nav.steps, .noprint { display:none !important; } section.step { display:block !important; page-break-after:always; } .wrap { display:block; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Mouna study session</h1>
+  <label>Participant <input type="text" id="pid" placeholder="P1" size="5"></label>
+  <label>Date <input type="date" id="date"></label>
+  <label>Facilitator <input type="text" id="fac" size="10"></label>
+  <select id="sessions" title="Saved sessions"><option value="">Saved sessions…</option></select>
+  <button class="btn small" id="exportJson">Export JSON</button>
+  <button class="btn small" id="exportCsv">Export CSV (all)</button>
+  <button class="btn small" id="print">Print all steps</button>
+  <span class="saved" id="saved">Not saved yet</span>
+</div></header>
+
+<div class="wrap">
+  <nav class="steps" id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+// ---------- fixed study materials (data/references/study_sets.json, 2026-12-26) ----------
+const SETS = {
+  A: { title: 'Eating His Hot Food', signs: ['HIS','EAT','HOT','CAN','WHO'],
+       sentences: [['His food is hot.','HIS EAT HOT'], ['Who can eat?','CAN EAT WHO']] },
+  B: { title: 'A Surprising Birthday Drink', signs: ['BIRTHDAY','DRINK','BLACK','HELP','ME'],
+       sentences: [['The birthday drink is black.','BIRTHDAY DRINK BLACK'], ['Help me!','HELP ME']] },
+};
+const RECALL_ORDER = ['DRINK','WHO','HELP','HIS','BLACK','CAN','BIRTHDAY','HOT','ME','EAT'];
+const assignment = pid => { const n = +(String(pid).match(/(\d+)$/) || [])[1]; if (!n) return null; return n % 2 ? { dict: 'A', mouna: 'B' } : { dict: 'B', mouna: 'A' }; };
+
+// ---------- questionnaire items ----------
+const BLOCK_ITEMS = [
+  ['easy', 'It was easy to learn these signs.'],
+  ['tell', 'I could tell whether I was signing them correctly.'],
+  ['change', 'I knew what to change on my next try.'],
+  ['confident', 'I feel confident signing these signs.'],
+  ['enjoy', 'I enjoyed practising this way.'],
+  ['effort', 'Practising this way took a lot of effort.'],
+];
+const MOUNA_ITEMS = [
+  ['understood', 'I understood what the feedback was telling me.'],
+  ['matched', 'The feedback matched what I actually did.'],
+  ['trust', 'I trusted the feedback.'],
+  ['coach', 'It felt like a coach responding to me, not a script.'],
+  ['adaptive', 'The feedback changed helpfully when I kept missing something.'],
+  ['repetitive', 'The feedback felt repetitive.'],
+];
+const SUS = [
+  'I think that I would like to use this system frequently.',
+  'I found the system unnecessarily complex.',
+  'I thought the system was easy to use.',
+  'I think that I would need the support of a technical person to be able to use this system.',
+  'I found the various functions in this system were well integrated.',
+  'I thought there was too much inconsistency in this system.',
+  'I would imagine that most people would learn to use this system very quickly.',
+  'I found the system very cumbersome to use.',
+  'I felt very confident using the system.',
+  'I needed to learn a lot of things before I could get going with this system.',
+];
+const ELEMENTS = [
+  ['coachmsg', 'The coach message after each try'],
+  ['chips', 'The part checks (handshape / position / palm)'],
+  ['details', '"Details" (the full checklist)'],
+  ['options', 'The coach\'s option buttons (try again, watch slowly, ...)'],
+  ['replay', 'Replay of my try / "show me the moment"'],
+  ['stills', 'Start / middle / end pictures with the hand path'],
+  ['getset', 'Get set: the start-position checks'],
+  ['speed', 'Slow-motion and step-through of the example'],
+  ['hand3d', 'The 3D hand / avatar'],
+  ['stories', 'Signing the story (Stories)'],
+];
+const FINAL_ITEMS = [
+  ['vs_today', 'Compared with how I learn signs today, learning with Mouna was better.'],
+  ['use_between', 'I would use Mouna to practise between classes.'],
+  ['conf_deaf_post', 'I feel confident signing with a Deaf person.'],
+  ['worry_post', 'I worry about making mistakes in front of fluent signers.'],
+];
+
+// ---------- interview guide ----------
+const BACKGROUND_QS = [
+  ['started', 'When and how did you start learning ASL? Why are you learning it (for whom)?'],
+  ['courses', 'Courses or classes taken, and how often you sign now.'],
+  ['practice', 'Walk me through how you practised a new sign last week.'],
+  ['unsure', 'What do you do when you\'re not sure you\'re signing it right?'],
+  ['tools', 'Which videos, apps or dictionaries do you use? What works and what doesn\'t?'],
+  ['partner', 'Who do you practise with? How often?'],
+  ['hard', 'What is hardest about learning signs for you?'],
+];
+const INTERVIEW = [
+  ['Is it easy?', [
+    ['easiest', 'Which part of learning a sign here was easiest? Hardest?'],
+    ['flow', 'Was it clear what to do at each step (Watch, Get set, Your turn)? Where did you hesitate?']]],
+  ['Different from today', [
+    ['dict_vs_mouna', 'How did learning from the Dictionary video compare with learning with Mouna?'],
+    ['gives_takes', 'What does Mouna give you that classes or videos don\'t? What does it take away?']]],
+  ['The feedback', [
+    ['helped', 'Tell me about a moment the feedback helped you fix something.'],
+    ['confused', 'And a moment it confused you, or was wrong about what you did. What did you do?'],
+    ['worth_a_look', 'When it said "worth a look", what did you understand? Did you trust it?']]],
+  ['Adaptive coaching', [
+    ['changed', 'Did the coach change when you kept missing something? Did that help?'],
+    ['interactive', 'Did it feel like a coach talking to you, or like a set of rules? Why?']]],
+  ['The parts (handshape / position / palm)', [
+    ['parts_useful', 'Were the part checks useful, or too much? Which one helped most?']]],
+  ['Critical points', [
+    ['start_end', 'Did seeing where the hand starts and ends (and the start-position checks) help? How?'],
+    ['show_me', 'Task: "Show me where this sign starts and ends." (note which sign and how they did)']]],
+  ['Stories', [
+    ['stories', 'What did you think of signing a whole story? Did it feel closer to a conversation?']]],
+  ['Likes, dislikes, changes', [
+    ['like', 'What did you like most?'],
+    ['dislike', 'What did you dislike or find frustrating?'],
+    ['change_one', 'If you could change one thing, what would it be?'],
+    ['keep_using', 'What would make you keep practising with this after class ends?'],
+    ['culture', 'Did anything feel disrespectful of ASL or Deaf culture?']]],
+];
+
+// ---------- the session steps ----------
+const STEPS = [
+  { id: 's0', title: 'Set-up & consent', min: 5 },
+  { id: 's1', title: 'Background interview', min: 8 },
+  { id: 's2', title: 'Starting point (all 10)', min: 8, record: true },
+  { id: 's3', title: 'Block 1: Dictionary', min: 13 },
+  { id: 's4', title: 'Questionnaire: block 1', min: 3 },
+  { id: 's5', title: 'Block 2: Mouna', min: 20 },
+  { id: 's6', title: 'Questionnaire: block 2', min: 3 },
+  { id: 's7', title: 'Recall test', min: 8, record: true },
+  { id: 's8', title: 'Final questionnaire & interview', min: 15 },
+];
+
+// ---------- state, autosave per participant (this browser only) ----------
+const KEY = 'mouna_study_sessions_v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+const store = all => { try { localStorage.setItem(KEY, JSON.stringify(all)); return true; } catch { return false; } };
+let S = blank('');
+function blank(pid) { return { pid, date: new Date().toISOString().slice(0, 10), facilitator: '', step: 's0', done: {}, timers: {}, answers: {}, notes: {}, checks: {} }; }
+const $ = id => document.getElementById(id);
+function save() {
+  if (!S.pid) { $('saved').textContent = 'Enter a participant number to save'; return; }
+  const all = load(); all[S.pid] = S;
+  $('saved').textContent = store(all) ? 'Saved ' + new Date().toLocaleTimeString() : 'Could not save (browser storage blocked) — export now';
+  refreshSessions();
+}
+function refreshSessions() {
+  const all = load(), sel = $('sessions'), cur = sel.value;
+  sel.innerHTML = '<option value="">Saved sessions…</option>' + Object.keys(all).sort((a, b) => (+a.slice(1) || 0) - (+b.slice(1) || 0)).map(k => `<option value="${k}">${k} · ${all[k].date}</option>`).join('');
+  sel.value = cur;
+}
+
+// ---------- builders ----------
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function likert(key, text, scale = 7, low = 'Strongly disagree', high = 'Strongly agree') {
+  const v = S.answers[key];
+  const btns = Array.from({ length: scale }, (_, i) => `<button data-k="${key}" data-v="${i + 1}" class="${v === i + 1 ? 'on' : ''}">${i + 1}</button>`).join('');
+  return `<div class="q"><div class="t">${esc(text)}</div><div class="likert"><span class="anchor">${low}</span>${btns}<span class="anchor">${high}</span>
+    <button class="na ${v === 'NA' ? 'on' : ''}" data-k="${key}" data-v="NA">N/A</button></div></div>`;
+}
+const notes = (key, label, ph = '') => `<div class="q"><div class="t">${esc(label)}</div><textarea data-n="${key}" placeholder="${esc(ph)}">${esc(S.notes[key] || '')}</textarea></div>`;
+const check = (key, label) => `<label class="check"><input type="checkbox" data-c="${key}" ${S.checks[key] ? 'checked' : ''}> <span>${label}</span></label>`;
+function timer(id, min) {
+  return `<div class="timer noprint"><b id="t_${id}">0:00</b><span class="note">of ${min} min planned</span>
+    <button class="btn small" data-timer="${id}">Start</button><button class="btn small" data-reset="${id}">Reset</button></div>`;
+}
+function setBox(label, key, block) {
+  const s = SETS[key];
+  return `<div class="set"><div class="lab">${label}: Set ${key}</div><div><b>${esc(s.title)}</b></div>
+    <div class="chips" style="margin-top:6px">${s.signs.map(x => `<span>${x}</span>`).join('')}</div>
+    ${s.sentences.map(([en, gl]) => `<div class="note" style="margin-top:6px">"${esc(en)}" = <span class="gloss">${gl}</span></div>`).join('')}</div>`;
+}
+function assignBox() {
+  const a = assignment(S.pid);
+  if (!a) return `<div class="warn">Enter the participant number (P1, P2, …) at the top to see their sets.</div>`;
+  return `<div class="assign">${setBox('Dictionary block', a.dict)}${setBox('Mouna block', a.mouna)}</div>`;
+}
+
+function render() {
+  const a = assignment(S.pid);
+  const dict = a ? SETS[a.dict] : null, mouna = a ? SETS[a.mouna] : null;
+  const sec = {
+    s0: `<h2>Set-up & consent</h2><p class="sub">Before the participant arrives, then with them.</p>
+      <div class="card"><h3>Their sets</h3>${assignBox()}</div>
+      <div class="card"><h3>Checklist</h3>
+        ${check('s0_cam', 'Recording camera ready for steps 2 and 7 (separate from the app)')}
+        ${check('s0_app', 'Study laptop on https://mouna-xi.vercel.app, camera allowed, good light')}
+        ${check('s0_code', 'Admin page: made a fresh code (2 hours) for this participant')}
+        ${check('s0_consent', 'Consent signed (incl. video recording)')}
+        ${check('s0_enter', 'Participant entered their code in Profile; Profile shows their P number')}
+        ${check('s0_cards', 'Printed: story card for block 1, recall cards')}</div>
+      ${notes('s0', 'Notes (set-up issues, environment)')}`,
+    s1: `<h2>Background interview</h2><p class="sub">How they learn signs today.</p>${timer('s1', 8)}
+      <div class="card">${BACKGROUND_QS.map(([k, t]) => notes('bg_' + k, t)).join('')}
+        ${likert('conf_deaf_pre', 'Before we start: I feel confident signing with a Deaf person.')}
+        ${likert('worry_pre', 'I worry about making mistakes in front of fluent signers.')}</div>`,
+    s2: `<h2>Starting point</h2><p class="sub">Dictionary: play each sign once, the participant performs it once. No feedback. <b>Recording on.</b></p>${timer('s2', 8)}
+      <div class="card">${check('s2_rec', 'Recording started')}
+        ${(a ? [...dict.signs, ...mouna.signs] : RECALL_ORDER).map(x => check('s2_' + x, `<span class="gloss">${x}</span> performed`)).join('')}</div>
+      ${notes('s2', 'Observations')}`,
+    s3: `<h2>Block 1: Dictionary ("today's way")</h2><p class="sub">${dict ? `Set ${a.dict}: ${dict.title}` : 'Enter the participant number first'}. Watch each sign (replay and slow-motion allowed), 3 tries each, <b>no feedback</b>. Then they sign the story from the printed card.</p>${timer('s3', 13)}
+      <div class="card">${dict ? dict.signs.map(x => `<div class="row" style="padding:4px 0"><span class="gloss" style="width:90px">${x}</span>${[1, 2, 3].map(t => check(`s3_${x}_${t}`, 'try ' + t)).join('')}</div>`).join('') : ''}
+        ${dict ? `<div class="q"><div class="t">Story card</div>${dict.sentences.map(([en, gl]) => `<div>"${esc(en)}" = <span class="gloss">${gl}</span></div>`).join('')}</div>${check('s3_story', 'Story signed from the card')}` : ''}</div>
+      ${notes('s3', 'Observations (what they did, hesitations, self-correction)')}`,
+    s4: `<h2>Questionnaire: block 1 (Dictionary)</h2><p class="sub">1 = strongly disagree, 7 = strongly agree.</p>
+      <div class="card">${BLOCK_ITEMS.map(([k, t]) => likert('b1_' + k, t)).join('')}</div>`,
+    s5: `<h2>Block 2: Mouna</h2><p class="sub">${mouna ? `Set ${a.mouna}: ${mouna.title}` : 'Enter the participant number first'}. Learn each sign, <b>3 tries each with the coach</b>. Then Stories: watch the avatar sign their story, then sign it sign by sign. First sign: ask them to think aloud.</p>${timer('s5', 20)}
+      <div class="card">${mouna ? mouna.signs.map(x => `<div class="row" style="padding:4px 0"><span class="gloss" style="width:90px">${x}</span>${[1, 2, 3].map(t => check(`s5_${x}_${t}`, 'try ' + t)).join('')}</div>`).join('') : ''}
+        ${check('s5_story_watch', 'Stories: watched the avatar sign the story')}${check('s5_story_sign', 'Stories: signed it sign by sign')}</div>
+      ${notes('s5_think', 'Think-aloud on the first sign')}${notes('s5', 'Observations (coach messages that helped or confused, options used, replays)')}`,
+    s6: `<h2>Questionnaire: block 2 (Mouna)</h2><p class="sub">Same questions as block 1, then a few about the feedback.</p>
+      <div class="card">${BLOCK_ITEMS.map(([k, t]) => likert('b2_' + k, t)).join('')}</div>
+      <div class="card"><h3>About Mouna's feedback</h3>${MOUNA_ITEMS.map(([k, t]) => likert('b2_' + k, t)).join('')}</div>`,
+    s7: `<h2>Recall test</h2><p class="sub">English word only, no video: sign it. Then both stories from the English sentences only. <b>Recording on.</b></p>${timer('s7', 8)}
+      <div class="card">${check('s7_rec', 'Recording started')}
+        ${RECALL_ORDER.map(x => check('s7_' + x, `"${x.toLowerCase()}"`)).join('')}
+        <div class="q"><div class="t">Stories (English only)</div>
+          ${['A', 'B'].map(k => check('s7_story_' + k, `"${SETS[k].sentences.map(s => s[0]).join(' ')}"`)).join('')}</div></div>
+      ${notes('s7', 'Observations (blanks, hesitations, confusions between signs)')}`,
+    s8: `<h2>Final questionnaire & interview</h2>${timer('s8', 15)}
+      <div class="card"><h3>System Usability Scale</h3><p class="note">1 = strongly disagree, 5 = strongly agree. Score: <b id="susScore">–</b></p>
+        ${SUS.map((t, i) => likert('sus' + (i + 1), (i + 1) + '. ' + t, 5)).join('')}</div>
+      <div class="card"><h3>How useful was each part of Mouna?</h3><p class="note">1 = not useful, 7 = very useful; N/A if not used.</p>
+        ${ELEMENTS.map(([k, t]) => likert('el_' + k, t, 7, 'Not useful', 'Very useful')).join('')}</div>
+      <div class="card"><h3>Ranking: the 3 most helpful parts</h3><p class="note">Write 1, 2, 3 next to their top three.</p>
+        <div class="rank">${ELEMENTS.map(([k, t]) => `<input type="text" data-n="rank_${k}" value="${esc(S.notes['rank_' + k] || '')}" maxlength="1"><span>${esc(t)}</span>`).join('')}</div></div>
+      <div class="card"><h3>Overall</h3>${FINAL_ITEMS.map(([k, t]) => likert('fin_' + k, t)).join('')}</div>
+      <div class="card"><h3>Interview</h3>${INTERVIEW.map(([g, qs]) => `<h3 style="margin-top:14px;color:var(--teal)">${esc(g)}</h3>` + qs.map(([k, t]) => notes('iv_' + k, t)).join('')).join('')}</div>
+      ${check('s8_thanks', 'Thanked, compensated, recording stopped')}`,
+  };
+  $('main').innerHTML = STEPS.map(st => `<section class="step ${S.step === st.id ? 'on' : ''}" id="${st.id}">${sec[st.id]}
+      <div class="row noprint" style="margin-top:10px">${st.id !== 's0' ? `<button class="btn" data-go="${STEPS[STEPS.indexOf(st) - 1].id}">← Back</button>` : ''}
+      <button class="btn primary" data-finish="${st.id}">${st.id === 's8' ? 'Finish session' : 'Done, next →'}</button></div></section>`).join('');
+  $('nav').innerHTML = STEPS.map((st, i) => `<button data-go="${st.id}" class="${S.step === st.id ? 'on' : ''} ${S.done[st.id] ? 'done' : ''}"><span class="n">${i}</span>${st.title}${st.record ? ' 🎥' : ''}</button>`).join('');
+  susScore(); tickTimers();
+}
+function susScore() {
+  const el = $('susScore'); if (!el) return;
+  const v = SUS.map((_, i) => S.answers['sus' + (i + 1)]);
+  if (v.some(x => typeof x !== 'number')) { el.textContent = '– (answer all 10)'; return; }
+  const sum = v.reduce((s, x, i) => s + (i % 2 === 0 ? x - 1 : 5 - x), 0);
+  el.textContent = (sum * 2.5).toFixed(1) + ' / 100';
+  S.answers.sus_score = sum * 2.5;
+}
+
+// ---------- timers ----------
+function tickTimers() {
+  for (const st of STEPS) {
+    const el = $('t_' + st.id); if (!el) continue;
+    const t = S.timers[st.id] || { acc: 0, start: null };
+    const ms = t.acc + (t.start ? Date.now() - t.start : 0), s = Math.floor(ms / 1000);
+    el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    el.classList.toggle('over', s > st.min * 60);
+    const b = document.querySelector(`[data-timer="${st.id}"]`); if (b) b.textContent = t.start ? 'Pause' : (t.acc ? 'Resume' : 'Start');
+  }
+}
+setInterval(tickTimers, 1000);
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) { S.answers[b.dataset.k] = b.dataset.v === 'NA' ? 'NA' : +b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); susScore(); save(); }
+  else if (b.dataset.go) { S.step = b.dataset.go; render(); save(); window.scrollTo(0, 0); }
+  else if (b.dataset.finish) { S.done[b.dataset.finish] = true; const t = S.timers[b.dataset.finish]; if (t && t.start) { t.acc += Date.now() - t.start; t.start = null; }
+    const i = STEPS.findIndex(s => s.id === b.dataset.finish); S.step = STEPS[Math.min(i + 1, STEPS.length - 1)].id; render(); save(); window.scrollTo(0, 0); }
+  else if (b.dataset.timer) { const id = b.dataset.timer, t = S.timers[id] || (S.timers[id] = { acc: 0, start: null });
+    if (t.start) { t.acc += Date.now() - t.start; t.start = null; } else t.start = Date.now(); tickTimers(); save(); }
+  else if (b.dataset.reset) { S.timers[b.dataset.reset] = { acc: 0, start: null }; tickTimers(); save(); }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.n) { S.notes[el.dataset.n] = el.value; save(); }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.c) { S.checks[el.dataset.c] = el.checked; save(); }
+});
+$('pid').addEventListener('change', () => {
+  const pid = $('pid').value.trim().toUpperCase().replace(/^(\d)/, 'P$1'); $('pid').value = pid;
+  const all = load();
+  if (all[pid]) S = all[pid]; else { const keep = S; S = blank(pid); S.facilitator = keep.facilitator; }
+  $('date').value = S.date; $('fac').value = S.facilitator; render(); save();
+});
+$('date').addEventListener('change', () => { S.date = $('date').value; save(); });
+$('fac').addEventListener('change', () => { S.facilitator = $('fac').value; save(); });
+$('sessions').addEventListener('change', () => {
+  const all = load(), k = $('sessions').value; if (!k || !all[k]) return;
+  S = all[k]; $('pid').value = S.pid; $('date').value = S.date; $('fac').value = S.facilitator || ''; render();
+});
+
+// ---------- export ----------
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+$('exportJson').onclick = () => { if (!S.pid) return alert('Enter a participant number first.'); download(`mouna-study-${S.pid}-${S.date}.json`, JSON.stringify(S, null, 2), 'application/json'); };
+$('exportCsv').onclick = () => {
+  const all = Object.values(load()); if (!all.length) return alert('No saved sessions yet.');
+  const ak = [...new Set(all.flatMap(s => Object.keys(s.answers)))].sort(), nk = [...new Set(all.flatMap(s => Object.keys(s.notes)))].sort();
+  const head = ['participant', 'date', 'facilitator', 'dictionary_set', 'mouna_set', ...ak, ...nk.map(k => 'note_' + k),
+    ...STEPS.map(s => 'minutes_' + s.id)];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = all.map(s => { const a = assignment(s.pid) || {};
+    return [s.pid, s.date, s.facilitator, a.dict, a.mouna, ...ak.map(k => s.answers[k]), ...nk.map(k => s.notes[k]),
+      ...STEPS.map(st => { const t = s.timers[st.id]; return t ? ((t.acc + (t.start ? Date.now() - t.start : 0)) / 60000).toFixed(1) : ''; })].map(q).join(','); });
+  download(`mouna-study-all-${new Date().toISOString().slice(0, 10)}.csv`, [head.map(q).join(','), ...rows].join('\n'), 'text/csv');
+};
+$('print').onclick = () => window.print();
+
+// ---------- start ----------
+$('date').value = S.date; refreshSessions(); render();
+</script>
+</body>
+</html>

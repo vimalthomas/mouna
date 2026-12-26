@@ -1,70 +1,70 @@
 {
-  "name": "Mouna evaluation study, v1 (fixed 2026-12-26)",
+  "name": "Mouna evaluation study, v1 (fixed 2026-12-26; option 2: one pronoun per set)",
   "tries_per_sign": 3,
   "sets": {
     "A": {
-      "story_key": "9f6795fcbf37ea7c",
-      "title": "Black Chair at Home",
+      "story_key": "7d241978051c8ac8",
+      "title": "Eating His Hot Food",
       "signs": [
-        "chair",
-        "black",
-        "go",
+        "his",
         "eat",
+        "hot",
+        "can",
         "who"
       ],
       "sentences": [
         {
-          "english": "The chair is black.",
+          "english": "His food is hot.",
           "gloss": [
-            "CHAIR",
-            "BLACK"
+            "HIS",
+            "EAT",
+            "HOT"
           ]
         },
         {
-          "english": "Who goes to eat?",
+          "english": "Who can eat?",
           "gloss": [
-            "GO",
+            "CAN",
             "EAT",
             "WHO"
           ]
         }
       ],
       "structure": [
-        "The noun CHAIR comes first, followed by the description BLACK, with no linking verb.",
-        "The question sign WHO goes at the end of the sentence."
+        "Topic-comment structure places the subject 'HIS EAT' first, followed by the description 'HOT', omitting the linking verb 'is'.",
+        "In ASL questions, the question sign WHO moves to the end of the sentence."
       ]
     },
     "B": {
-      "story_key": "e10f7801aabe8f87",
-      "title": "Walk to School",
+      "story_key": "312b1ff8d759beb7",
+      "title": "A Surprising Birthday Drink",
       "signs": [
-        "me",
-        "walk",
-        "school",
-        "finish",
-        "hot"
+        "birthday",
+        "drink",
+        "black",
+        "help",
+        "me"
       ],
       "sentences": [
         {
-          "english": "I walked to school.",
+          "english": "The birthday drink is black.",
           "gloss": [
-            "ME",
-            "WALK",
-            "SCHOOL",
-            "FINISH"
+            "BIRTHDAY",
+            "DRINK",
+            "BLACK"
           ]
         },
         {
-          "english": "The school is hot.",
+          "english": "Help me!",
           "gloss": [
-            "SCHOOL",
-            "HOT"
+            "HELP",
+            "ME"
           ]
         }
       ],
       "structure": [
-        "ASL places the completion marker FINISH after the verb phrase to indicate past tense and omits the preposition 'to'.",
-        "ASL states the topic SCHOOL first followed by the description HOT, omitting the linking verb 'is'."
+        "ASL puts the topic 'BIRTHDAY DRINK' first and the adjective 'BLACK' at the end, omitting the English linking verb 'is'.",
+        "The simple imperative command places the action sign 'HELP' directly before the receiver 'ME'."
       ]
     }
   },
@@ -80,16 +80,18 @@
   },
   "matching": {
     "A": {
-      "two_handed": 2,
-      "asl_lex_frequency": 6.1,
-      "iconicity": 3.6,
-      "parts_checked_per_sign": 1.8
+      "pronouns": 1,
+      "two_handed": 1,
+      "asl_lex_frequency": 6.2,
+      "iconicity": 3.2,
+      "parts_checked_per_sign": 2.0
     },
     "B": {
-      "two_handed": 2,
-      "asl_lex_frequency": 6.3,
+      "pronouns": 1,
+      "two_handed": 1,
+      "asl_lex_frequency": 6.1,
       "iconicity": 3.6,
-      "parts_checked_per_sign": 1.8
+      "parts_checked_per_sign": 2.0
     }
   },
   "backup_pair": [

@@ -5,26 +5,29 @@ Same materials for every participant. Source of truth: `data/references/study_se
 
 ## The two sign sets
 
-| | Set A: "Black Chair at Home" | Set B: "Walk to School" |
+| | Set A: "Eating His Hot Food" | Set B: "A Surprising Birthday Drink" |
 |---|---|---|
-| Signs, in order | CHAIR, BLACK, GO, EAT, WHO | ME, WALK, SCHOOL, FINISH, HOT |
-| Sentence 1 | "The chair is black." = CHAIR BLACK | "I walked to school." = ME WALK SCHOOL FINISH |
-| Sentence 2 | "Who goes to eat?" = GO EAT WHO | "The school is hot." = SCHOOL HOT |
-| Two-handed signs | 2 | 2 |
-| ASL-LEX frequency (mean) | 6.1 | 6.3 |
-| Iconicity (mean) | 3.6 | 3.6 |
-| Parts the app checks (per sign) | 1.8 | 1.8 |
+| Signs, in order | HIS, EAT, HOT, CAN, WHO | BIRTHDAY, DRINK, BLACK, HELP, ME |
+| Sentence 1 | "His food is hot." = HIS EAT HOT | "The birthday drink is black." = BIRTHDAY DRINK BLACK |
+| Sentence 2 | "Who can eat?" = CAN EAT WHO | "Help me!" = HELP ME |
+| Pronouns | 1 (HIS) | 1 (ME) |
+| Two-handed signs | 1 | 1 |
+| ASL-LEX frequency (mean) | 6.2 | 6.1 |
+| Iconicity (mean) | 3.2 | 3.6 |
+| Parts the app checks (per sign) | 2.0 | 2.0 |
 
-All 10 signs are practice-ready and grade "good" on their own example video (checked 2026-12-26).
-Backup pair if a sign fails in the pilot: "Time to Help Africa" / "The Bird Eats All".
-To do before the pilot: a fluent signer confirms both stories' ASL order.
+One pronoun in each set, so both sets have one sign the app grades as an "estimate"
+(pronouns aren't in the recognition model's training). All 10 signs grade "good" on their
+own example video through the live coaching connection, with no false part flags (checked 2026-12-26).
+Backup pair (no pronouns): "Time to Help Africa" / "The Bird Eats All".
+To do before the pilot: a fluent signer confirms both stories' ASL order (incl. EAT for "food").
 
 ## Who gets which set (automatic from the participant number)
 
 | Participant | Dictionary block ("today's way") | Mouna block |
 |---|---|---|
-| Odd: P1, P3, P5, ... | Set A (Black Chair) | Set B (Walk to School) |
-| Even: P2, P4, P6, ... | Set B (Walk to School) | Set A (Black Chair) |
+| Odd: P1, P3, P5, ... | Set A (His Hot Food) | Set B (Birthday Drink) |
+| Even: P2, P4, P6, ... | Set B (Birthday Drink) | Set A (His Hot Food) |
 
 The Study participants page shows each participant's assignment. In the Mouna block, the
 participant's Stories page opens their assigned story directly.
@@ -48,16 +51,16 @@ Dictionary block always first (so Mouna's feedback can't carry over into it).
 ## Cards to print
 
 **Block 1 story card, Set A**
-> The chair is black. Who goes to eat?
-> CHAIR BLACK / GO EAT WHO
+> His food is hot. Who can eat?
+> HIS EAT HOT / CAN EAT WHO
 
 **Block 1 story card, Set B**
-> I walked to school. The school is hot.
-> ME WALK SCHOOL FINISH / SCHOOL HOT
+> The birthday drink is black. Help me!
+> BIRTHDAY DRINK BLACK / HELP ME
 
 **Recall test, single signs (shuffled; English only)**
-> chair · hot · go · school · black · me · eat · finish · who · walk
+> drink · who · help · his · black · can · birthday · hot · me · eat
 
 **Recall test, stories (English only)**
-> 1. The chair is black. Who goes to eat?
-> 2. I walked to school. The school is hot.
+> 1. His food is hot. Who can eat?
+> 2. The birthday drink is black. Help me!

@@ -4,8 +4,8 @@ with Mouna -- decided by the participant's number so every session is the same.
 
 data/references/study_sets.json (chosen 2026-12-26 from the story bank, matched on
 one/two hands, ASL-LEX frequency and iconicity, and parts the app checks):
-  A "Black Chair at Home": CHAIR BLACK GO EAT WHO
-  B "Walk to School":      ME WALK SCHOOL FINISH HOT
+  A "Eating His Hot Food":        HIS EAT HOT CAN WHO
+  B "A Surprising Birthday Drink": BIRTHDAY DRINK BLACK HELP ME
   odd  P1, P3, ...: Dictionary A, Mouna B
   even P2, P4, ...: Dictionary B, Mouna A
 """

@@ -98,7 +98,7 @@ python-jose[cryptography]==3.5.0
 email-validator==2.3.0
 anthropic==2.12.0
 google-genai==2.34.0
-psycopg2-binary>=2.9.10
+psycopg[binary]>=3.2
 """
 
 README = """\

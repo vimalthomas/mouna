@@ -419,7 +419,9 @@ def confusion_cause(canon: np.ndarray, target_word: str, other: str | None, conf
     if not other or other == target_word or (confidence or 0) < 0.4:
         return None
     cp_findings(canon, target_word, {})          # loads the profiles
-    pt, po = (_PROFILES or {}).get(target_word), (_PROFILES or {}).get(other)
+    # both signs from every fluent signer when available (cp_profiles_all.json), else approved-only
+    pick = lambda w: (_ALL or {}).get(w) or (_PROFILES or {}).get(w)  # noqa: E731
+    pt, po = pick(target_word), pick(other)
     feats = cp_profile.features(canon) if pt and po else None
     if not feats:
         return None

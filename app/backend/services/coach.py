@@ -44,6 +44,7 @@ TEMPLATES = {
     "correction": ["Close. The {f} needs work: {note}.", "Your {f} was off: {note}. Change that one thing and try again."],
     # the sign's own key detail (critical point), said in its own words
     "correction_critical": ["The key to this sign: {note}.", "One thing makes this sign: {note}. Try that."],
+    "praise_critical": ["You got the key detail this time. That was the hard part.", "That's the key detail, right this time."],
     "explain_critical": ["Still the key detail: {note}. Tap \"Show me the moment\" to see it in the example.",
                          "Same key detail again: {note}. Watch that moment in the example, then copy it."],
     "correction_drift": ["You started in the right place; during the sign {note}.",
@@ -129,7 +130,7 @@ def template(d: Decision, current: dict | None, n: int) -> str:
         looks = (current or {}).get("looks_like")
         opts = TEMPLATES[kind]
         msg = opts[1].format(looks=looks.upper()) if looks else opts[0]
-    elif f == "critical" and kind in ("correction", "explain"):
+    elif f == "critical" and kind in ("correction", "explain", "praise"):
         opts = TEMPLATES[kind + "_critical"]
         msg = opts[n % len(opts)].format(note=note)
         msg = msg[0].upper() + msg[1:]

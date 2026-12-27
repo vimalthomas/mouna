@@ -1,0 +1,2064 @@
+{
+ "accident": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.92,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.726,
+    "fires_on_others": 0.463,
+    "n_fluent": 0,
+    "n_catch": 95,
+    "reliable": false
+   },
+   {
+    "id": "fists",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Make both hands fists.",
+    "when": "end",
+    "params": {
+     "shape": "fist",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": 1.0,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.605,
+    "fires_on_others": 0.559,
+    "n_fluent": 0,
+    "n_catch": 157,
+    "reliable": false
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Bring your fists together until they knock.",
+    "when": "end",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 1.13,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.823,
+    "fires_on_others": 0.688,
+    "n_fluent": 0,
+    "n_catch": 124,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": "Our example: two fists collide (ASL-LEX codes a 5-hand variant)."
+ },
+ "africa": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "all": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.4,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.771,
+    "fires_on_others": 0.5,
+    "n_fluent": 0,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Bring your hands together until they touch.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 1.5,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.744,
+    "fires_on_others": 0.562,
+    "n_fluent": 0,
+    "n_catch": 125,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "apple": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your face.",
+    "when": "any",
+    "params": {
+     "place": "nose",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 2.53,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.618,
+    "fires_on_others": 0.506,
+    "n_fluent": 0,
+    "n_catch": 136,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 2.23,
+    "example_met": false,
+    "fluent_pass": null,
+    "catches": 0.833,
+    "fires_on_others": 0.716,
+    "n_fluent": 0,
+    "n_catch": 78,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "basketball": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.71,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.708,
+    "fires_on_others": 0.478,
+    "n_fluent": 0,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.71,
+    "example_met": false,
+    "fluent_pass": null,
+    "catches": 0.85,
+    "fires_on_others": 0.792,
+    "n_fluent": 0,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "bed": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "bird": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your mouth.",
+    "when": "any",
+    "params": {
+     "place": "mouth",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.503,
+    "fires_on_others": 0.418,
+    "n_fluent": 0,
+    "n_catch": 147,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.88,
+    "example_met": false,
+    "fluent_pass": null,
+    "catches": 0.772,
+    "fires_on_others": 0.729,
+    "n_fluent": 0,
+    "n_catch": 79,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "birthday": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Touch your chin with your middle finger.",
+    "when": "start",
+    "params": {
+     "place": "chin",
+     "max_dist": 0.35
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.53,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.372,
+    "fires_on_others": 0.32,
+    "n_fluent": 0,
+    "n_catch": 145,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "black": {
+  "points": [
+   {
+    "id": "index",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Point with your index finger only.",
+    "when": "any",
+    "params": {
+     "shape": "index",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": 0.1,
+    "example_met": false,
+    "fluent_pass": 0.4,
+    "catches": 0.836,
+    "fires_on_others": 0.776,
+    "n_fluent": 10,
+    "n_catch": 152,
+    "reliable": false
+   },
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Draw it across your forehead.",
+    "when": "any",
+    "params": {
+     "place": "forehead",
+     "max_dist": 0.35
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.33,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.777,
+    "fires_on_others": 0.753,
+    "n_fluent": 10,
+    "n_catch": 166,
+    "reliable": true
+   },
+   {
+    "id": "across",
+    "kind": "moves",
+    "part": "movement",
+    "say": "Slide your finger across your forehead.",
+    "when": "any",
+    "params": {
+     "dir": "across",
+     "min": 0.12
+    },
+    "show": {
+     "focus": "path",
+     "what": "the movement"
+    },
+    "example_s": 0.93,
+    "example_met": true,
+    "fluent_pass": 0.6,
+    "catches": null,
+    "fires_on_others": 0.54,
+    "n_fluent": 10,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "book": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.719,
+    "fires_on_others": 0.472,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.67,
+    "example_met": false,
+    "fluent_pass": 0.7,
+    "catches": 0.825,
+    "fires_on_others": 0.743,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Start with your palms together, like a closed book.",
+    "when": "start",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 0.38,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.876,
+    "fires_on_others": 0.724,
+    "n_fluent": 10,
+    "n_catch": 121,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "can": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.63,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.74,
+    "fires_on_others": 0.48,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "fists",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Make both hands fists.",
+    "when": "any",
+    "params": {
+     "shape": "fist",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": 0.13,
+    "example_met": true,
+    "fluent_pass": 0.6,
+    "catches": 0.57,
+    "fires_on_others": 0.537,
+    "n_fluent": 10,
+    "n_catch": 158,
+    "reliable": false
+   },
+   {
+    "id": "down",
+    "kind": "moves",
+    "part": "movement",
+    "say": "Move both fists down firmly.",
+    "when": "any",
+    "params": {
+     "dir": "down",
+     "min": 0.12
+    },
+    "show": {
+     "focus": "path",
+     "what": "the movement"
+    },
+    "example_s": 1.1,
+    "example_met": true,
+    "fluent_pass": 0.3,
+    "catches": null,
+    "fires_on_others": 0.611,
+    "n_fluent": 10,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "chair": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.7,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.747,
+    "fires_on_others": 0.469,
+    "n_fluent": 10,
+    "n_catch": 95,
+    "reliable": true
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Bring your hands together until they touch.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 1.7,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.816,
+    "fires_on_others": 0.64,
+    "n_fluent": 10,
+    "n_catch": 125,
+    "reliable": true
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.7,
+    "example_met": false,
+    "fluent_pass": 0.9,
+    "catches": 0.825,
+    "fires_on_others": 0.766,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "clothes": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.57,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.75,
+    "fires_on_others": 0.494,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   },
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your chest.",
+    "when": "any",
+    "params": {
+     "place": "chest",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 1.13,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.311,
+    "fires_on_others": 0.301,
+    "n_fluent": 10,
+    "n_catch": 164,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.57,
+    "example_met": true,
+    "fluent_pass": 0.6,
+    "catches": 0.835,
+    "fires_on_others": 0.823,
+    "n_fluent": 10,
+    "n_catch": 79,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "color": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your chin.",
+    "when": "any",
+    "params": {
+     "place": "chin",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 1.57,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.412,
+    "fires_on_others": 0.352,
+    "n_fluent": 10,
+    "n_catch": 148,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.13,
+    "example_met": false,
+    "fluent_pass": 0.0,
+    "catches": 0.85,
+    "fires_on_others": 0.744,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "cook": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.5,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.729,
+    "fires_on_others": 0.463,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Bring your hands together until they touch.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 2.03,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.784,
+    "fires_on_others": 0.629,
+    "n_fluent": 10,
+    "n_catch": 125,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "dark": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.76,
+    "fires_on_others": 0.483,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   },
+   {
+    "id": "cross",
+    "kind": "cross",
+    "part": "movement",
+    "say": "Cross your hands in front of your face as they come down.",
+    "when": "any",
+    "params": {
+     "overlap": 0.1
+    },
+    "show": {
+     "focus": "both_wrists",
+     "what": "the hands crossing"
+    },
+    "example_s": 0.75,
+    "example_met": true,
+    "fluent_pass": 0.4,
+    "catches": null,
+    "fires_on_others": 0.845,
+    "n_fluent": 10,
+    "n_catch": 0,
+    "reliable": false
+   },
+   {
+    "id": "near_face",
+    "kind": "near",
+    "part": "location",
+    "say": "Start with your hands up in front of your face.",
+    "when": "start",
+    "params": {
+     "place": "nose",
+     "max_dist": 0.7
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.21,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.142,
+    "fires_on_others": 0.125,
+    "n_fluent": 10,
+    "n_catch": 134,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "deaf": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "drink": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring the hand to your mouth, like holding a cup.",
+    "when": "end",
+    "params": {
+     "place": "mouth",
+     "max_dist": 0.35
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 1.17,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.6,
+    "fires_on_others": 0.537,
+    "n_fluent": 10,
+    "n_catch": 145,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "eat": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.4,
+    "example_met": false,
+    "fluent_pass": 0.0,
+    "catches": 0.899,
+    "fires_on_others": 0.753,
+    "n_fluent": 10,
+    "n_catch": 79,
+    "reliable": false
+   },
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your fingertips to your mouth.",
+    "when": "any",
+    "params": {
+     "place": "mouth",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 1.28,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.578,
+    "fires_on_others": 0.509,
+    "n_fluent": 10,
+    "n_catch": 147,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "finish": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.08,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.8,
+    "fires_on_others": 0.486,
+    "n_fluent": 10,
+    "n_catch": 95,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "go": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.758,
+    "fires_on_others": 0.474,
+    "n_fluent": 10,
+    "n_catch": 95,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "he": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "hearing": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.97,
+    "example_met": false,
+    "fluent_pass": 0.3,
+    "catches": 0.787,
+    "fires_on_others": 0.727,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "help": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.97,
+    "example_met": true,
+    "fluent_pass": 0.6,
+    "catches": 0.698,
+    "fires_on_others": 0.438,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "thumb_up",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Make a fist with your thumb up on top.",
+    "when": "any",
+    "params": {
+     "shape": "thumb_up",
+     "min_share": 0.3
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": null,
+    "example_met": false,
+    "fluent_pass": 0.9,
+    "catches": 0.843,
+    "fires_on_others": 0.841,
+    "n_fluent": 10,
+    "n_catch": 172,
+    "reliable": false
+   },
+   {
+    "id": "flat_base",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Keep your other hand flat, palm up, under the fist.",
+    "when": "any",
+    "params": {
+     "shape": "flat",
+     "hand": "other",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": null,
+    "example_met": false,
+    "fluent_pass": 0.5,
+    "catches": 0.809,
+    "fires_on_others": 0.699,
+    "n_fluent": 10,
+    "n_catch": 136,
+    "reliable": false
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Rest the fist on your flat palm.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.7
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 0.5,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.762,
+    "fires_on_others": 0.602,
+    "n_fluent": 10,
+    "n_catch": 126,
+    "reliable": false
+   },
+   {
+    "id": "up",
+    "kind": "moves",
+    "part": "movement",
+    "say": "Lift both hands up together.",
+    "when": "any",
+    "params": {
+     "dir": "up",
+     "min": 0.1
+    },
+    "show": {
+     "focus": "path",
+     "what": "the movement"
+    },
+    "example_s": 1.43,
+    "example_met": false,
+    "fluent_pass": 0.3,
+    "catches": null,
+    "fires_on_others": 0.807,
+    "n_fluent": 10,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "his": {
+  "points": [
+   {
+    "id": "flat",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Use a flat hand, palm facing out.",
+    "when": "any",
+    "params": {
+     "shape": "flat",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": 0.36,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": null,
+    "fires_on_others": null,
+    "n_fluent": 0,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "hot": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Start with your hand at your mouth, then turn it away.",
+    "when": "start",
+    "params": {
+     "place": "mouth",
+     "max_dist": 0.4
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.43,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.315,
+    "fires_on_others": 0.267,
+    "n_fluent": 10,
+    "n_catch": 146,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "later": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "man": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your forehead.",
+    "when": "any",
+    "params": {
+     "place": "forehead",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.4,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.874,
+    "fires_on_others": 0.84,
+    "n_fluent": 10,
+    "n_catch": 167,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "many": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.83,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.75,
+    "fires_on_others": 0.494,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.83,
+    "example_met": false,
+    "fluent_pass": 0.3,
+    "catches": 0.812,
+    "fires_on_others": 0.71,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "me": {
+  "points": [
+   {
+    "id": "index",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Point with your index finger.",
+    "when": "any",
+    "params": {
+     "shape": "index",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": 0.83,
+    "example_met": false,
+    "fluent_pass": null,
+    "catches": null,
+    "fires_on_others": null,
+    "n_fluent": 0,
+    "n_catch": 0,
+    "reliable": false
+   },
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Point at your own chest.",
+    "when": "any",
+    "params": {
+     "place": "chest",
+     "max_dist": 0.45
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.83,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": null,
+    "fires_on_others": null,
+    "n_fluent": 0,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "mother": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.97,
+    "example_met": false,
+    "fluent_pass": 0.4,
+    "catches": 0.887,
+    "fires_on_others": 0.777,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   },
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Touch your thumb to your chin.",
+    "when": "any",
+    "params": {
+     "place": "chin",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.9,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.365,
+    "fires_on_others": 0.318,
+    "n_fluent": 10,
+    "n_catch": 148,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "my": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your chest.",
+    "when": "any",
+    "params": {
+     "place": "chest",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 1.01,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": null,
+    "fires_on_others": null,
+    "n_fluent": 0,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "need": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.63,
+    "example_met": true,
+    "fluent_pass": 0.4,
+    "catches": 0.833,
+    "fires_on_others": 0.77,
+    "n_fluent": 10,
+    "n_catch": 78,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "no": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.87,
+    "example_met": false,
+    "fluent_pass": 0.0,
+    "catches": 0.812,
+    "fires_on_others": 0.716,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "now": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.17,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.74,
+    "fires_on_others": 0.443,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "orange": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your mouth.",
+    "when": "any",
+    "params": {
+     "place": "mouth",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 1.73,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.517,
+    "fires_on_others": 0.448,
+    "n_fluent": 10,
+    "n_catch": 147,
+    "reliable": true
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.53,
+    "example_met": false,
+    "fluent_pass": 0.2,
+    "catches": 0.759,
+    "fires_on_others": 0.724,
+    "n_fluent": 10,
+    "n_catch": 79,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "our": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your chest.",
+    "when": "any",
+    "params": {
+     "place": "chest",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.93,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": null,
+    "fires_on_others": null,
+    "n_fluent": 0,
+    "n_catch": 0,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "paper": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.77,
+    "example_met": true,
+    "fluent_pass": 0.4,
+    "catches": 0.705,
+    "fires_on_others": 0.474,
+    "n_fluent": 10,
+    "n_catch": 95,
+    "reliable": false
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Bring your hands together until they touch.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 0.33,
+    "example_met": true,
+    "fluent_pass": 0.4,
+    "catches": 0.792,
+    "fires_on_others": 0.623,
+    "n_fluent": 10,
+    "n_catch": 125,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.77,
+    "example_met": true,
+    "fluent_pass": 0.5,
+    "catches": 0.75,
+    "fires_on_others": 0.718,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "school": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.71,
+    "example_met": true,
+    "fluent_pass": 0.6,
+    "catches": 0.74,
+    "fires_on_others": 0.489,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.71,
+    "example_met": false,
+    "fluent_pass": 0.6,
+    "catches": 0.812,
+    "fires_on_others": 0.739,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Clap your top hand onto your bottom palm.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 0.75,
+    "example_met": false,
+    "fluent_pass": 1.0,
+    "catches": 0.841,
+    "fires_on_others": 0.688,
+    "n_fluent": 10,
+    "n_catch": 126,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "tell": {
+  "points": [
+   {
+    "id": "near",
+    "kind": "near",
+    "part": "location",
+    "say": "Bring your hand to your chin.",
+    "when": "any",
+    "params": {
+     "place": "chin",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.8,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.293,
+    "fires_on_others": 0.253,
+    "n_fluent": 10,
+    "n_catch": 147,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "they": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "time": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.4,
+    "example_met": false,
+    "fluent_pass": 0.3,
+    "catches": 0.787,
+    "fires_on_others": 0.744,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "walk": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.27,
+    "example_met": true,
+    "fluent_pass": 0.2,
+    "catches": 0.688,
+    "fires_on_others": 0.432,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 1.27,
+    "example_met": true,
+    "fluent_pass": 0.2,
+    "catches": 0.812,
+    "fires_on_others": 0.739,
+    "n_fluent": 10,
+    "n_catch": 80,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "we": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "who": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.6,
+    "example_met": false,
+    "fluent_pass": 0.0,
+    "catches": 0.835,
+    "fires_on_others": 0.766,
+    "n_fluent": 10,
+    "n_catch": 79,
+    "reliable": false
+   },
+   {
+    "id": "brows",
+    "kind": "brows",
+    "part": "facial",
+    "say": "Furrow your eyebrows: WHO is a question.",
+    "when": "any",
+    "params": {
+     "dir": "down",
+     "min": 0.25
+    },
+    "show": {
+     "focus": "brows",
+     "what": "the eyebrows"
+    },
+    "example_s": null,
+    "example_met": null,
+    "fluent_pass": null,
+    "catches": null,
+    "fires_on_others": null,
+    "n_fluent": 0,
+    "n_catch": 0,
+    "reliable": false
+   },
+   {
+    "id": "near_lips",
+    "kind": "near",
+    "part": "location",
+    "say": "Keep your hand at your lips.",
+    "when": "any",
+    "params": {
+     "place": "lips",
+     "max_dist": 0.3
+    },
+    "show": {
+     "focus": "hand_and_face",
+     "what": "where the hand is"
+    },
+    "example_s": 0.63,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.541,
+    "fires_on_others": 0.455,
+    "n_fluent": 10,
+    "n_catch": 148,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "work": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 0.77,
+    "example_met": true,
+    "fluent_pass": 0.5,
+    "catches": 0.75,
+    "fires_on_others": 0.474,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": false
+   },
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.77,
+    "example_met": false,
+    "fluent_pass": 0.6,
+    "catches": 0.705,
+    "fires_on_others": 0.713,
+    "n_fluent": 10,
+    "n_catch": 78,
+    "reliable": false
+   },
+   {
+    "id": "fists",
+    "kind": "handshape",
+    "part": "handshape",
+    "say": "Make both hands fists.",
+    "when": "any",
+    "params": {
+     "shape": "fist",
+     "min_share": 0.4
+    },
+    "show": {
+     "focus": "fingers",
+     "what": "the handshape"
+    },
+    "example_s": 0.37,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.586,
+    "fires_on_others": 0.554,
+    "n_fluent": 10,
+    "n_catch": 157,
+    "reliable": true
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Tap one wrist on the other.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 1.0,
+    "example_met": true,
+    "fluent_pass": 0.6,
+    "catches": 0.802,
+    "fires_on_others": 0.64,
+    "n_fluent": 10,
+    "n_catch": 126,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0 + hand-written",
+  "note": null
+ },
+ "year": {
+  "points": [
+   {
+    "id": "two_hands",
+    "kind": "two_hands",
+    "part": "hand_count",
+    "say": "Use both hands for this sign.",
+    "when": "any",
+    "params": {
+     "min_share": 0.25
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands"
+    },
+    "example_s": 1.67,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.729,
+    "fires_on_others": 0.455,
+    "n_fluent": 10,
+    "n_catch": 96,
+    "reliable": true
+   },
+   {
+    "id": "contact",
+    "kind": "contact",
+    "part": "movement",
+    "say": "Bring your hands together until they touch.",
+    "when": "any",
+    "params": {
+     "max_gap": 0.6
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "where the hands meet"
+    },
+    "example_s": 1.1,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.786,
+    "fires_on_others": 0.597,
+    "n_fluent": 10,
+    "n_catch": 126,
+    "reliable": true
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "yes": {
+  "points": [
+   {
+    "id": "repeat",
+    "kind": "repeat",
+    "part": "movement",
+    "say": "Do the movement twice.",
+    "when": "any",
+    "params": {},
+    "show": {
+     "focus": "path",
+     "what": "the repeated movement"
+    },
+    "example_s": 0.83,
+    "example_met": false,
+    "fluent_pass": 0.3,
+    "catches": 0.823,
+    "fires_on_others": 0.731,
+    "n_fluent": 10,
+    "n_catch": 79,
+    "reliable": false
+   }
+  ],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "you": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ },
+ "your": {
+  "points": [],
+  "source": "ASL-LEX 2.0",
+  "note": null
+ }
+}

@@ -42,6 +42,10 @@ Return JSON only: {"message": string, "focus_part": "handshape" | "location" | "
 TEMPLATES = {
     "welcome": ["Welcome back. Last time the {f} was the tricky part, so keep an eye on it."],
     "correction": ["Close. The {f} needs work: {note}.", "Your {f} was off: {note}. Change that one thing and try again."],
+    # the sign's own key detail (critical point), said in its own words
+    "correction_critical": ["The key to this sign: {note}.", "One thing makes this sign: {note}. Try that."],
+    "explain_critical": ["Still the key detail: {note}. Tap \"Show me the moment\" to see it in the example.",
+                         "Same key detail again: {note}. Watch that moment in the example, then copy it."],
     "correction_drift": ["You started in the right place; during the sign {note}.",
                          "Your start position was right. Partway through, {note}."],
     "correction_soft": ["Worth a look: {note}. Check your {f} on the next try.", "Check your {f} on the next try: {note}."],
@@ -85,8 +89,18 @@ def try_from_score(score: dict) -> dict:
             notes[part] = f["say"].rstrip(".")
     parts.setdefault("movement", "ok")
     reliable["movement"] = False
+    # the sign's own critical points: a RELIABLE one that's missed is said in its own words (and comes first);
+    # the rest are listed for the learner as "worth a look", never stated as fact
+    crit = score.get("critical_points") or []
+    rel = [c for c in crit if c.get("reliable") and c.get("met") is not None]
+    missed = [c for c in rel if c.get("met") is False]
+    if missed:
+        parts["critical"], notes["critical"], reliable["critical"] = "miss", missed[0]["say"].rstrip("."), True
+    elif rel:
+        parts["critical"], reliable["critical"] = "ok", True
     return {"verdict": score.get("overall_verdict"), "looks_like": score.get("looks_like"),
-            "parts": parts, "notes": notes, "reliable": reliable}
+            "parts": parts, "notes": notes, "reliable": reliable,
+            "critical": [{k: c.get(k) for k in ("id", "kind", "met", "say", "reliable", "moment", "example_s", "part")} for c in crit if c.get("listed")]}
 
 
 def certainty(d: Decision, current: dict | None) -> str:
@@ -115,6 +129,10 @@ def template(d: Decision, current: dict | None, n: int) -> str:
         looks = (current or {}).get("looks_like")
         opts = TEMPLATES[kind]
         msg = opts[1].format(looks=looks.upper()) if looks else opts[0]
+    elif f == "critical" and kind in ("correction", "explain"):
+        opts = TEMPLATES[kind + "_critical"]
+        msg = opts[n % len(opts)].format(note=note)
+        msg = msg[0].upper() + msg[1:]
     else:
         if kind == "correction" and d.focus and (current or {}).get("start_ok", {}).get(d.focus):
             kind = "correction_drift"
@@ -172,7 +190,8 @@ async def ai_word(sign: str, d: Decision, current: dict | None, previous: dict |
 def card(d: Decision, text: str, source: str, current: dict | None = None) -> dict:
     return {"kind": d.kind, "focus": d.focus, "fixed": d.fixed, "streak": d.streak, "options": d.options,
             "text": text, "source": source, "reason": d.reason,
-            "parts": (current or {}).get("parts"), "reliable": (current or {}).get("reliable")}
+            "parts": (current or {}).get("parts"), "reliable": (current or {}).get("reliable"),
+            "critical": (current or {}).get("critical") or []}
 
 
 TRUSTED_PARTS = TRUSTED

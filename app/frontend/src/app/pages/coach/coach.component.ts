@@ -15,7 +15,7 @@ import { ScoreCardComponent } from '../../shared/components/score-card/score-car
 import { SignFrameComponent } from '../../shared/components/sign-frame/sign-frame.component';
 import { CoachSessionService } from '../../core/services/coach-session.service';
 import { SignsApiService } from '../../core/services/signs-api.service';
-import { BBox, CoachingMessage, PrepStep, ReferenceBuckets, Sign, SkeletonFrame, StepResult, HandPath, HandCountCheck, CoachCard } from '../../core/models/sign.model';
+import { BBox, CoachingMessage, PrepStep, ReferenceBuckets, Sign, SkeletonFrame, StepResult, HandPath, HandCountCheck, CoachCard, CriticalPoint } from '../../core/models/sign.model';
 import { environment } from '../../../environments/environment';
 
 type Screen = 'intro' | 'preview' | 'ready' | 'record';
@@ -415,6 +415,18 @@ const CHECK_HOLD_MS = 1200;
                     }
                     <button (click)="showChecks = !showChecks" class="text-xs text-ink-muted hover:text-ink underline underline-offset-4 decoration-border ml-1">{{ showChecks ? 'Hide details' : 'Details' }}</button>
                   </div>
+                  @if (keyDetails.length) {
+                    <div class="mt-3 text-[13px]">
+                      <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-faint">What makes {{ targetSignWord.toUpperCase() }}</p>
+                      @for (c of keyDetails; track c.id) {
+                        <div class="flex items-start gap-2 mt-1">
+                          <span class="w-4 shrink-0 font-semibold" [class]="c.state === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : c.state === 'miss' ? 'text-amber-600 dark:text-amber-400' : 'text-ink-faint'">{{ c.state === 'ok' ? '✓' : c.state === 'miss' ? '~' : '·' }}</span>
+                          <span class="text-ink-muted">{{ c.text }}@if (c.state === 'look') { <span class="text-ink-faint"> (worth a look)</span> }</span>
+                          @if (c.canShow) { <button (click)="showMoment(c.p)" class="ml-auto shrink-0 text-xs text-accent underline underline-offset-4">Show me</button> }
+                        </div>
+                      }
+                    </div>
+                  }
                   @if (showChecks && lastResult?.feedback) {
                     <pre class="mt-2 whitespace-pre-wrap font-sans text-[13px] text-ink-muted leading-relaxed">{{ lastResult?.feedback }}</pre>
                   }
@@ -480,9 +492,15 @@ const CHECK_HOLD_MS = 1200;
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
                   <app-video-bones id="coach-replay" [src]="recordedAttemptUrl" [skin]="lastResult?.attempt_skin ?? null" [mirror]="true" [normalize]="true"
-                    [showBones]="showMyBones" [speed]="skeletonSpeed" label="You" emptyText="Your recording isn't available" />
-                  <app-video-bones [src]="referenceVideoUrl" [mirror]="lefty" [word]="targetSignWord" [normalize]="true" [showBones]="showTargetBones" [speed]="skeletonSpeed" label="Target" />
+                    [showBones]="showMyBones" [speed]="skeletonSpeed" [holdAt]="moment?.you ?? null" label="You" emptyText="Your recording isn't available" />
+                  <app-video-bones [src]="referenceVideoUrl" [mirror]="lefty" [word]="targetSignWord" [normalize]="true" [showBones]="showTargetBones" [speed]="skeletonSpeed" [holdAt]="moment?.target ?? null" label="Target" />
                 </div>
+                @if (moment) {
+                  <div class="flex items-center gap-3 mb-2 text-[13px]">
+                    <span class="text-ink"><b>The moment:</b> {{ moment.text }}</span>
+                    <button (click)="moment = null" class="ml-auto text-xs text-accent underline underline-offset-4">Play again</button>
+                  </div>
+                }
                 <p class="text-xs text-ink-muted mb-4">Your video is mirrored, as you saw yourself while recording.</p>
               }
               @case ('hands') {
@@ -1054,13 +1072,37 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     return Object.keys(L).filter(k => p[k] && !(k === 'movement' && p[k] === 'ok')).map(k => ({ key: k, label: L[k], state: p[k] }));
   }
   coachOpening: CoachCard | null = null;
+  /** show-and-tell: both videos frozen on the same critical moment (seconds into each) */
+  moment: { you: number; target: number; text: string } | null = null;
+  /** the sign's key details for this try: proven ones as done/missed, the rest as "worth a look" */
+  get keyDetails(): { id: string; text: string; state: 'ok' | 'miss' | 'look'; canShow: boolean; p: CriticalPoint }[] {
+    const crit = this.coachCard?.critical ?? [];
+    return crit.filter(c => c.say).map(c => ({
+      id: c.id, p: c, text: c.say.replace(/\.$/, ''),
+      state: (c.reliable && c.met === true ? 'ok' : c.reliable && c.met === false ? 'miss' : 'look') as 'ok' | 'miss' | 'look',
+      canShow: c.example_s != null && c.moment != null,
+    }));
+  }
+  showMoment(c: CriticalPoint): void {
+    if (c.example_s == null || c.moment == null) return;
+    // the try is captured at 10 fps; the example time comes from its own tracking (critical_points.json)
+    this.moment = { you: c.moment / 10, target: c.example_s, text: c.say.replace(/\.$/, '') };
+    this.feedbackTab = 'video';
+    this.showMyBones = true; this.showTargetBones = true;
+    setTimeout(() => document.getElementById('coach-replay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+  }
   coachKindLabel(kind: string): string {
     return ({ welcome: 'Welcome back', correction: 'Try this', explain: 'Same as last time', stuck: 'Stuck? Try another way',
       reminder: 'Quick reminder', praise: 'Fixed', confirm: 'Right', hint: 'Right', milestone: 'Learned' } as Record<string, string>)[kind] ?? '';
   }
   coachOption(o: string): void {
     if (o === 'Try again' || o === 'One more for practice') { this.retryRecording(); return; }
-    if (o === 'Show me the moment') { document.getElementById('coach-replay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (o === 'Show me the moment') {
+      const c = (this.coachCard?.critical ?? []).find(x => x.reliable && x.met === false && x.example_s != null && x.moment != null)
+        ?? (this.coachCard?.critical ?? []).find(x => x.met === false && x.example_s != null && x.moment != null);
+      if (c) { this.showMoment(c); return; }
+      document.getElementById('coach-replay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
     if (o === 'Watch it slowly') { this.jumpToScreen('preview'); this.setPlaybackRate(0.5); return; }
     if (o.startsWith('Practise just')) { this.jumpToScreen('ready'); return; }
     if (o === 'Next sign' || o.startsWith('Move on')) {
@@ -1455,7 +1497,7 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
       this.coachCard = msg.coach ?? this.coachCard;
     } else if (msg.type === 'coaching') {
       this.lastResult = msg;
-      this.coachCard = msg.coach ?? null;
+      this.coachCard = msg.coach ?? null; this.moment = null;
       this.recordState = 'done';
       this.attemptCount = msg.attempt_number || this.attemptCount + 1;
       if (msg.correct) this.correctCount++;

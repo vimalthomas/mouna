@@ -1,0 +1,747 @@
+{
+ "two_hands": [
+  {
+   "sign": "accident",
+   "id": "two_hands",
+   "fluent_pass": null,
+   "catches": 0.726,
+   "fires_on_others": 0.463,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "all",
+   "id": "two_hands",
+   "fluent_pass": null,
+   "catches": 0.771,
+   "fires_on_others": 0.5,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "basketball",
+   "id": "two_hands",
+   "fluent_pass": null,
+   "catches": 0.708,
+   "fires_on_others": 0.478,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "book",
+   "id": "two_hands",
+   "fluent_pass": 0.9,
+   "catches": 0.719,
+   "fires_on_others": 0.472,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "can",
+   "id": "two_hands",
+   "fluent_pass": 0.8,
+   "catches": 0.74,
+   "fires_on_others": 0.48,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "chair",
+   "id": "two_hands",
+   "fluent_pass": 1.0,
+   "catches": 0.747,
+   "fires_on_others": 0.469,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "clothes",
+   "id": "two_hands",
+   "fluent_pass": 1.0,
+   "catches": 0.75,
+   "fires_on_others": 0.494,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "cook",
+   "id": "two_hands",
+   "fluent_pass": 0.9,
+   "catches": 0.729,
+   "fires_on_others": 0.463,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "dark",
+   "id": "two_hands",
+   "fluent_pass": 0.9,
+   "catches": 0.76,
+   "fires_on_others": 0.483,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "finish",
+   "id": "two_hands",
+   "fluent_pass": 0.9,
+   "catches": 0.8,
+   "fires_on_others": 0.486,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "go",
+   "id": "two_hands",
+   "fluent_pass": 0.9,
+   "catches": 0.758,
+   "fires_on_others": 0.474,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "help",
+   "id": "two_hands",
+   "fluent_pass": 0.6,
+   "catches": 0.698,
+   "fires_on_others": 0.438,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "many",
+   "id": "two_hands",
+   "fluent_pass": 1.0,
+   "catches": 0.75,
+   "fires_on_others": 0.494,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "now",
+   "id": "two_hands",
+   "fluent_pass": 1.0,
+   "catches": 0.74,
+   "fires_on_others": 0.443,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "paper",
+   "id": "two_hands",
+   "fluent_pass": 0.4,
+   "catches": 0.705,
+   "fires_on_others": 0.474,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "school",
+   "id": "two_hands",
+   "fluent_pass": 0.6,
+   "catches": 0.74,
+   "fires_on_others": 0.489,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "walk",
+   "id": "two_hands",
+   "fluent_pass": 0.2,
+   "catches": 0.688,
+   "fires_on_others": 0.432,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "work",
+   "id": "two_hands",
+   "fluent_pass": 0.5,
+   "catches": 0.75,
+   "fires_on_others": 0.474,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "year",
+   "id": "two_hands",
+   "fluent_pass": 1.0,
+   "catches": 0.729,
+   "fires_on_others": 0.455,
+   "reliable": true,
+   "n": 10
+  }
+ ],
+ "handshape": [
+  {
+   "sign": "accident",
+   "id": "fists",
+   "fluent_pass": null,
+   "catches": 0.605,
+   "fires_on_others": 0.559,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "black",
+   "id": "index",
+   "fluent_pass": 0.4,
+   "catches": 0.836,
+   "fires_on_others": 0.776,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "can",
+   "id": "fists",
+   "fluent_pass": 0.6,
+   "catches": 0.57,
+   "fires_on_others": 0.537,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "help",
+   "id": "thumb_up",
+   "fluent_pass": 0.9,
+   "catches": 0.843,
+   "fires_on_others": 0.841,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "help",
+   "id": "flat_base",
+   "fluent_pass": 0.5,
+   "catches": 0.809,
+   "fires_on_others": 0.699,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "his",
+   "id": "flat",
+   "fluent_pass": null,
+   "catches": null,
+   "fires_on_others": null,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "me",
+   "id": "index",
+   "fluent_pass": null,
+   "catches": null,
+   "fires_on_others": null,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "work",
+   "id": "fists",
+   "fluent_pass": 1.0,
+   "catches": 0.586,
+   "fires_on_others": 0.554,
+   "reliable": true,
+   "n": 10
+  }
+ ],
+ "contact": [
+  {
+   "sign": "accident",
+   "id": "contact",
+   "fluent_pass": null,
+   "catches": 0.823,
+   "fires_on_others": 0.688,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "all",
+   "id": "contact",
+   "fluent_pass": null,
+   "catches": 0.744,
+   "fires_on_others": 0.562,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "book",
+   "id": "contact",
+   "fluent_pass": 0.8,
+   "catches": 0.876,
+   "fires_on_others": 0.724,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "chair",
+   "id": "contact",
+   "fluent_pass": 1.0,
+   "catches": 0.816,
+   "fires_on_others": 0.64,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "cook",
+   "id": "contact",
+   "fluent_pass": 0.8,
+   "catches": 0.784,
+   "fires_on_others": 0.629,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "help",
+   "id": "contact",
+   "fluent_pass": 0.8,
+   "catches": 0.762,
+   "fires_on_others": 0.602,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "paper",
+   "id": "contact",
+   "fluent_pass": 0.4,
+   "catches": 0.792,
+   "fires_on_others": 0.623,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "school",
+   "id": "contact",
+   "fluent_pass": 1.0,
+   "catches": 0.841,
+   "fires_on_others": 0.688,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "work",
+   "id": "contact",
+   "fluent_pass": 0.6,
+   "catches": 0.802,
+   "fires_on_others": 0.64,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "year",
+   "id": "contact",
+   "fluent_pass": 0.9,
+   "catches": 0.786,
+   "fires_on_others": 0.597,
+   "reliable": true,
+   "n": 10
+  }
+ ],
+ "near": [
+  {
+   "sign": "apple",
+   "id": "near",
+   "fluent_pass": null,
+   "catches": 0.618,
+   "fires_on_others": 0.506,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "bird",
+   "id": "near",
+   "fluent_pass": null,
+   "catches": 0.503,
+   "fires_on_others": 0.418,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "birthday",
+   "id": "near",
+   "fluent_pass": null,
+   "catches": 0.372,
+   "fires_on_others": 0.32,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "black",
+   "id": "near",
+   "fluent_pass": 1.0,
+   "catches": 0.777,
+   "fires_on_others": 0.753,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "clothes",
+   "id": "near",
+   "fluent_pass": 0.8,
+   "catches": 0.311,
+   "fires_on_others": 0.301,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "color",
+   "id": "near",
+   "fluent_pass": 1.0,
+   "catches": 0.412,
+   "fires_on_others": 0.352,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "dark",
+   "id": "near_face",
+   "fluent_pass": 1.0,
+   "catches": 0.142,
+   "fires_on_others": 0.125,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "drink",
+   "id": "near",
+   "fluent_pass": 1.0,
+   "catches": 0.6,
+   "fires_on_others": 0.537,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "eat",
+   "id": "near",
+   "fluent_pass": 1.0,
+   "catches": 0.578,
+   "fires_on_others": 0.509,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "hot",
+   "id": "near",
+   "fluent_pass": 0.9,
+   "catches": 0.315,
+   "fires_on_others": 0.267,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "man",
+   "id": "near",
+   "fluent_pass": 1.0,
+   "catches": 0.874,
+   "fires_on_others": 0.84,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "me",
+   "id": "near",
+   "fluent_pass": null,
+   "catches": null,
+   "fires_on_others": null,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "mother",
+   "id": "near",
+   "fluent_pass": 1.0,
+   "catches": 0.365,
+   "fires_on_others": 0.318,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "my",
+   "id": "near",
+   "fluent_pass": null,
+   "catches": null,
+   "fires_on_others": null,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "orange",
+   "id": "near",
+   "fluent_pass": 0.9,
+   "catches": 0.517,
+   "fires_on_others": 0.448,
+   "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "our",
+   "id": "near",
+   "fluent_pass": null,
+   "catches": null,
+   "fires_on_others": null,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "tell",
+   "id": "near",
+   "fluent_pass": 0.9,
+   "catches": 0.293,
+   "fires_on_others": 0.253,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "who",
+   "id": "near_lips",
+   "fluent_pass": 1.0,
+   "catches": 0.541,
+   "fires_on_others": 0.455,
+   "reliable": true,
+   "n": 10
+  }
+ ],
+ "repeat": [
+  {
+   "sign": "apple",
+   "id": "repeat",
+   "fluent_pass": null,
+   "catches": 0.833,
+   "fires_on_others": 0.716,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "basketball",
+   "id": "repeat",
+   "fluent_pass": null,
+   "catches": 0.85,
+   "fires_on_others": 0.792,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "bird",
+   "id": "repeat",
+   "fluent_pass": null,
+   "catches": 0.772,
+   "fires_on_others": 0.729,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "book",
+   "id": "repeat",
+   "fluent_pass": 0.7,
+   "catches": 0.825,
+   "fires_on_others": 0.743,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "chair",
+   "id": "repeat",
+   "fluent_pass": 0.9,
+   "catches": 0.825,
+   "fires_on_others": 0.766,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "clothes",
+   "id": "repeat",
+   "fluent_pass": 0.6,
+   "catches": 0.835,
+   "fires_on_others": 0.823,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "color",
+   "id": "repeat",
+   "fluent_pass": 0.0,
+   "catches": 0.85,
+   "fires_on_others": 0.744,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "eat",
+   "id": "repeat",
+   "fluent_pass": 0.0,
+   "catches": 0.899,
+   "fires_on_others": 0.753,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "hearing",
+   "id": "repeat",
+   "fluent_pass": 0.3,
+   "catches": 0.787,
+   "fires_on_others": 0.727,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "many",
+   "id": "repeat",
+   "fluent_pass": 0.3,
+   "catches": 0.812,
+   "fires_on_others": 0.71,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "mother",
+   "id": "repeat",
+   "fluent_pass": 0.4,
+   "catches": 0.887,
+   "fires_on_others": 0.777,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "need",
+   "id": "repeat",
+   "fluent_pass": 0.4,
+   "catches": 0.833,
+   "fires_on_others": 0.77,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "no",
+   "id": "repeat",
+   "fluent_pass": 0.0,
+   "catches": 0.812,
+   "fires_on_others": 0.716,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "orange",
+   "id": "repeat",
+   "fluent_pass": 0.2,
+   "catches": 0.759,
+   "fires_on_others": 0.724,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "paper",
+   "id": "repeat",
+   "fluent_pass": 0.5,
+   "catches": 0.75,
+   "fires_on_others": 0.718,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "school",
+   "id": "repeat",
+   "fluent_pass": 0.6,
+   "catches": 0.812,
+   "fires_on_others": 0.739,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "time",
+   "id": "repeat",
+   "fluent_pass": 0.3,
+   "catches": 0.787,
+   "fires_on_others": 0.744,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "walk",
+   "id": "repeat",
+   "fluent_pass": 0.2,
+   "catches": 0.812,
+   "fires_on_others": 0.739,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "who",
+   "id": "repeat",
+   "fluent_pass": 0.0,
+   "catches": 0.835,
+   "fires_on_others": 0.766,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "work",
+   "id": "repeat",
+   "fluent_pass": 0.6,
+   "catches": 0.705,
+   "fires_on_others": 0.713,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "yes",
+   "id": "repeat",
+   "fluent_pass": 0.3,
+   "catches": 0.823,
+   "fires_on_others": 0.731,
+   "reliable": false,
+   "n": 10
+  }
+ ],
+ "moves": [
+  {
+   "sign": "black",
+   "id": "across",
+   "fluent_pass": 0.6,
+   "catches": null,
+   "fires_on_others": 0.54,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "can",
+   "id": "down",
+   "fluent_pass": 0.3,
+   "catches": null,
+   "fires_on_others": 0.611,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "help",
+   "id": "up",
+   "fluent_pass": 0.3,
+   "catches": null,
+   "fires_on_others": 0.807,
+   "reliable": false,
+   "n": 10
+  }
+ ],
+ "cross": [
+  {
+   "sign": "dark",
+   "id": "cross",
+   "fluent_pass": 0.4,
+   "catches": null,
+   "fires_on_others": 0.845,
+   "reliable": false,
+   "n": 10
+  }
+ ],
+ "brows": [
+  {
+   "sign": "who",
+   "id": "brows",
+   "fluent_pass": null,
+   "catches": null,
+   "fires_on_others": null,
+   "reliable": false,
+   "n": 0
+  }
+ ]
+}

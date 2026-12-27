@@ -14,6 +14,9 @@ from services.coaching_session import CoachingSession
 from services.keypoint_service import keypoint_service
 from services.model_service import model_service
 from mouna.skin.attempt import attempt_skin  # noqa: E402 -- src/ is on the path after model_service
+from mouna.coach import critical_points  # noqa: E402
+from mouna.data.handedness import canonicalize_handedness  # noqa: E402
+import numpy as np  # noqa: E402
 from services.signs_service import signs_service
 
 logger = logging.getLogger(__name__)
@@ -364,6 +367,18 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                 looks_like = score.get("looks_like")
                 looks_like_skeleton = model_service.get_reference_skeleton(looks_like) if looks_like else None
                 charts = model_service.get_attempt_charts(keypoint_buffer, face_buffer, target_sign)
+                # the sign's critical points (mouna.coach.critical_points), with the live face for the brows
+                try:
+                    fw, fh = frame_size or (640, 480)
+                    canon = canonicalize_handedness(np.asarray(keypoint_buffer, dtype=np.float32), target="right")
+                    faces = [f.get("blendshapes") if f else None for f in face_buffer]
+                    score["critical_points"] = critical_points.check(target_sign.lower(), canon, fw / fh if fh else 4 / 3, faces)
+                except Exception:  # noqa: BLE001 -- a bonus; never block the result
+                    logger.exception("critical points failed")
+                    score["critical_points"] = []
+                miss = next((c for c in score["critical_points"] if c.get("reliable") and c.get("met") is False and c.get("moment") is not None), None)
+                if miss is not None:
+                    divergent_frames = {**divergent_frames, "critical": miss["moment"]}
                 attempt_frames, attempt_keypoints = frame_buffer, keypoint_buffer
                 keypoint_buffer = []
                 frame_buffer = []
@@ -462,6 +477,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                     "divergent_frames": divergent_frames,
                     "looks_like": looks_like,
                     "looks_like_skeleton": looks_like_skeleton,
+                    "critical_points": score.get("critical_points") or [],
                     "coach": coach_card,
                     "feedback": feedback_data.get("feedback", ""),
                     "feedback_source": feedback_source,

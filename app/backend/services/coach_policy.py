@@ -13,7 +13,9 @@ tries in a row. Movement is an estimate: one soft hint, never escalates.
 """
 from dataclasses import dataclass, field
 
-TRUSTED = ["handshape", "location", "palm"]   # priority order
+# priority order; "critical" = the sign's own key detail (mouna.coach.critical_points: ACCIDENT's fists meet,
+# HELP's thumbs-up on a flat palm...), only when that point proved reliable on held-out signers
+TRUSTED = ["critical", "handshape", "location", "palm"]
 ESTIMATE = ["movement"]
 PARTS = TRUSTED + ESTIMATE
 LEARN_WINDOW, LEARN_NEED = 5, 3               # learned = right 3 of the last 5 tries
@@ -131,4 +133,4 @@ def decide(history: list[dict], current: dict, *, prior_issue: str | None = None
     return d
 
 
-LABEL = {"handshape": "handshape", "location": "hand position", "palm": "palm direction", "movement": "movement"}
+LABEL = {"critical": "key part of this sign", "handshape": "handshape", "location": "hand position", "palm": "palm direction", "movement": "movement"}

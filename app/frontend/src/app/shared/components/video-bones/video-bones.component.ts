@@ -50,6 +50,8 @@ export class VideoBonesComponent implements AfterViewInit, OnChanges, OnDestroy 
   /** Crop/scale the clip so the signer's head+shoulders sit centred and at the
    * same size as any other normalized clip beside it (both videos match). */
   @Input() normalize = false;
+  /** Freeze on this moment (seconds) -- show-and-tell; null = play normally. */
+  @Input() holdAt: number | null = null;
   @ViewChild('videoRef') private videoRef?: ElementRef<HTMLVideoElement>;
   @ViewChild('canvasRef') private canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('frameRef') private frameRef?: ElementRef<HTMLDivElement>;
@@ -77,6 +79,16 @@ export class VideoBonesComponent implements AfterViewInit, OnChanges, OnDestroy 
 
   ngOnChanges(ch: SimpleChanges): void {
     if (ch['word'] || ch['skin']) this.load();
+    if (ch['holdAt']) setTimeout(() => this.applyHold(), 0);
+  }
+
+  private applyHold(): void {
+    const v = this.videoRef?.nativeElement;
+    if (!v) return;
+    if (this.holdAt == null) { v.loop = true; v.play().catch(() => {}); return; }
+    v.loop = false; v.pause();
+    const go = () => { v.currentTime = Math.min(Math.max(0, this.holdAt!), Math.max(0, (v.duration || this.holdAt!) - 0.05)); };
+    if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
   }
 
   ngOnDestroy(): void { cancelAnimationFrame(this.raf); }

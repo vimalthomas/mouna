@@ -154,7 +154,12 @@ export interface CoachCard {
   reason: string;
   parts?: Record<string, 'ok' | 'miss' | 'unsure'> | null;
   reliable?: Record<string, boolean> | null;
+  /** the sign's own key details (critical points): met true/false/null; reliable = proven, said as fact;
+   * moment = frame in the try (10 fps), example_s = when it happens in the example video */
+  critical?: CriticalPoint[];
 }
+
+export interface CriticalPoint { id: string; kind: string; met: boolean | null; say: string; reliable: boolean; moment: number | null; example_s: number | null; part?: string }
 
 export interface CoachingMessage {
   type: string;

@@ -38,6 +38,7 @@ What each kind means:
 - praise: something just got fixed; name it specifically. If no part is named, the whole sign matched after a miss: acknowledge that turnaround.
 - milestone: the sign now counts as learned (right in 3 of the last 5 tries); one line of real acknowledgement, without overclaiming.
 When "key_detail" is given, it is the one thing that makes this sign (focus_part "critical" means it was missed). Talk about it in your own words, using "measured" to say concretely how far off and which way to move (turn shoulder widths into everyday sizes: 0.1 is about a finger's width, 0.3 about a hand's width). Use "earlier_tries_this_session" (each try: {"met", "value"}, oldest first; for distances smaller is closer) and "key_detail_last_session" to say honestly whether they are getting closer, holding steady or slipping, and acknowledge real progress. Never invent a measurement or a direction that isn't given.
+When "nothing_flagged_but_not_right" is given, the try was close but every part the app checks looked right: say what was right, then that what's left is probably the movement (mention "movement_hint" only as a hint) or the face ("brows", if given), which the app can't check yet, and suggest comparing those with the example. Never invent a specific problem.
 Return JSON only: {"message": string, "focus_part": "critical" | "handshape" | "location" | "palm" | "movement" | "none"}."""
 
 TEMPLATES = {
@@ -113,7 +114,15 @@ def try_from_score(score: dict) -> dict:
         near = next((c for c in crit if c.get("kind") == "near" and c.get("moment") is not None), None)
         if near and near not in listed:
             listed.append({**near, "say": conf["say"], "met": False, "reliable": False})
-    return {"verdict": score.get("overall_verdict"), "looks_like": score.get("looks_like"), "strong": strong,
+    # not right, yet nothing the app checks was flagged: say what WAS right and what the app can't check
+    unexplained = None
+    if score.get("overall_verdict") != "good" and not any(v == "miss" for v in parts.values()):
+        mv = ((score.get("parameter_scores") or {}).get("movement") or {}).get("level")
+        brows = next((c for c in crit if c.get("kind") == "brows" and c.get("met") is False), None)
+        key_ok = next((c for c in crit if c.get("reliable") and c.get("met") is True), None)
+        unexplained = {"key_ok": key_ok.get("say").rstrip(".").lower() if key_ok else None,
+                       "movement_hint": mv in ("close", "needs_work"), "brows": brows.get("say").rstrip(".") if brows else None}
+    return {"verdict": score.get("overall_verdict"), "looks_like": score.get("looks_like"), "strong": strong, "unexplained": unexplained,
             "parts": parts, "notes": notes, "reliable": reliable,
             "critical": [{k: c.get(k) for k in ("id", "kind", "met", "say", "reliable", "moment", "example_s", "part", "params", "detail", "value", "need", "toward")}
                          for c in listed]}
@@ -137,7 +146,16 @@ def template(d: Decision, current: dict | None, n: int) -> str:
     if note[:1].isupper() and not note[:2].isupper():   # the checks write full sentences; fit them mid-sentence
         note = note[0].lower() + note[1:]
     kind = d.kind
-    if kind in ("explain", "stuck", "praise") and not d.focus and not d.fixed:
+    if kind in ("correction", "explain", "stuck") and not d.focus and (current or {}).get("unexplained") and not (current or {}).get("looks_like"):
+        # close, but nothing the app checks was flagged: say what was right and what it can't check
+        u = current["unexplained"]
+        right = "The parts the app checks look right" + (f", including the key detail ({u['key_ok']})" if u.get("key_ok") else "")
+        left = ["the movement" + (" (its path looked a little different, but that's only a hint)" if u.get("movement_hint") else "")]
+        if u.get("brows"):
+            left.append("your eyebrows (it looked like they weren't furrowed; WHO-type questions need that)" if "furrow" in u["brows"].lower()
+                        else "your face (" + u["brows"].lower() + ")")
+        msg = f"{'Close' if kind == 'correction' else 'Still close'}. {right}. What's left is probably {' or '.join(left)}. Tap Show me and compare that with the example."
+    elif kind in ("explain", "stuck", "praise") and not d.focus and not d.fixed:
         opts = TEMPLATES[kind + "_none"]
         msg = opts[n % len(opts)]
     elif kind == "correction" and not d.focus:
@@ -193,6 +211,7 @@ async def ai_word(sign: str, d: Decision, current: dict | None, previous: dict |
              "coach_said_recently": said[-3:],
              # the sign's own key detail: what the app measured on this try, and how it went before
              "key_detail": key_detail_facts(current),
+             "nothing_flagged_but_not_right": (current or {}).get("unexplained"),
              "key_detail_last_session": (current or {}).get("key_history_last_session")}
     prompt = "Write the coach's next message.\n" + json.dumps(facts, indent=1)
     for model in [m.strip() for m in settings.gemini_model.split(",") if m.strip()] or MODELS:

@@ -59,6 +59,9 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
     user = db.query(User).filter(User.email == payload.email).first()
     if user is None or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password")
+    if settings.allow_guest and not access.is_admin(user):
+        # the public demo: everyone else is a guest, and study participants come in with their code
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sign-in is for the study team. Study participants: enter your code in Profile.")
     return _token_response(user)
 
 

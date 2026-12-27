@@ -36,15 +36,20 @@ import { AccessApiService } from '../../../core/services/access-api.service';
               <span class="shrink-0 w-8 h-8 rounded-full bg-surface-sunk text-ink-muted text-xs font-semibold flex items-center justify-center uppercase">{{ initials(user.name || user.email) }}</span>
               <div class="min-w-0 flex-1">
                 <p class="text-sm text-ink truncate">{{ user.name || 'You' }}</p>
-                <p class="text-[11px] text-ink-faint truncate">{{ auth.isDemoGuest ? 'Demo, no sign-in needed' : 'Profile & settings' }}</p>
+                <p class="text-[11px] text-ink-faint truncate">{{ auth.isDemoGuest ? 'Guest · Profile' : 'Profile & settings' }}</p>
               </div>
             </a>
-            @if (isAdmin || (!auth.guestMode && !auth.isDemoGuest)) {
-              <button (click)="onLogout()" title="Log out" aria-label="Log out" class="shrink-0 text-ink-faint hover:text-ink transition-colors p-1">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>
-              </button>
-            }
           </div>
+        }
+        <!-- signed in (study team or a participant): log out; guest: sign in (study team only) -->
+        @if (auth.accessToken) {
+          <button (click)="onLogout()" class="w-full h-8 px-2.5 rounded-lg border border-border/70 text-ink-muted hover:text-ink flex items-center gap-2 text-xs transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg> Log out
+          </button>
+        } @else if (auth.guestMode) {
+          <a routerLink="/login" class="w-full h-8 px-2.5 rounded-lg border border-border/70 text-ink-muted hover:text-ink flex items-center gap-2 text-xs transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0 3-3m0 0-3-3m3 3H3" /></svg> Sign in <span class="text-ink-faint">(study team)</span>
+          </a>
         }
         <div class="flex items-center gap-2 px-1">
           <button (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
@@ -77,6 +82,11 @@ import { AccessApiService } from '../../../core/services/access-api.service';
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
           }
         </button>
+        @if (auth.accessToken) {
+          <button (click)="onLogout()" title="Log out" aria-label="Log out" class="w-9 h-9 rounded-lg border border-border/70 text-ink-muted hover:text-ink flex items-center justify-center"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg></button>
+        } @else if (auth.guestMode) {
+          <a routerLink="/login" title="Sign in (study team)" aria-label="Sign in" class="w-9 h-9 rounded-lg border border-border/70 text-ink-muted hover:text-ink flex items-center justify-center"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0 3-3m0 0-3-3m3 3H3" /></svg></a>
+        }
         @if (auth.user$ | async; as user) {
           <a routerLink="/profile" title="Profile" class="w-9 h-9 rounded-full bg-surface-sunk text-ink-muted text-xs font-semibold flex items-center justify-center uppercase">{{ initials(user.name || user.email) }}</a>
         }
@@ -101,11 +111,8 @@ export class NavbarComponent {
   auth = inject(AuthService);
   private router = inject(Router);
   private accessApi = inject(AccessApiService);
-  /** Only study admins sign in/out on the public site; participants switch by entering a new code. */
-  isAdmin = false;
-  constructor() {
-    if (this.auth.accessToken) this.accessApi.me().subscribe({ next: a => this.isAdmin = a.admin, error: () => this.isAdmin = false });
-  }
+  /** Sign-in is for the study team (the backend refuses anyone else on the guest-mode site);
+   * participants come in with their code in Profile. Anyone signed in can log out. */
   langEntries = Object.entries(this.i18n.languages);
   readonly exact = { exact: true };
   readonly inexact = { exact: false };
@@ -123,6 +130,8 @@ export class NavbarComponent {
 
   onLogout(): void {
     this.auth.logout();
-    this.router.navigateByUrl('/welcome');
+    // guest-mode site: back to the shared guest (a full reload resets every page's signed-in state)
+    if (this.auth.guestMode) location.assign('/');
+    else this.router.navigateByUrl('/welcome');
   }
 }

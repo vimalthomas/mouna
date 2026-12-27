@@ -19,6 +19,7 @@ const FINGER_MM = 10, PALM_MM = 90;
 const POSE_DEPTH = 0.22;
 // hand length (wrist -> middle fingertip) as a share of the face mesh's height: about equal in adults
 const HAND_PER_FACE = 1.0;
+const PALM_PER_FACE = 0.53 * HAND_PER_FACE;   // palm (wrist -> middle knuckle) is ~0.53 of the hand's length
 
 let meshAssets: Promise<{ tris: number[][]; conn: Record<string, number[][]> }> | null = null;
 function loadMeshAssets() {
@@ -479,6 +480,10 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     // (wrist -> middle fingertip ~ the face mesh's chin -> forehead). The on-screen palm estimate runs low
     // because palms are rarely seen flat-on: hands came out 10-25% too small next to the face.
     if (this.show === 'all') this.scales = this.scales.map((s0, k) => this.faceHandScale(d!, k) ?? s0);
+    // ...and per frame: every hand's palm (wrist -> middle knuckle, which doesn't change when the hand curls) is
+    // drawn at a real hand's share of the face. One scale for a whole clip left some signs' hands small: a story
+    // joins different signers, and each signer's tracked hand comes out a different size.
+    this.faceH = this.medianFaceHeight(d!);
     this.frame(d);
     this.clockStart = performance.now();
     this.setState('ready');
@@ -658,6 +663,13 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
    * median collapses to a fraction of the truth and the hand is drawn tiny. The true
    * scale is the upper envelope, so take a high percentile of the least-foreshortened
    * frames rather than the median. */
+  private faceH: number | null = null;
+  private medianFaceHeight(d: SkinData): number | null {
+    const fh: number[] = [];
+    for (const f of d.frames) if (f.f) { let lo = Infinity, hi = -Infinity; for (const p of f.f) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); } fh.push(hi - lo); }
+    return fh.length >= 3 ? [...fh].sort((x, y) => x - y)[Math.floor(fh.length / 2)] : null;
+  }
+
   private faceHandScale(d: SkinData, k: number): number | null {
     const fh: number[] = [], hl: number[] = [];
     for (const f of d.frames) {
@@ -746,8 +758,10 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
           for (const p of h) { dx.push(Math.abs(p[0] - box.cx)); dy.push(Math.abs(-p[1] - box.cy)); }
         }
         if (dx.length) {
+          // fit where the hands are 95% of the time, snugly (a long story's rare extremes zoomed everything out,
+          // a looser fit cut ACCIDENT's wide start)
           const q95 = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length * 0.95)];
-          box.size = Math.max(box.size, 2.3 * q95(dx), 2.3 * q95(dy));
+          box.size = Math.max(box.size, 2.0 * q95(dx), 2.0 * q95(dy));
         }
         this.frameBox = box;
         this.resetView();
@@ -839,7 +853,10 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
           const pk = Math.hypot(pose[15][0] - h[0][0], pose[15][1] - h[0][1]) < Math.hypot(pose[16][0] - h[0][0], pose[16][1] - h[0][1]) ? 15 : 16;
           wz = Math.min(Math.max(depth(pose[pk]), -0.3 * sw), 1.6 * sw);  // a hand can't reach further than an arm
         }
-        try { this.updateHand(this.hands[k], h, f.w?.[k] ?? null, this.scales[k], wz); }
+        const w3 = f.w?.[k] ?? null;
+        const palm3 = w3 ? Math.hypot(w3[9][0] - w3[0][0], w3[9][1] - w3[0][1], w3[9][2] - w3[0][2]) : 0;
+        const sc = this.show === 'all' && this.faceH && palm3 > 1e-6 ? (PALM_PER_FACE * this.faceH) / palm3 : this.scales[k];
+        try { this.updateHand(this.hands[k], h, w3, sc, wz); }
         catch { this.hands[k].g.visible = false; }
       }
     } else {

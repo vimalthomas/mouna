@@ -1,0 +1,833 @@
+{
+ "version": "2026-12-27 draft (overview and consent text are placeholders)",
+ "ineligible": [
+  "Thank you for your interest in this study.",
+  "Based on your answers, you are not eligible to take part. You will be signed out now."
+ ],
+ "declined": [
+  "Thank you for your time. You chose not to take part, and you will be signed out now. Nothing from this session will be used."
+ ],
+ "recall_order": [
+  "eat",
+  "dark",
+  "chair",
+  "later",
+  "who",
+  "orange",
+  "go",
+  "book",
+  "black",
+  "cook"
+ ],
+ "steps": [
+  {
+   "id": "overview",
+   "title": "Study overview",
+   "kind": "text",
+   "body": [
+    "PLACEHOLDER: the study overview text goes here, word for word, once the study team provides it."
+   ],
+   "button": "Continue"
+  },
+  {
+   "id": "consent",
+   "title": "Consent",
+   "kind": "consent",
+   "body": [
+    "PLACEHOLDER: the consent text goes here, word for word, once the study team provides it."
+   ],
+   "agree": [
+    {
+     "key": "agree_participate",
+     "text": "I have read this form and I agree to take part in this study."
+    },
+    {
+     "key": "agree_video",
+     "text": "I agree that the session is video recorded (on Zoom)."
+    },
+    {
+     "key": "agree_audio",
+     "text": "I agree that the session is audio recorded (on Zoom)."
+    }
+   ],
+   "decline": "I do not agree"
+  },
+  {
+   "id": "screener",
+   "title": "Eligibility",
+   "kind": "form",
+   "screener": true,
+   "intro": "Two quick questions to check you can take part.",
+   "questions": [
+    {
+     "key": "age_18",
+     "type": "choice",
+     "text": "Are you 18 or older?",
+     "options": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "key": "age_65",
+     "type": "choice",
+     "text": "Are you 65 or younger?",
+     "options": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "eligible_if": {
+    "age_18": "Yes",
+    "age_65": "Yes"
+   }
+  },
+  {
+   "id": "background",
+   "title": "About you",
+   "kind": "form",
+   "questions": [
+    {
+     "key": "age_group",
+     "type": "choice",
+     "text": "What is your age group?",
+     "options": [
+      "18–24",
+      "25–34",
+      "35–44",
+      "45–54",
+      "55–65"
+     ]
+    },
+    {
+     "key": "hearing",
+     "type": "choice",
+     "text": "What is your hearing status?",
+     "options": [
+      "Deaf",
+      "Hard of Hearing",
+      "Hearing",
+      "Prefer not to say"
+     ]
+    },
+    {
+     "key": "learned_formal",
+     "type": "choice",
+     "text": "Did you learn ASL anytime in an online or classroom setup?",
+     "options": [
+      "Yes",
+      "No, I learned ASL another way (for example family, friends, or on my own)",
+      "No, I have not learned ASL at all"
+     ]
+    },
+    {
+     "key": "childhood",
+     "type": "choice",
+     "text": "Did you have exposure to ASL in your early childhood? (at home or elementary school)",
+     "options": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "key": "began",
+     "type": "choice",
+     "text": "When did you begin learning ASL?",
+     "options": [
+      "Childhood (10 or younger)",
+      "Teenage years (11–17)",
+      "Adulthood (18 or older)",
+      "I have not started learning ASL"
+     ]
+    },
+    {
+     "key": "proficiency",
+     "type": "choice",
+     "text": "How would you describe your current ASL proficiency?",
+     "options": [
+      "None",
+      "Beginner",
+      "Lower Intermediate",
+      "Intermediate",
+      "Upper Intermediate",
+      "Advanced"
+     ]
+    },
+    {
+     "key": "conf_deaf_pre",
+     "type": "likert",
+     "text": "I feel confident signing with a Deaf person.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "worry_pre",
+     "type": "likert",
+     "text": "I worry about making mistakes in front of fluent signers.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    }
+   ]
+  },
+  {
+   "id": "baseline",
+   "title": "Starting point",
+   "kind": "signs",
+   "signs_from": "all",
+   "tries": 1,
+   "video": "once",
+   "intro": "Before any learning: watch each sign once, then sign it once. There is no feedback, and it is fine not to know a sign. Just try."
+  },
+  {
+   "id": "dict_signs",
+   "title": "Study 1: Learn signs",
+   "kind": "signs",
+   "signs_from": "dictionary",
+   "tries": 3,
+   "video": "free",
+   "block": "dictionary",
+   "intro": "Learn these signs the way you would from a video dictionary. Watch each sign as often as you like (you can slow it down), then sign it 3 times. There is no feedback."
+  },
+  {
+   "id": "q_dict_signs",
+   "title": "Questions: Study 1",
+   "kind": "form",
+   "block": "dictionary",
+   "intro": "About learning the signs you just practised. 1 = strongly disagree, 7 = strongly agree.",
+   "questions": [
+    {
+     "key": "sg_easy",
+     "type": "likert",
+     "text": "It was easy to learn these signs.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_follow",
+     "type": "likert",
+     "text": "I could easily follow how each sign is made.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_tell",
+     "type": "likert",
+     "text": "I could tell whether I was signing them correctly.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_change",
+     "type": "likert",
+     "text": "I knew what to change on my next try.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_confident",
+     "type": "likert",
+     "text": "I feel confident signing these signs.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_enjoy",
+     "type": "likert",
+     "text": "I enjoyed practising this way.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_effort",
+     "type": "likert",
+     "text": "Practising this way took a lot of effort.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_challenge",
+     "type": "text",
+     "text": "What was your biggest challenge learning these signs?",
+     "required": false
+    },
+    {
+     "key": "sg_knew_right",
+     "type": "text",
+     "text": "How did you decide whether you were signing a sign right?",
+     "required": false
+    },
+    {
+     "key": "sg_follow_how",
+     "type": "text",
+     "text": "What helped you follow the sign, and what made it hard to follow?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "dict_story",
+   "title": "Study 2: Tell a story",
+   "kind": "story",
+   "story_from": "dictionary",
+   "block": "dictionary",
+   "intro": "Sign this short story using the signs you just learned. The signs are listed in ASL order. Sign it whole, as well as you can."
+  },
+  {
+   "id": "q_dict_story",
+   "title": "Questions: Study 2",
+   "kind": "form",
+   "block": "dictionary",
+   "intro": "About signing the story. 1 = strongly disagree, 7 = strongly agree.",
+   "questions": [
+    {
+     "key": "story_easy",
+     "type": "likert",
+     "text": "It was easy to sign the story.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_remember",
+     "type": "likert",
+     "text": "I remembered the signs while signing the story.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_order",
+     "type": "likert",
+     "text": "I knew what order to put the signs in.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_tell",
+     "type": "likert",
+     "text": "I could tell whether I signed the story correctly.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_confident",
+     "type": "likert",
+     "text": "I feel confident signing these sentences.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_challenge",
+     "type": "text",
+     "text": "What was the hardest part of signing the story?",
+     "required": false
+    },
+    {
+     "key": "story_knew_right",
+     "type": "text",
+     "text": "How did you decide whether you signed the story right?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "mouna_signs",
+   "title": "Phase 3: Learn with Mouna",
+   "kind": "app",
+   "app": "learn",
+   "signs_from": "mouna",
+   "tries": 3,
+   "block": "mouna",
+   "intro": "Now learn a new set of signs with Mouna. For each sign: watch, get set, and sign it 3 times. Mouna gives you feedback after every try. The bar at the top shows where you are."
+  },
+  {
+   "id": "q_mouna_signs",
+   "title": "Questions: Phase 3",
+   "kind": "form",
+   "block": "mouna",
+   "intro": "About learning the signs with Mouna. 1 = strongly disagree, 7 = strongly agree.",
+   "questions": [
+    {
+     "key": "sg_easy",
+     "type": "likert",
+     "text": "It was easy to learn these signs.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_follow",
+     "type": "likert",
+     "text": "I could easily follow how each sign is made.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_tell",
+     "type": "likert",
+     "text": "I could tell whether I was signing them correctly.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_change",
+     "type": "likert",
+     "text": "I knew what to change on my next try.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_confident",
+     "type": "likert",
+     "text": "I feel confident signing these signs.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_enjoy",
+     "type": "likert",
+     "text": "I enjoyed practising this way.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_effort",
+     "type": "likert",
+     "text": "Practising this way took a lot of effort.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "fb_understood",
+     "type": "likert",
+     "text": "I understood what the feedback was telling me.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "fb_matched",
+     "type": "likert",
+     "text": "The feedback matched what I actually did.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "fb_trust",
+     "type": "likert",
+     "text": "I trusted the feedback.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "fb_coach",
+     "type": "likert",
+     "text": "It felt like a coach responding to me, not a script.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "fb_adaptive",
+     "type": "likert",
+     "text": "The feedback changed helpfully when I kept missing something.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "fb_repetitive",
+     "type": "likert",
+     "text": "The feedback felt repetitive.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "sg_challenge",
+     "type": "text",
+     "text": "What was your biggest challenge learning these signs?",
+     "required": false
+    },
+    {
+     "key": "sg_knew_right",
+     "type": "text",
+     "text": "How did you decide whether you were signing a sign right?",
+     "required": false
+    },
+    {
+     "key": "sg_follow_how",
+     "type": "text",
+     "text": "What helped you follow the sign, and what made it hard to follow?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "mouna_story",
+   "title": "Phase 4: Mouna story",
+   "kind": "app",
+   "app": "story",
+   "story_from": "mouna",
+   "block": "mouna",
+   "intro": "Watch the avatar sign your story, then sign it yourself, one sign at a time. When you are done, press \"I'm done\" in the bar at the top."
+  },
+  {
+   "id": "q_mouna_story",
+   "title": "Questions: Phase 4",
+   "kind": "form",
+   "block": "mouna",
+   "intro": "About the story with Mouna. 1 = strongly disagree, 7 = strongly agree.",
+   "questions": [
+    {
+     "key": "story_easy",
+     "type": "likert",
+     "text": "It was easy to sign the story.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_remember",
+     "type": "likert",
+     "text": "I remembered the signs while signing the story.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_order",
+     "type": "likert",
+     "text": "I knew what order to put the signs in.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_tell",
+     "type": "likert",
+     "text": "I could tell whether I signed the story correctly.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_confident",
+     "type": "likert",
+     "text": "I feel confident signing these sentences.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_avatar",
+     "type": "likert",
+     "text": "Watching the avatar sign the story helped me.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree"
+    },
+    {
+     "key": "story_challenge",
+     "type": "text",
+     "text": "What was the hardest part of signing the story?",
+     "required": false
+    },
+    {
+     "key": "story_knew_right",
+     "type": "text",
+     "text": "How did you decide whether you signed the story right?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "recall",
+   "title": "What do you remember?",
+   "kind": "recall",
+   "intro": "No videos this time. For each English word, sign it once from memory. Then sign both stories from the English sentences. It is fine if you don't remember."
+  },
+  {
+   "id": "final",
+   "title": "Final questions",
+   "kind": "form",
+   "intro": "Last questions about the whole session.",
+   "questions": [
+    {
+     "key": "sus1",
+     "type": "likert",
+     "text": "I think that I would like to use this system frequently.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus2",
+     "type": "likert",
+     "text": "I found the system unnecessarily complex.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus3",
+     "type": "likert",
+     "text": "I thought the system was easy to use.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus4",
+     "type": "likert",
+     "text": "I think that I would need the support of a technical person to be able to use this system.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus5",
+     "type": "likert",
+     "text": "I found the various functions in this system were well integrated.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus6",
+     "type": "likert",
+     "text": "I thought there was too much inconsistency in this system.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus7",
+     "type": "likert",
+     "text": "I would imagine that most people would learn to use this system very quickly.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus8",
+     "type": "likert",
+     "text": "I found the system very cumbersome to use.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus9",
+     "type": "likert",
+     "text": "I felt very confident using the system.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "sus10",
+     "type": "likert",
+     "text": "I needed to learn a lot of things before I could get going with this system.",
+     "scale": 5,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Using Mouna (1 = strongly disagree, 5 = strongly agree)"
+    },
+    {
+     "key": "el_coachmsg",
+     "type": "likert",
+     "text": "The coach message after each try",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_chips",
+     "type": "likert",
+     "text": "The part checks (handshape / position / palm)",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_details",
+     "type": "likert",
+     "text": "\"Details\" (the full checklist)",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_options",
+     "type": "likert",
+     "text": "The coach's option buttons (try again, watch slowly, ...)",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_replay",
+     "type": "likert",
+     "text": "Replay of my try / \"Show me\" the moment",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_stills",
+     "type": "likert",
+     "text": "Start / middle / end pictures with the hand path",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_getset",
+     "type": "likert",
+     "text": "Get set: the start-position checks",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_speed",
+     "type": "likert",
+     "text": "Slow-motion and step-through of the example",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_hand3d",
+     "type": "likert",
+     "text": "The 3D hand / avatar",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "el_stories",
+     "type": "likert",
+     "text": "Signing the story (Stories)",
+     "scale": 7,
+     "low": "Not useful",
+     "high": "Very useful",
+     "na": true,
+     "group": "How useful was each part of Mouna? (N/A if you didn't use it)"
+    },
+    {
+     "key": "fin_vs_today",
+     "type": "likert",
+     "text": "Compared with how I learn signs today, learning with Mouna was better.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Overall"
+    },
+    {
+     "key": "fin_use_between",
+     "type": "likert",
+     "text": "I would use Mouna to practise between classes.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Overall"
+    },
+    {
+     "key": "conf_deaf_post",
+     "type": "likert",
+     "text": "I feel confident signing with a Deaf person.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Overall"
+    },
+    {
+     "key": "worry_post",
+     "type": "likert",
+     "text": "I worry about making mistakes in front of fluent signers.",
+     "scale": 7,
+     "low": "Strongly disagree",
+     "high": "Strongly agree",
+     "group": "Overall"
+    },
+    {
+     "key": "like",
+     "type": "text",
+     "text": "What did you like most?",
+     "required": false
+    },
+    {
+     "key": "dislike",
+     "type": "text",
+     "text": "What did you dislike or find frustrating?",
+     "required": false
+    },
+    {
+     "key": "change_one",
+     "type": "text",
+     "text": "If you could change one thing, what would it be?",
+     "required": false
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "title": "Thank you",
+   "kind": "end",
+   "body": [
+    "You have finished the study. Thank you for your time!",
+    "Please let the researcher know you are done."
+   ]
+  }
+ ]
+}

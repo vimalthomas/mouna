@@ -146,3 +146,28 @@ class ParticipantCode(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     cancelled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+
+
+class StudySession(Base):
+    """Where a participant is in the in-app study (services/study_session.py): one row each."""
+    __tablename__ = "study_sessions"
+
+    participant_id: Mapped[int] = mapped_column(ForeignKey("participants.id"), primary_key=True)
+    step: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default="active", nullable=False)   # active | ineligible | done
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    step_started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class StudyAnswer(Base):
+    """One answer (or task log) for one study step. value is JSON."""
+    __tablename__ = "study_answers"
+    __table_args__ = (UniqueConstraint("participant_id", "step", "key", name="uq_study_answer"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    participant_id: Mapped[int] = mapped_column(ForeignKey("participants.id"), index=True, nullable=False)
+    step: Mapped[str] = mapped_column(String(32), nullable=False)
+    key: Mapped[str] = mapped_column(String(64), nullable=False)
+    value: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

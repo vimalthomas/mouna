@@ -6,6 +6,7 @@ import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
 import { AccessApiService } from '../../../core/services/access-api.service';
+import { StudyService } from '../../../core/services/study.service';
 
 @Component({
   selector: 'app-navbar',
@@ -19,7 +20,7 @@ import { AccessApiService } from '../../../core/services/access-api.service';
         <span class="absolute top-3 right-4 text-[10px] font-semibold tracking-wide px-1.5 py-0.5 rounded bg-accent text-white">v5</span>
       </a>
       <div class="flex-1 px-3 space-y-0.5">
-        @for (it of navItems; track it.path) {
+        @for (it of items(); track it.path) {
           <a [routerLink]="it.path" routerLinkActive="nav-active" [routerLinkActiveOptions]="it.exact ? exact : inexact"
             class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-ink-muted hover:text-ink hover:bg-surface-sunk transition-colors">
             <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
@@ -95,7 +96,7 @@ import { AccessApiService } from '../../../core/services/access-api.service';
 
     <!-- Mobile bottom tab bar -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 flex bg-surface border-t border-border/70" style="padding-bottom: env(safe-area-inset-bottom)">
-      @for (it of navItems; track it.path) {
+      @for (it of items(); track it.path) {
         <a [routerLink]="it.path" routerLinkActive="text-accent" [routerLinkActiveOptions]="it.exact ? exact : inexact"
           class="flex-1 flex flex-col items-center gap-0.5 py-2 text-ink-muted text-[10px] font-medium">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" [attr.d]="it.icon" /></svg>
@@ -111,6 +112,21 @@ export class NavbarComponent {
   auth = inject(AuthService);
   private router = inject(Router);
   private accessApi = inject(AccessApiService);
+  study = inject(StudyService);
+  private readonly studyItem = { path: '/study', exact: false, label: 'nav.study', icon: 'M9 12h6m-6 4h6M9 8h6M6.75 3.75h10.5A1.5 1.5 0 0 1 18.75 5.25v14.25a1.5 1.5 0 0 1-1.5 1.5H6.75a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z' };
+  /** Participants get Study; in the middle of the study the menu is Study only (no skipping ahead). */
+  items() {
+    const st = this.study.state();
+    if (!st) return this.navItems;
+    return this.study.inProgress() ? [this.studyItem] : [this.studyItem, ...this.navItems];
+  }
+  constructor() {
+    // a participant mid-study who lands on Home goes back to their study
+    if (this.auth.accessToken) this.study.load().subscribe({
+      next: st => { if (st.status === 'active' && location.pathname === '/') this.router.navigateByUrl('/study'); },
+      error: () => this.study.clear(),
+    });
+  }
   /** Sign-in is for the study team (the backend refuses anyone else on the guest-mode site);
    * participants come in with their code in Profile. Anyone signed in can log out. */
   langEntries = Object.entries(this.i18n.languages);
@@ -130,6 +146,7 @@ export class NavbarComponent {
 
   onLogout(): void {
     this.auth.logout();
+    this.study.clear();
     // guest-mode site: back to the shared guest (a full reload resets every page's signed-in state)
     if (this.auth.guestMode) location.assign('/');
     else this.router.navigateByUrl('/welcome');

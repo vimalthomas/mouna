@@ -1048,6 +1048,11 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
 
     this.subs.push(
       this.coachService.keypointStatus$.subscribe(msg => this.updateBboxes(msg)),
+      // the study bar moves to the next sign by changing ?sign= on this same page
+      this.route.queryParamMap.subscribe(q => {
+        const w = q.get('sign');
+        if (w && w !== this.targetSignWord && this.signs.some(s => s.word === w)) { this.targetSignWord = w; this.onTargetChange(); }
+      }),
     );
   }
 

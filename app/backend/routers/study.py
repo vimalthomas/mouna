@@ -16,7 +16,7 @@ from auth.dependencies import get_current_user
 from auth.security import hash_password
 from db.models import Attempt, Participant, ParticipantCode, SignProgress, User
 from db.session import get_db
-from services import access, study
+from services import access, study, study_session
 
 router = APIRouter(prefix="/study", tags=["study"])
 
@@ -42,7 +42,8 @@ def _row(db: Session, p: Participant) -> dict:
     return {"id": p.id, "label": p.label, "ai_enabled": p.ai_enabled, "active": p.active,
             "created_at": p.created_at, "last_login_at": p.last_login_at, "attempts": attempts, "signs_learned": learned,
             "code": {"code": code.code, "expires_at": code.expires_at} if code else None,
-            "study": {b: {"set": a["set"], "title": a["title"]} for b, a in (study.assignment(p.label) or {}).items() if b in ("dictionary", "mouna")}}
+            "study": {b: {"set": a["set"], "title": a["title"]} for b, a in (study.assignment(p.label) or {}).items() if b in ("dictionary", "mouna")},
+            "session": study_session.summary(db, p.id)}
 
 
 def _num(label: str) -> int:
@@ -119,3 +120,72 @@ def update(pid: int, body: UpdateIn, _: User = Depends(_admin), db: Session = De
             db.query(ParticipantCode).filter(ParticipantCode.participant_id == pid, ParticipantCode.used_at.is_(None)).update({"cancelled": True})
     db.commit()
     return _row(db, p)
+
+
+# ---- the in-app study session ----
+
+def _me_participant(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> Participant:
+    p = access.participant_for(db, user)
+    if p is None:
+        raise HTTPException(403, "The study is for participants signed in with their code.")
+    return p
+
+
+@router.get("/me")
+def my_session(p: Participant = Depends(_me_participant), db: Session = Depends(get_db)) -> dict:
+    return study_session.state(db, p)
+
+
+class StepIn(BaseModel):
+    step: str
+    answers: dict = Field(default_factory=dict)
+
+
+@router.post("/me/step")
+def submit_step(body: StepIn, p: Participant = Depends(_me_participant), db: Session = Depends(get_db)) -> dict:
+    try:
+        return study_session.submit(db, p, body.step, body.answers)
+    except study_session.StepError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.get("/protocol")
+def protocol_steps(_: User = Depends(_admin)) -> list[dict]:
+    return [{"id": s["id"], "title": s["title"]} for s in study_session.protocol()["steps"]]
+
+
+@router.get("/participants/{pid}/answers")
+def participant_answers(pid: int, _: User = Depends(_admin), db: Session = Depends(get_db)) -> dict:
+    p = db.get(Participant, pid)
+    if p is None:
+        raise HTTPException(404, "No such participant.")
+    return {"label": p.label, "session": study_session.summary(db, pid), "answers": study_session.answers(db, pid)}
+
+
+class MoveIn(BaseModel):
+    step: str
+
+
+@router.post("/participants/{pid}/step")
+def move_step(pid: int, body: MoveIn, _: User = Depends(_admin), db: Session = Depends(get_db)) -> dict:
+    p = db.get(Participant, pid)
+    if p is None:
+        raise HTTPException(404, "No such participant.")
+    try:
+        study_session.move(db, p, body.step)
+    except study_session.StepError as e:
+        raise HTTPException(400, str(e))
+    return _row(db, p)
+
+
+@router.get("/answers.csv")
+def answers_csv(_: User = Depends(_admin), db: Session = Depends(get_db)):
+    import csv
+    import io
+    from fastapi.responses import Response
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["participant", "step", "key", "value", "saved_at"])
+    w.writerows(study_session.export_rows(db))
+    return Response(buf.getvalue(), media_type="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=mouna_study_answers.csv"})

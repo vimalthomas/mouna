@@ -39,7 +39,7 @@ export class EnterComponent {
   go(): void {
     this.busy = true; this.error = '';
     this.auth.participantLogin(this.code.trim()).subscribe({
-      next: () => { try { localStorage.setItem('mouna_seen_welcome', '1'); } catch { /* private mode */ } this.router.navigateByUrl('/'); },
+      next: () => { try { localStorage.setItem('mouna_seen_welcome', '1'); } catch { /* private mode */ } this.router.navigateByUrl('/study'); },
       error: e => { this.busy = false; this.error = e?.error?.detail || 'That code didn’t work.'; },
     });
   }

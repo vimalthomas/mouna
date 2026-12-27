@@ -32,6 +32,12 @@ export const routes: Routes = [
       import('./pages/study/study-figure.component').then(m => m.StudyFigureComponent),
   },
   {
+    path: 'study',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/study/study.component').then(m => m.StudyComponent),
+  },
+  {
     path: 'welcome',
     loadComponent: () =>
       import('./pages/welcome/welcome.component').then(m => m.WelcomeComponent),

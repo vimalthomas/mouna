@@ -12,6 +12,7 @@ export interface StudyParticipant {
   id: number; label: string; ai_enabled: boolean; active: boolean; created_at: string; last_login_at: string | null;
   attempts: number; signs_learned: number; code: { code: string; expires_at: string } | null;
   study?: { dictionary?: StudyBlock; mouna?: StudyBlock };
+  session?: { step: string; title: string; status: string; n: number; of: number } | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -23,5 +24,8 @@ export class AccessApiService {
   participants(): Observable<StudyParticipant[]> { return this.http.get<StudyParticipant[]>(`${this.base}/study/participants`); }
   addParticipants(count: number): Observable<StudyParticipant[]> { return this.http.post<StudyParticipant[]>(`${this.base}/study/participants`, { count }); }
   newCode(id: number, validHours: number): Observable<StudyParticipant> { return this.http.post<StudyParticipant>(`${this.base}/study/participants/${id}/code`, { valid_hours: validHours }); }
+  studySteps(): Observable<{ id: string; title: string }[]> { return this.http.get<{ id: string; title: string }[]>(`${this.base}/study/protocol`); }
+  moveStep(id: number, step: string): Observable<StudyParticipant> { return this.http.post<StudyParticipant>(`${this.base}/study/participants/${id}/step`, { step }); }
+  answersCsv(): Observable<Blob> { return this.http.get(`${this.base}/study/answers.csv`, { responseType: 'blob' }); }
   update(id: number, patch: { ai_enabled?: boolean; active?: boolean }): Observable<StudyParticipant> { return this.http.patch<StudyParticipant>(`${this.base}/study/participants/${id}`, patch); }
 }

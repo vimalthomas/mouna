@@ -32,6 +32,7 @@ import { AccessApiService, AccessMe, StudyParticipant } from '../../core/service
             <select [(ngModel)]="hours" class="block mt-1 h-10 rounded-lg border border-border/70 bg-surface px-3 text-ink">
               <option [ngValue]="2">2 hours</option><option [ngValue]="24">1 day</option><option [ngValue]="72">3 days</option><option [ngValue]="168">1 week</option>
             </select></label>
+          <button (click)="download()" class="h-10 px-4 rounded-xl border border-border/70 text-sm text-ink hover:bg-surface-sunk">Download study answers (CSV)</button>
         </div>
         @if (error) { <p class="mt-3 text-sm text-red-600">{{ error }}</p> }
 
@@ -51,6 +52,15 @@ import { AccessApiService, AccessMe, StudyParticipant } from '../../core/service
                   <span class="text-sm text-ink-faint">No unused code</span>
                 }
               </div>
+              <span class="text-xs w-full sm:w-auto order-last sm:order-none" [class]="p.session?.status === 'active' ? 'text-accent' : 'text-ink-muted'">
+                Study: {{ p.session ? (p.session.status === 'active' ? 'step ' + p.session.n + ' of ' + p.session.of + ', ' + p.session.title : p.session.status) : 'not started' }}
+                @if (steps.length) {
+                  <select (change)="move(p, $any($event.target).value); $any($event.target).value = ''" class="ml-2 h-7 rounded border border-border/70 bg-surface text-[11px] text-ink-muted">
+                    <option value="">Move to step…</option>
+                    @for (s of steps; track s.id) { <option [value]="s.id">{{ s.title }}</option> }
+                  </select>
+                }
+              </span>
               <button (click)="code(p)" [disabled]="!p.active" class="h-8 px-3 rounded-lg border border-border/70 text-xs text-ink hover:bg-surface-sunk disabled:opacity-40">New code</button>
               <span class="flex-1"></span>
               <span class="text-xs text-ink-muted">{{ p.signs_learned }} learned · {{ p.attempts }} tries · {{ p.last_login_at ? 'last in ' + when(p.last_login_at) : 'not signed in yet' }}</span>
@@ -76,10 +86,11 @@ export class ParticipantsComponent implements OnInit {
   private api = inject(AccessApiService);
   me: AccessMe | null = null;
   people: StudyParticipant[] = [];
+  steps: { id: string; title: string }[] = [];
   count = 5; hours = 24; busy = false; error = ''; copied = '';
 
   ngOnInit(): void {
-    this.api.me().subscribe({ next: m => { this.me = m; if (m.admin) this.load(); }, error: () => this.error = 'Couldn’t reach the server.' });
+    this.api.me().subscribe({ next: m => { this.me = m; if (m.admin) { this.load(); this.api.studySteps().subscribe({ next: s => this.steps = s }); } }, error: () => this.error = 'Couldn’t reach the server.' });
   }
   load(): void { this.api.participants().subscribe({ next: p => this.people = p }); }
   get nextLabels(): string {
@@ -97,6 +108,14 @@ export class ParticipantsComponent implements OnInit {
   set(p: StudyParticipant, patch: { ai_enabled?: boolean; active?: boolean }): void {
     if (patch.active === false && !confirm(`Deactivate ${p.label}? They'll be signed out and their codes stop working. Their data stays.`)) { this.load(); return; }
     this.api.update(p.id, patch).subscribe({ next: r => this.people = this.people.map(x => x.id === r.id ? r : x) });
+  }
+  move(p: StudyParticipant, step: string): void {
+    if (!step || !confirm(`Move ${p.label} to "${this.steps.find(s => s.id === step)?.title}"? Their answers so far are kept.`)) return;
+    this.api.moveStep(p.id, step).subscribe({ next: r => this.people = this.people.map(x => x.id === r.id ? r : x), error: e => this.error = e?.error?.detail || 'Couldn’t move.' });
+  }
+  download(): void {
+    this.api.answersCsv().subscribe({ next: b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mouna_study_answers.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
+      error: () => this.error = 'Couldn’t download the answers.' });
   }
   copy(c: string): void { navigator.clipboard?.writeText(c); this.copied = c; setTimeout(() => this.copied = '', 1500); }
   when(iso: string): string { const d = new Date(iso); return d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }

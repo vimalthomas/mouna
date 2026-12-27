@@ -128,7 +128,7 @@ export class ProfileComponent implements OnDestroy {
   enterCode(): void {
     this.codeBusy = true; this.codeError = '';
     this.auth.participantLogin(this.codeInput.trim()).subscribe({
-      next: () => { try { localStorage.setItem('mouna_seen_welcome', '1'); } catch { /* private mode */ } location.assign('/'); },
+      next: () => { try { localStorage.setItem('mouna_seen_welcome', '1'); } catch { /* private mode */ } location.assign('/study'); },
       error: e => { this.codeBusy = false; this.codeError = e?.error?.detail || 'That code didn’t work.'; },
     });
   }

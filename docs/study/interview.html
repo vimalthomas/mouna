@@ -74,14 +74,14 @@
 </div>
 
 <script>
-// ---------- fixed study materials (data/references/study_sets.json, 2026-12-26) ----------
+// ---------- fixed study materials (data/references/study_sets.json, v2 2026-12-27) ----------
 const SETS = {
-  A: { title: 'Eating His Hot Food', signs: ['HIS','EAT','HOT','CAN','WHO'],
-       sentences: [['His food is hot.','HIS EAT HOT'], ['Who can eat?','CAN EAT WHO']] },
-  B: { title: 'A Surprising Birthday Drink', signs: ['BIRTHDAY','DRINK','BLACK','HELP','ME'],
-       sentences: [['The birthday drink is black.','BIRTHDAY DRINK BLACK'], ['Help me!','HELP ME']] },
+  A: { title: 'Black Chair at Home', signs: ['CHAIR','BLACK','GO','EAT','WHO'],
+       sentences: [['The chair is black.','CHAIR BLACK'], ['Who goes to eat?','GO EAT WHO']] },
+  B: { title: 'The Dark Orange Book', signs: ['BOOK','ORANGE','DARK','LATER','COOK'],
+       sentences: [['The orange book is dark.','BOOK ORANGE DARK'], ['Cook later.','LATER COOK']] },
 };
-const RECALL_ORDER = ['DRINK','WHO','HELP','HIS','BLACK','CAN','BIRTHDAY','HOT','ME','EAT'];
+const RECALL_ORDER = ['EAT','DARK','CHAIR','LATER','WHO','ORANGE','GO','BOOK','BLACK','COOK'];
 const assignment = pid => { const n = +(String(pid).match(/(\d+)$/) || [])[1]; if (!n) return null; return n % 2 ? { dict: 'A', mouna: 'B' } : { dict: 'B', mouna: 'A' }; };
 
 // ---------- questionnaire items ----------

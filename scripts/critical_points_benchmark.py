@@ -115,7 +115,9 @@ def main() -> None:
             # ...and the sign's OWN example video must pass it too: otherwise a learner who copies the
             # example exactly would be told they're wrong (HELP thumbs-up, SCHOOL contact on our examples)
             p["reliable"] = bool(fp is not None and len(st["pass"]) >= 5 and fp >= 0.85 and (ca is None or ca >= 0.5)
-                                 and (ca is not None or (fo is not None and fo >= 0.3)) and p.get("example_met") is not False)
+                                 and (ca is not None or (fo is not None and fo >= 0.3)) and p.get("example_met") is not False
+                                 # ...and it must pass on its own example streamed LIVE at 10 fps (critical_points_live_check.py)
+                                 and p.get("live_example_met") is not False)
             summary.setdefault(p["kind"], []).append({"sign": s, "id": p["id"], "fluent_pass": p["fluent_pass"], "catches": p["catches"],
                                                        "fires_on_others": p["fires_on_others"], "reliable": p["reliable"], "n": len(st["pass"])})
     cp.SPEC_PATH.write_text(json.dumps(spec, indent=1))

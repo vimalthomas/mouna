@@ -69,7 +69,7 @@
    "fluent_pass": 0.9,
    "catches": 0.729,
    "fires_on_others": 0.463,
-   "reliable": true,
+   "reliable": false,
    "n": 10
   },
   {

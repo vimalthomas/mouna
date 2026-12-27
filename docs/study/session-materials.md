@@ -1,33 +1,37 @@
-# Mouna evaluation study: session materials (v1, fixed 2026-12-26)
+# Mouna evaluation study: session materials (v2, fixed 2026-12-27)
 
 Same materials for every participant. Source of truth: `data/references/study_sets.json`
 (the app reads it; changing it changes every participant's session).
 
 ## The two sign sets
 
-| | Set A: "Eating His Hot Food" | Set B: "A Surprising Birthday Drink" |
+| | Set A: "Black Chair at Home" | Set B: "The Dark Orange Book" |
 |---|---|---|
-| Signs, in order | HIS, EAT, HOT, CAN, WHO | BIRTHDAY, DRINK, BLACK, HELP, ME |
-| Sentence 1 | "His food is hot." = HIS EAT HOT | "The birthday drink is black." = BIRTHDAY DRINK BLACK |
-| Sentence 2 | "Who can eat?" = CAN EAT WHO | "Help me!" = HELP ME |
-| Pronouns | 1 (HIS) | 1 (ME) |
-| Two-handed signs | 1 | 1 |
-| ASL-LEX frequency (mean) | 6.2 | 6.1 |
-| Iconicity (mean) | 3.2 | 3.6 |
-| Parts the app checks (per sign) | 2.0 | 2.0 |
+| Signs, in story order | CHAIR, BLACK, GO, EAT, WHO | BOOK, ORANGE, DARK, LATER, COOK |
+| Sentence 1 | "The chair is black." = CHAIR BLACK | "The orange book is dark." = BOOK ORANGE DARK |
+| Sentence 2 | "Who goes to eat?" = GO EAT WHO | "Cook later." = LATER COOK |
+| Two-handed signs | 2 (CHAIR, GO) | 3 (BOOK, DARK, COOK) |
+| ASL-LEX frequency (mean, 1-7) | 6.1 | 5.7 |
+| Iconicity (mean, 1-7) | 3.6 | 3.5 |
+| Signs with a proven key detail (show and tell) | 5 of 5 | 3 of 5 (LATER and COOK have none; COOK's 'both hands' fails on live tracking) |
 
-One pronoun in each set, so both sets have one sign the app grades as an "estimate"
-(pronouns aren't in the recognition model's training). All 10 signs grade "good" on their
-own example video through the live coaching connection, with no false part flags (checked 2026-12-26).
-Backup pair (no pronouns): "Time to Help Africa" / "The Bird Eats All".
-To do before the pilot: a fluent signer confirms both stories' ASL order (incl. EAT for "food").
+Why these signs (v2): the app's feedback is strongest on them. Every sign is graded right for
+90-100% of held-out fluent signers and accepts 0-1% of wrong signs, and almost every one has a
+validated key detail the coach can say and show (BLACK at the forehead, EAT at the mouth, WHO at
+the lips, CHAIR's hands meeting, DARK/GO/BOOK with both hands, ORANGE at the mouth).
+WHO also carries the question face (furrowed brows), shown as "worth a look".
+v1 (Eating His Hot Food / A Surprising Birthday Drink) was replaced: its pronouns can't be
+validated, CAN graded correct signing right only 60% of the time, and only 2 of 5 signs per set
+had a proven key detail.
+To do before the pilot: a fluent signer confirms both stories' ASL order.
+Backup pair: "The Man Finishes Work" / "Year End Celebration".
 
 ## Who gets which set (automatic from the participant number)
 
 | Participant | Dictionary block ("today's way") | Mouna block |
 |---|---|---|
-| Odd: P1, P3, P5, ... | Set A (His Hot Food) | Set B (Birthday Drink) |
-| Even: P2, P4, P6, ... | Set B (Birthday Drink) | Set A (His Hot Food) |
+| Odd: P1, P3, P5, ... | Set A (Black Chair) | Set B (Dark Orange Book) |
+| Even: P2, P4, P6, ... | Set B (Dark Orange Book) | Set A (Black Chair) |
 
 The Study participants page shows each participant's assignment. In the Mouna block, the
 participant's Stories page opens their assigned story directly.
@@ -51,16 +55,16 @@ Dictionary block always first (so Mouna's feedback can't carry over into it).
 ## Cards to print
 
 **Block 1 story card, Set A**
-> His food is hot. Who can eat?
-> HIS EAT HOT / CAN EAT WHO
+> The chair is black. Who goes to eat?
+> CHAIR BLACK / GO EAT WHO
 
 **Block 1 story card, Set B**
-> The birthday drink is black. Help me!
-> BIRTHDAY DRINK BLACK / HELP ME
+> The orange book is dark. Cook later.
+> BOOK ORANGE DARK / LATER COOK
 
 **Recall test, single signs (shuffled; English only)**
-> drink · who · help · his · black · can · birthday · hot · me · eat
+> eat · dark · chair · later · who · orange · go · book · black · cook
 
 **Recall test, stories (English only)**
-> 1. His food is hot. Who can eat?
-> 2. The birthday drink is black. Help me!
+> 1. The chair is black. Who goes to eat?
+> 2. The orange book is dark. Cook later.

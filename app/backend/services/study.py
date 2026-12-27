@@ -2,10 +2,11 @@
 and which set a participant learns with the Dictionary ("today's way") and which
 with Mouna -- decided by the participant's number so every session is the same.
 
-data/references/study_sets.json (chosen 2026-12-26 from the story bank, matched on
-one/two hands, ASL-LEX frequency and iconicity, and parts the app checks):
-  A "Eating His Hot Food":        HIS EAT HOT CAN WHO
-  B "A Surprising Birthday Drink": BIRTHDAY DRINK BLACK HELP ME
+data/references/study_sets.json (v2, 2026-12-27: signs where the app's feedback is strongest -- judged
+reliably on held-out signers, a proven key detail for show-and-tell, clean 3D tracking; matched on
+two-handedness, ASL-LEX frequency and iconicity):
+  A "Black Chair at Home":   CHAIR BLACK GO EAT WHO        ("The chair is black. Who goes to eat?")
+  B "The Dark Orange Book":  BOOK ORANGE DARK LATER COOK   ("The orange book is dark. Cook later.")
   odd  P1, P3, ...: Dictionary A, Mouna B
   even P2, P4, ...: Dictionary B, Mouna A
 """

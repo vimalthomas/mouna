@@ -21,7 +21,8 @@
     "fires_on_others": 0.463,
     "n_fluent": 0,
     "n_catch": 95,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "fists",
@@ -44,7 +45,8 @@
     "fires_on_others": 0.559,
     "n_fluent": 0,
     "n_catch": 157,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -66,7 +68,8 @@
     "fires_on_others": 0.688,
     "n_fluent": 0,
     "n_catch": 124,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -99,7 +102,8 @@
     "fires_on_others": 0.5,
     "n_fluent": 0,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -121,7 +125,8 @@
     "fires_on_others": 0.562,
     "n_fluent": 0,
     "n_catch": 125,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -150,7 +155,8 @@
     "fires_on_others": 0.506,
     "n_fluent": 0,
     "n_catch": 136,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -170,7 +176,8 @@
     "fires_on_others": 0.716,
     "n_fluent": 0,
     "n_catch": 78,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -198,7 +205,8 @@
     "fires_on_others": 0.478,
     "n_fluent": 0,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -218,7 +226,8 @@
     "fires_on_others": 0.792,
     "n_fluent": 0,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -252,7 +261,8 @@
     "fires_on_others": 0.418,
     "n_fluent": 0,
     "n_catch": 147,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -272,7 +282,8 @@
     "fires_on_others": 0.729,
     "n_fluent": 0,
     "n_catch": 79,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -301,7 +312,8 @@
     "fires_on_others": 0.32,
     "n_fluent": 0,
     "n_catch": 145,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -330,7 +342,8 @@
     "fires_on_others": 0.776,
     "n_fluent": 10,
     "n_catch": 152,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "near",
@@ -353,7 +366,8 @@
     "fires_on_others": 0.753,
     "n_fluent": 10,
     "n_catch": 166,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "across",
@@ -376,7 +390,8 @@
     "fires_on_others": 0.54,
     "n_fluent": 10,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -404,7 +419,8 @@
     "fires_on_others": 0.472,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -424,7 +440,8 @@
     "fires_on_others": 0.743,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "contact",
@@ -446,7 +463,8 @@
     "fires_on_others": 0.724,
     "n_fluent": 10,
     "n_catch": 121,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": null
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -474,7 +492,8 @@
     "fires_on_others": 0.48,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "fists",
@@ -497,7 +516,8 @@
     "fires_on_others": 0.537,
     "n_fluent": 10,
     "n_catch": 158,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "down",
@@ -520,7 +540,8 @@
     "fires_on_others": 0.611,
     "n_fluent": 10,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -548,7 +569,8 @@
     "fires_on_others": 0.469,
     "n_fluent": 10,
     "n_catch": 95,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -570,7 +592,8 @@
     "fires_on_others": 0.64,
     "n_fluent": 10,
     "n_catch": 125,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -590,7 +613,8 @@
     "fires_on_others": 0.766,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -618,7 +642,8 @@
     "fires_on_others": 0.494,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "near",
@@ -641,7 +666,8 @@
     "fires_on_others": 0.301,
     "n_fluent": 10,
     "n_catch": 164,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -661,7 +687,8 @@
     "fires_on_others": 0.823,
     "n_fluent": 10,
     "n_catch": 79,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -690,7 +717,8 @@
     "fires_on_others": 0.352,
     "n_fluent": 10,
     "n_catch": 148,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -710,7 +738,8 @@
     "fires_on_others": 0.744,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -738,7 +767,8 @@
     "fires_on_others": 0.463,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "contact",
@@ -760,7 +790,8 @@
     "fires_on_others": 0.629,
     "n_fluent": 10,
     "n_catch": 125,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -788,7 +819,8 @@
     "fires_on_others": 0.483,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "cross",
@@ -810,7 +842,8 @@
     "fires_on_others": 0.845,
     "n_fluent": 10,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "near_face",
@@ -833,7 +866,8 @@
     "fires_on_others": 0.125,
     "n_fluent": 10,
     "n_catch": 134,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -867,7 +901,8 @@
     "fires_on_others": 0.537,
     "n_fluent": 10,
     "n_catch": 145,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -893,7 +928,8 @@
     "fires_on_others": 0.753,
     "n_fluent": 10,
     "n_catch": 79,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "near",
@@ -916,7 +952,8 @@
     "fires_on_others": 0.509,
     "n_fluent": 10,
     "n_catch": 147,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -944,7 +981,8 @@
     "fires_on_others": 0.486,
     "n_fluent": 10,
     "n_catch": 95,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -972,7 +1010,8 @@
     "fires_on_others": 0.474,
     "n_fluent": 10,
     "n_catch": 95,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1003,7 +1042,8 @@
     "fires_on_others": 0.727,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1031,7 +1071,8 @@
     "fires_on_others": 0.438,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "thumb_up",
@@ -1054,7 +1095,8 @@
     "fires_on_others": 0.841,
     "n_fluent": 10,
     "n_catch": 172,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "flat_base",
@@ -1078,7 +1120,8 @@
     "fires_on_others": 0.699,
     "n_fluent": 10,
     "n_catch": 136,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -1100,7 +1143,8 @@
     "fires_on_others": 0.602,
     "n_fluent": 10,
     "n_catch": 126,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "up",
@@ -1123,7 +1167,8 @@
     "fires_on_others": 0.807,
     "n_fluent": 10,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1152,7 +1197,8 @@
     "fires_on_others": null,
     "n_fluent": 0,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1181,7 +1227,8 @@
     "fires_on_others": 0.267,
     "n_fluent": 10,
     "n_catch": 146,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1215,7 +1262,8 @@
     "fires_on_others": 0.84,
     "n_fluent": 10,
     "n_catch": 167,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1243,7 +1291,8 @@
     "fires_on_others": 0.494,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -1263,7 +1312,8 @@
     "fires_on_others": 0.71,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1292,7 +1342,8 @@
     "fires_on_others": null,
     "n_fluent": 0,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "near",
@@ -1315,7 +1366,8 @@
     "fires_on_others": null,
     "n_fluent": 0,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1341,7 +1393,8 @@
     "fires_on_others": 0.777,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "near",
@@ -1364,7 +1417,8 @@
     "fires_on_others": 0.318,
     "n_fluent": 10,
     "n_catch": 148,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1393,7 +1447,8 @@
     "fires_on_others": null,
     "n_fluent": 0,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1419,7 +1474,8 @@
     "fires_on_others": 0.77,
     "n_fluent": 10,
     "n_catch": 78,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1445,7 +1501,8 @@
     "fires_on_others": 0.716,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1473,7 +1530,8 @@
     "fires_on_others": 0.443,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1502,7 +1560,8 @@
     "fires_on_others": 0.448,
     "n_fluent": 10,
     "n_catch": 147,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -1522,7 +1581,8 @@
     "fires_on_others": 0.724,
     "n_fluent": 10,
     "n_catch": 79,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1551,7 +1611,8 @@
     "fires_on_others": null,
     "n_fluent": 0,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1579,7 +1640,8 @@
     "fires_on_others": 0.474,
     "n_fluent": 10,
     "n_catch": 95,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -1601,7 +1663,8 @@
     "fires_on_others": 0.623,
     "n_fluent": 10,
     "n_catch": 125,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -1621,7 +1684,8 @@
     "fires_on_others": 0.718,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1649,7 +1713,8 @@
     "fires_on_others": 0.489,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "repeat",
@@ -1669,7 +1734,8 @@
     "fires_on_others": 0.739,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -1691,7 +1757,8 @@
     "fires_on_others": 0.688,
     "n_fluent": 10,
     "n_catch": 126,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1720,7 +1787,8 @@
     "fires_on_others": 0.253,
     "n_fluent": 10,
     "n_catch": 147,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1751,7 +1819,8 @@
     "fires_on_others": 0.744,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1779,7 +1848,8 @@
     "fires_on_others": 0.432,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -1799,7 +1869,8 @@
     "fires_on_others": 0.739,
     "n_fluent": 10,
     "n_catch": 80,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1830,7 +1901,8 @@
     "fires_on_others": 0.766,
     "n_fluent": 10,
     "n_catch": 79,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "brows",
@@ -1853,7 +1925,8 @@
     "fires_on_others": null,
     "n_fluent": 0,
     "n_catch": 0,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "near_lips",
@@ -1876,7 +1949,8 @@
     "fires_on_others": 0.455,
     "n_fluent": 10,
     "n_catch": 148,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1904,7 +1978,8 @@
     "fires_on_others": 0.474,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    },
    {
     "id": "repeat",
@@ -1924,7 +1999,8 @@
     "fires_on_others": 0.713,
     "n_fluent": 10,
     "n_catch": 78,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "fists",
@@ -1947,7 +2023,8 @@
     "fires_on_others": 0.554,
     "n_fluent": 10,
     "n_catch": 157,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -1969,7 +2046,8 @@
     "fires_on_others": 0.64,
     "n_fluent": 10,
     "n_catch": 126,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0 + hand-written",
@@ -1997,7 +2075,8 @@
     "fires_on_others": 0.455,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    },
    {
     "id": "contact",
@@ -2019,7 +2098,8 @@
     "fires_on_others": 0.597,
     "n_fluent": 10,
     "n_catch": 126,
-    "reliable": true
+    "reliable": true,
+    "live_example_met": true
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -2045,7 +2125,8 @@
     "fires_on_others": 0.731,
     "n_fluent": 10,
     "n_catch": 79,
-    "reliable": false
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",

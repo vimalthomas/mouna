@@ -1,101 +1,101 @@
 {
-  "name": "Mouna evaluation study, v1 (fixed 2026-12-26; option 2: one pronoun per set)",
-  "tries_per_sign": 3,
-  "sets": {
-    "A": {
-      "story_key": "7d241978051c8ac8",
-      "title": "Eating His Hot Food",
-      "signs": [
-        "his",
-        "eat",
-        "hot",
-        "can",
-        "who"
-      ],
-      "sentences": [
-        {
-          "english": "His food is hot.",
-          "gloss": [
-            "HIS",
-            "EAT",
-            "HOT"
-          ]
-        },
-        {
-          "english": "Who can eat?",
-          "gloss": [
-            "CAN",
-            "EAT",
-            "WHO"
-          ]
-        }
-      ],
-      "structure": [
-        "Topic-comment structure places the subject 'HIS EAT' first, followed by the description 'HOT', omitting the linking verb 'is'.",
-        "In ASL questions, the question sign WHO moves to the end of the sentence."
-      ]
-    },
-    "B": {
-      "story_key": "312b1ff8d759beb7",
-      "title": "A Surprising Birthday Drink",
-      "signs": [
-        "birthday",
-        "drink",
-        "black",
-        "help",
-        "me"
-      ],
-      "sentences": [
-        {
-          "english": "The birthday drink is black.",
-          "gloss": [
-            "BIRTHDAY",
-            "DRINK",
-            "BLACK"
-          ]
-        },
-        {
-          "english": "Help me!",
-          "gloss": [
-            "HELP",
-            "ME"
-          ]
-        }
-      ],
-      "structure": [
-        "ASL puts the topic 'BIRTHDAY DRINK' first and the adjective 'BLACK' at the end, omitting the English linking verb 'is'.",
-        "The simple imperative command places the action sign 'HELP' directly before the receiver 'ME'."
-      ]
-    }
+ "name": "Mouna evaluation study, v2 (2026-12-27): signs chosen for the app's strongest feedback (judged reliably, proven key points, clean tracking)",
+ "tries_per_sign": 3,
+ "assignment": {
+  "odd": {
+   "dictionary": "A",
+   "mouna": "B"
   },
-  "assignment": {
-    "odd": {
-      "dictionary": "A",
-      "mouna": "B"
+  "even": {
+   "dictionary": "B",
+   "mouna": "A"
+  }
+ },
+ "sets": {
+  "A": {
+   "story_key": "9f6795fcbf37ea7c",
+   "title": "Black Chair at Home",
+   "signs": [
+    "chair",
+    "black",
+    "go",
+    "eat",
+    "who"
+   ],
+   "sentences": [
+    {
+     "english": "The chair is black.",
+     "gloss": [
+      "CHAIR",
+      "BLACK"
+     ]
     },
-    "even": {
-      "dictionary": "B",
-      "mouna": "A"
+    {
+     "english": "Who goes to eat?",
+     "gloss": [
+      "GO",
+      "EAT",
+      "WHO"
+     ]
     }
+   ],
+   "structure": [
+    "The noun CHAIR comes first, followed by the description BLACK, with no linking verb.",
+    "The question sign WHO goes at the end of the sentence."
+   ]
   },
-  "matching": {
-    "A": {
-      "pronouns": 1,
-      "two_handed": 1,
-      "asl_lex_frequency": 6.2,
-      "iconicity": 3.2,
-      "parts_checked_per_sign": 2.0
+  "B": {
+   "story_key": "b4e388a43e3c11ac",
+   "title": "The Dark Orange Book",
+   "signs": [
+    "book",
+    "orange",
+    "dark",
+    "later",
+    "cook"
+   ],
+   "sentences": [
+    {
+     "english": "The orange book is dark.",
+     "gloss": [
+      "BOOK",
+      "ORANGE",
+      "DARK"
+     ]
     },
-    "B": {
-      "pronouns": 1,
-      "two_handed": 1,
-      "asl_lex_frequency": 6.1,
-      "iconicity": 3.6,
-      "parts_checked_per_sign": 2.0
+    {
+     "english": "Cook later.",
+     "gloss": [
+      "LATER",
+      "COOK"
+     ]
     }
+   ],
+   "structure": [
+    "The topic 'BOOK' comes first, followed by its descriptions, omitting the English verb 'is'.",
+    "The time indicator 'LATER' is placed before the action 'COOK'."
+   ]
+  }
+ },
+ "matching": {
+  "A": {
+   "pronouns": 0,
+   "two_handed": 2,
+   "asl_lex_frequency": 6.1,
+   "iconicity": 3.6,
+   "proven_key_points": 5
   },
-  "backup_pair": [
-    "Time to Help Africa",
-    "The Bird Eats All"
-  ]
+  "B": {
+   "pronouns": 0,
+   "two_handed": 3,
+   "asl_lex_frequency": 5.7,
+   "iconicity": 3.5,
+   "proven_key_points": 3
+  }
+ },
+ "backup_pair": [
+  "The Man Finishes Work",
+  "Year End Celebration"
+ ],
+ "previous": "v1: Eating His Hot Food / A Surprising Birthday Drink (pronouns, CAN graded correct only 60%, 2/5 proven key points per set)"
 }

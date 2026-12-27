@@ -1,0 +1,213 @@
+{
+ "settings": {
+  "margin": 2.0,
+  "k": 1,
+  "min_out": 0.85
+ },
+ "test": {
+  "false_alarm": 0.075,
+  "catches": 0.172,
+  "catches_minimal_pairs": 0.177,
+  "explains": 0.987,
+  "explains_minimal_pairs": 0.951,
+  "right_reason_minimal_pairs": 0.125,
+  "n_correct": 160,
+  "n_wrong": 3518,
+  "n_minimal": 311,
+  "n_explained": 471
+ },
+ "signs": {
+  "accident": {
+   "features": [],
+   "clips": 43
+  },
+  "africa": {
+   "features": [],
+   "clips": 57
+  },
+  "all": {
+   "features": [],
+   "clips": 55
+  },
+  "apple": {
+   "features": [],
+   "clips": 65
+  },
+  "basketball": {
+   "features": [],
+   "clips": 104
+  },
+  "bed": {
+   "features": [],
+   "clips": 84
+  },
+  "bird": {
+   "features": [],
+   "clips": 55
+  },
+  "birthday": {
+   "features": [],
+   "clips": 51
+  },
+  "black": {
+   "features": [
+    {
+     "name": "loc_y@mid",
+     "lo": -0.5275751364442638,
+     "hi": 0.1810456856738424,
+     "median": -0.17326472538521068,
+     "others_outside": 0.925,
+     "fluent_loo": 1.0
+    }
+   ],
+   "clips": 6
+  },
+  "book": {
+   "features": [],
+   "clips": 11
+  },
+  "can": {
+   "features": [],
+   "clips": 11
+  },
+  "chair": {
+   "features": [],
+   "clips": 10
+  },
+  "clothes": {
+   "features": [],
+   "clips": 11
+  },
+  "cook": {
+   "features": [],
+   "clips": 11
+  },
+  "dark": {
+   "features": [],
+   "clips": 11
+  },
+  "deaf": {
+   "features": [],
+   "clips": 10
+  },
+  "drink": {
+   "features": [],
+   "clips": 11
+  },
+  "eat": {
+   "features": [],
+   "clips": 11
+  },
+  "finish": {
+   "features": [],
+   "clips": 11
+  },
+  "go": {
+   "features": [],
+   "clips": 11
+  },
+  "hearing": {
+   "features": [],
+   "clips": 11
+  },
+  "help": {
+   "features": [],
+   "clips": 10
+  },
+  "hot": {
+   "features": [],
+   "clips": 11
+  },
+  "later": {
+   "features": [],
+   "clips": 11
+  },
+  "man": {
+   "features": [],
+   "clips": 11
+  },
+  "many": {
+   "features": [],
+   "clips": 10
+  },
+  "mother": {
+   "features": [],
+   "clips": 11
+  },
+  "need": {
+   "features": [],
+   "clips": 11
+  },
+  "no": {
+   "features": [],
+   "clips": 10
+  },
+  "now": {
+   "features": [],
+   "clips": 11
+  },
+  "paper": {
+   "features": [],
+   "clips": 11
+  },
+  "school": {
+   "features": [],
+   "clips": 11
+  },
+  "tell": {
+   "features": [],
+   "clips": 11
+  },
+  "time": {
+   "features": [],
+   "clips": 11
+  },
+  "walk": {
+   "features": [],
+   "clips": 11
+  },
+  "who": {
+   "features": [
+    {
+     "name": "palm_x@start",
+     "lo": 0.6445465081098438,
+     "hi": 1.1445465081098438,
+     "median": 0.8945465081098438,
+     "others_outside": 0.859,
+     "fluent_loo": 1.0
+    }
+   ],
+   "clips": 11
+  },
+  "work": {
+   "features": [
+    {
+     "name": "opalm_y",
+     "lo": -1.176518821122958,
+     "hi": -0.5765188211229582,
+     "median": -0.8765188211229581,
+     "others_outside": 0.855,
+     "fluent_loo": 1.0
+    }
+   ],
+   "clips": 10
+  },
+  "year": {
+   "features": [],
+   "clips": 10
+  },
+  "yes": {
+   "features": [
+    {
+     "name": "ext_index@start",
+     "lo": 0.6657996575967633,
+     "hi": 1.0919796236789259,
+     "median": 0.8788896406378446,
+     "others_outside": 0.875,
+     "fluent_loo": 1.0
+    }
+   ],
+   "clips": 11
+  }
+ }
+}

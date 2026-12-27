@@ -375,6 +375,7 @@ def _parameter_scores(canon: np.ndarray, target_word: str, frame_size) -> dict |
 
 
 _PROFILES: dict | None = None
+_ALL: dict | None = None
 _FAMILY = {"handshape": "fingers", "location": "location_profile", "movement": "movement_profile"}
 
 
@@ -382,18 +383,30 @@ def cp_findings(canon: np.ndarray, target_word: str, reliability: dict) -> list[
     """The learner's own CPs vs the range fluent signers use for this sign
     (mouna.coach.cp_profile): what specifically differs, each marked reliable
     or not by the judgement benchmark."""
-    global _PROFILES
+    global _PROFILES, _ALL
     if _PROFILES is None:
         try:
             _PROFILES = json.loads((Path(__file__).resolve().parents[3] / "data/references/cp_profiles.json").read_text())
         except (OSError, ValueError):
             _PROFILES = {}
-    prof = _PROFILES.get(target_word)
+    if _ALL is None:
+        # learned from every fluent signer of the sign (scripts/build_cp_profiles.py --all-signers):
+        # at the same false-alarm rate it names the part that really differs about twice as often
+        try:
+            _ALL = json.loads((Path(__file__).resolve().parents[3] / "data/references/cp_profiles_all.json").read_text())
+        except (OSError, ValueError):
+            _ALL = {}
+    prof, tol = _ALL.get(target_word), None
+    if prof is not None:
+        scale = float(_ALL.get("_meta", {}).get("tolerance_scale", 1.0))
+        tol = {k: v * scale for k, v in cp_profile.tolerances().items()}
+    else:
+        prof = _PROFILES.get(target_word)
     feats = cp_profile.features(canon) if prof else None
     if not feats:
         return []
     out = []
-    for f in cp_profile.compare(feats, prof, target_word):
+    for f in cp_profile.compare(feats, prof, target_word, tol):
         fam = _FAMILY.get(f["part"], "movement_profile")
         out.append({**f, "reliable": bool(reliability.get(fam, {}).get("reliable", False))})
     return out

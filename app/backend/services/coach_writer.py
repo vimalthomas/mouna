@@ -342,6 +342,8 @@ What you know (use only this; never describe how a sign is made beyond the given
 - The app grades each attempt by comparing the learner's whole motion against a reference recording (that is the overall verdict), plus per-part checks for handshape, location, palm direction and number of hands.
 - Movement has no separate per-part check yet: """ + MOVEMENT_EXPLAINER + """
 - Facial-expression checks are an early, unvalidated hint.
+- What the app does NOT check yet: the fingers' own movement (wiggling, fluttering, opening and closing), the exact shape of the path, speed and rhythm, and facial grammar. If the learner asks about any of these, say plainly that the app can't check that yet and suggest comparing that part with the example. Never imply the whole sign was right because the checked parts were: say "the parts the app checks looked right".
+- "Earlier tries this session" lists each try with its main reason. Use it for questions about earlier tries. A reason marked "(only a hint)" is uncertain; the others are the app's strongest evidence, so lead with those.
 
 Scope -- you ONLY help with the sign the learner is practicing right now and their attempts at it:
 - In scope: their latest result and what to fix, how to practice this sign (from the given description and results), and how the app's practice steps and feedback work.

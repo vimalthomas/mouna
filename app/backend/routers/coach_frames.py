@@ -88,6 +88,18 @@ async def _send_hand_count_check(websocket: WebSocket, target: str, frames: list
         logger.info("hand-count check not delivered (%s)", type(e).__name__)
 
 
+def _try_line(i: int, t: dict) -> str:
+    """One try, in words, for the chat: matched or not, the strongest reason, what the coach said."""
+    ok = t.get("verdict") == "good"
+    reason = None
+    for p in ([t.get("strong")] if t.get("strong") else []) + ["critical", "handshape", "location", "palm", "movement"]:
+        if p and t["parts"].get(p) == "miss" and t["notes"].get(p):
+            reason = t["notes"][p] + ("" if p == t.get("strong") or t.get("reliable", {}).get(p) else " (only a hint)")
+            break
+    return f"Try {i}: {'matched' if ok else 'did not match yet'}" + (f"; main reason: {reason}" if reason and not ok else "") + \
+           (f"; coach said: {t['said']}" if t.get("said") else "")
+
+
 def key_results(cur: dict | None) -> dict:
     """{point id: {met, value}} for this try's proven key details."""
     return {c["id"]: {"met": c.get("met"), "value": c.get("value")} for c in (cur or {}).get("critical") or []
@@ -471,6 +483,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                     hist.append(cur)
                     if text:
                         said.append(text)
+                        cur["said"] = text
                     if ai_ok and coach.ai_available() and d.use_ai and text:
                         coach_ai_used[key] = coach_ai_used.get(key, 0) + 1
                         coach_task = (key, d, cur, prev, said, len(hist), attempt_id)
@@ -557,6 +570,9 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                 sign_info = signs_service.signs_by_word.get((coaching.target_sign or "").lower())
                 said_now = coach_said.get((coaching.target_sign or "").lower(), [])
                 context = (f"Coach's note: {said_now[-1]}\n" if said_now else "") + (f"Checks:\n{last_checks}" if last_checks else (last_feedback or ""))
+                tries_now = coach_tries.get((coaching.target_sign or "").lower(), [])
+                if tries_now:
+                    context += "\nEarlier tries this session (oldest first):\n" + "\n".join(_try_line(i, t) for i, t in enumerate(tries_now, 1))
                 reply, _source = await coach_writer.answer_chat(
                     user_text, coaching.target_sign, sign_info.description if sign_info else "",
                     context or last_feedback, chat_history, allow_ai=ai_ok,

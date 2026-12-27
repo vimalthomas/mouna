@@ -91,6 +91,13 @@ def try_from_score(score: dict) -> dict:
             notes[part] = f["say"].rstrip(".")
     parts.setdefault("movement", "ok")
     reliable["movement"] = False
+    # the measured reason the try looked like ANOTHER sign (compare.confusion_cause, right part 98%): the
+    # strongest evidence the app has, so it becomes the coach's focus (after a missed key detail)
+    strong = None
+    conf = score.get("confusion") or {}
+    if conf.get("part") and conf.get("say"):
+        strong = {"orientation": "palm"}.get(conf["part"], conf["part"])
+        parts[strong], notes[strong], reliable[strong] = "miss", conf["say"].rstrip("."), True
     # the sign's own critical points: a RELIABLE one that's missed is said in its own words (and comes first);
     # the rest are listed for the learner as "worth a look", never stated as fact
     crit = score.get("critical_points") or []
@@ -100,10 +107,16 @@ def try_from_score(score: dict) -> dict:
         parts["critical"], notes["critical"], reliable["critical"] = "miss", missed[0]["say"].rstrip("."), True
     elif rel:
         parts["critical"], reliable["critical"] = "ok", True
-    return {"verdict": score.get("overall_verdict"), "looks_like": score.get("looks_like"),
+    listed = [c for c in crit if c.get("listed")]
+    # a place mistake from the strong reason gets a show-and-tell on the sign's place, even if that point isn't proven
+    if strong == "location":
+        near = next((c for c in crit if c.get("kind") == "near" and c.get("moment") is not None), None)
+        if near and near not in listed:
+            listed.append({**near, "say": conf["say"], "met": False, "reliable": False})
+    return {"verdict": score.get("overall_verdict"), "looks_like": score.get("looks_like"), "strong": strong,
             "parts": parts, "notes": notes, "reliable": reliable,
             "critical": [{k: c.get(k) for k in ("id", "kind", "met", "say", "reliable", "moment", "example_s", "part", "params", "detail", "value", "need", "toward")}
-                         for c in crit if c.get("listed")]}
+                         for c in listed]}
 
 
 def certainty(d: Decision, current: dict | None) -> str:

@@ -47,6 +47,12 @@ def learned(attempts: list[dict]) -> bool:
 
 
 def _focus(attempt: dict) -> str | None:
+    # a missed key detail first, then the strong 'looks like another sign' reason, then the parts in order
+    if attempt["parts"].get("critical") == "miss":
+        return "critical"
+    s = attempt.get("strong")
+    if s and attempt["parts"].get(s) == "miss":
+        return s
     return next((p for p in TRUSTED if attempt["parts"].get(p) == "miss"), None)
 
 

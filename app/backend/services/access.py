@@ -40,7 +40,7 @@ def ai_allowed(db: Session, user: User | None) -> bool:
     """True if this learner may use the AI features (a key must still be set for them to run)."""
     if user is None:
         return False
-    if is_admin(user):
+    if is_admin(user) or settings.ai_for_everyone:
         return True
     p = participant_for(db, user)
     return bool(p and p.active and p.ai_enabled)

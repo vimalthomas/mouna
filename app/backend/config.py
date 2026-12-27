@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     # Comma-separated emails that can make study access codes (and always get the AI features).
     admin_emails: str = ""
+    # LOCAL ONLY: every signed-in learner gets the AI features (coach wording, chat, stories). Never set on the live server,
+    # where AI is for admins and study participants with AI on.
+    ai_for_everyone: bool = False
     # A participant's sign-in lasts this long after entering a one-time code (one study session).
     participant_session_hours: int = 12
     coach_llm_model: str = "claude-opus-5-5"

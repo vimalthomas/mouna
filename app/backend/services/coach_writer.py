@@ -49,7 +49,12 @@ def _facts(target: str, description: str, score: dict) -> dict:
             fix = "You " + variant_note.replace(" -- ", " - ").rstrip(".") + "."
         (fixes if reliable("hand_count") or variant_note else hints).append({"part": "hand_count", "fix": fix})
     elif score.get("hand_count_match") is True:
-        correct.append(NAMES["hand_count"])
+        # the sign's proven 'both hands' key detail is stricter (both hands UP, not just visible): it wins
+        both = next((c for c in score.get("critical_points") or [] if c.get("kind") == "two_hands" and c.get("reliable")), None)
+        if both and both.get("met") is False:
+            fixes.append({"part": "hand_count", "fix": "Both hands were in view, but only one was up and signing; bring both hands up in front of you"})
+        else:
+            correct.append(NAMES["hand_count"])
     # what the learner's own hand did vs the fluent-signer range (cp_findings):
     # specific ("your middle finger is bent"), and it replaces the coarse
     # bucket line for the same part

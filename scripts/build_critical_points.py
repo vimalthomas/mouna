@@ -35,7 +35,8 @@ SHOW = {"contact": {"focus": "both_hands", "what": "where the hands meet"},
         "two_hands": {"focus": "both_hands", "what": "both hands"},
         "repeat": {"focus": "path", "what": "the repeated movement"},
         "moves": {"focus": "path", "what": "the movement"},
-        "brows": {"focus": "brows", "what": "the eyebrows"}}
+        "brows": {"focus": "brows", "what": "the eyebrows"},
+        "both_move": {"focus": "both_hands", "what": "both hands moving"}}
 
 
 def P(id, kind, part, say, when="any", **params):
@@ -88,7 +89,9 @@ def seed(r: dict) -> list[dict]:
     pts = []
     two = r.get("SignType.2.0", "") not in ("OneHanded", "", "NA")
     if two:
-        pts.append(P("two_hands", "two_hands", "hand_count", "Use both hands for this sign.", "any", min_share=0.25))
+        pts.append(P("two_hands", "two_hands", "hand_count", "Use both hands: bring both up in front of you, not just one.", "any", min_share=0.25))
+    if r.get("SignType.2.0") == "SymmetricalOrAlternating" and r.get("Movement.2.0") not in ("None", "", "NA"):
+        pts.append(P("both_move", "both_move", "movement", "Move both hands, not just one.", "any", min_ratio=0.2))
     if r.get("Contact.2.0") == "1" and two and r.get("MajorLocation.2.0") in ("Hand", "Neutral"):
         pts.append(P("contact", "contact", "movement", "Bring your hands together until they touch.", "any", max_gap=0.6))
     place = PLACE.get(r.get("MinorLocation.2.0", ""))

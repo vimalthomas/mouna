@@ -5,7 +5,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -17,10 +17,33 @@
     "example_s": 0.92,
     "example_met": true,
     "fluent_pass": null,
-    "catches": 0.726,
-    "fires_on_others": 0.463,
+    "catches": 0.811,
+    "fires_on_others": 0.537,
     "n_fluent": 0,
     "n_catch": 95,
+    "reliable": false,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 0.92,
+    "example_met": true,
+    "fluent_pass": null,
+    "catches": 0.824,
+    "fires_on_others": 0.663,
+    "n_fluent": 0,
+    "n_catch": 119,
     "reliable": false,
     "live_example_met": true
    },
@@ -86,7 +109,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -98,8 +121,8 @@
     "example_s": 1.4,
     "example_met": true,
     "fluent_pass": null,
-    "catches": 0.771,
-    "fires_on_others": 0.5,
+    "catches": 0.802,
+    "fires_on_others": 0.517,
     "n_fluent": 0,
     "n_catch": 96,
     "reliable": false,
@@ -189,7 +212,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -201,8 +224,8 @@
     "example_s": 0.71,
     "example_met": true,
     "fluent_pass": null,
-    "catches": 0.708,
-    "fires_on_others": 0.478,
+    "catches": 0.781,
+    "fires_on_others": 0.551,
     "n_fluent": 0,
     "n_catch": 96,
     "reliable": false,
@@ -403,7 +426,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -415,12 +438,35 @@
     "example_s": 0.67,
     "example_met": true,
     "fluent_pass": 0.9,
-    "catches": 0.719,
-    "fires_on_others": 0.472,
+    "catches": 0.76,
+    "fires_on_others": 0.506,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": true,
     "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": 0.9,
+    "catches": 0.73,
+    "fires_on_others": 0.602,
+    "n_fluent": 10,
+    "n_catch": 122,
+    "reliable": false,
+    "live_example_met": false
    },
    {
     "id": "repeat",
@@ -476,7 +522,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -488,10 +534,33 @@
     "example_s": 0.63,
     "example_met": true,
     "fluent_pass": 0.8,
-    "catches": 0.74,
-    "fires_on_others": 0.48,
+    "catches": 0.771,
+    "fires_on_others": 0.531,
     "n_fluent": 10,
     "n_catch": 96,
+    "reliable": false,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 0.63,
+    "example_met": true,
+    "fluent_pass": 0.7,
+    "catches": 0.81,
+    "fires_on_others": 0.644,
+    "n_fluent": 10,
+    "n_catch": 121,
     "reliable": false,
     "live_example_met": true
    },
@@ -553,7 +622,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -565,8 +634,8 @@
     "example_s": 1.7,
     "example_met": true,
     "fluent_pass": 1.0,
-    "catches": 0.747,
-    "fires_on_others": 0.469,
+    "catches": 0.789,
+    "fires_on_others": 0.514,
     "n_fluent": 10,
     "n_catch": 95,
     "reliable": true,
@@ -626,7 +695,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -638,11 +707,34 @@
     "example_s": 1.57,
     "example_met": true,
     "fluent_pass": 1.0,
-    "catches": 0.75,
-    "fires_on_others": 0.494,
+    "catches": 0.812,
+    "fires_on_others": 0.551,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": true,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 1.57,
+    "example_met": true,
+    "fluent_pass": 0.5,
+    "catches": 0.757,
+    "fires_on_others": 0.598,
+    "n_fluent": 10,
+    "n_catch": 115,
+    "reliable": false,
     "live_example_met": true
    },
    {
@@ -751,7 +843,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -762,9 +854,9 @@
     },
     "example_s": 1.5,
     "example_met": true,
-    "fluent_pass": 0.9,
-    "catches": 0.729,
-    "fires_on_others": 0.463,
+    "fluent_pass": 0.8,
+    "catches": 0.771,
+    "fires_on_others": 0.531,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": false,
@@ -803,7 +895,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -815,11 +907,34 @@
     "example_s": 0.67,
     "example_met": true,
     "fluent_pass": 0.9,
-    "catches": 0.76,
-    "fires_on_others": 0.483,
+    "catches": 0.812,
+    "fires_on_others": 0.523,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": true,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.792,
+    "fires_on_others": 0.595,
+    "n_fluent": 10,
+    "n_catch": 120,
+    "reliable": false,
     "live_example_met": true
    },
    {
@@ -965,7 +1080,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -977,8 +1092,8 @@
     "example_s": 1.08,
     "example_met": true,
     "fluent_pass": 0.9,
-    "catches": 0.8,
-    "fires_on_others": 0.486,
+    "catches": 0.811,
+    "fires_on_others": 0.531,
     "n_fluent": 10,
     "n_catch": 95,
     "reliable": true,
@@ -994,7 +1109,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1006,10 +1121,33 @@
     "example_s": 0.67,
     "example_met": true,
     "fluent_pass": 0.9,
-    "catches": 0.758,
-    "fires_on_others": 0.474,
+    "catches": 0.8,
+    "fires_on_others": 0.526,
     "n_fluent": 10,
     "n_catch": 95,
+    "reliable": true,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 0.67,
+    "example_met": true,
+    "fluent_pass": 1.0,
+    "catches": 0.735,
+    "fires_on_others": 0.573,
+    "n_fluent": 10,
+    "n_catch": 117,
     "reliable": true,
     "live_example_met": true
    }
@@ -1055,7 +1193,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1067,8 +1205,8 @@
     "example_s": 0.97,
     "example_met": true,
     "fluent_pass": 0.6,
-    "catches": 0.698,
-    "fires_on_others": 0.438,
+    "catches": 0.76,
+    "fires_on_others": 0.494,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": false,
@@ -1275,7 +1413,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1287,8 +1425,8 @@
     "example_s": 0.83,
     "example_met": true,
     "fluent_pass": 1.0,
-    "catches": 0.75,
-    "fires_on_others": 0.494,
+    "catches": 0.771,
+    "fires_on_others": 0.511,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": true,
@@ -1514,7 +1652,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1525,13 +1663,36 @@
     },
     "example_s": 1.17,
     "example_met": true,
-    "fluent_pass": 1.0,
-    "catches": 0.74,
-    "fires_on_others": 0.443,
+    "fluent_pass": 0.8,
+    "catches": 0.792,
+    "fires_on_others": 0.483,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true,
-    "live_example_met": true
+    "reliable": false,
+    "live_example_met": false
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 1.17,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.719,
+    "fires_on_others": 0.549,
+    "n_fluent": 10,
+    "n_catch": 121,
+    "reliable": false,
+    "live_example_met": false
    }
   ],
   "source": "ASL-LEX 2.0",
@@ -1624,7 +1785,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1635,9 +1796,9 @@
     },
     "example_s": 0.77,
     "example_met": true,
-    "fluent_pass": 0.4,
-    "catches": 0.705,
-    "fires_on_others": 0.474,
+    "fluent_pass": 0.3,
+    "catches": 0.737,
+    "fires_on_others": 0.514,
     "n_fluent": 10,
     "n_catch": 95,
     "reliable": false,
@@ -1697,7 +1858,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1708,9 +1869,9 @@
     },
     "example_s": 0.71,
     "example_met": true,
-    "fluent_pass": 0.6,
-    "catches": 0.74,
-    "fires_on_others": 0.489,
+    "fluent_pass": 0.5,
+    "catches": 0.802,
+    "fires_on_others": 0.54,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": false,
@@ -1832,7 +1993,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1844,10 +2005,33 @@
     "example_s": 1.27,
     "example_met": true,
     "fluent_pass": 0.2,
-    "catches": 0.688,
-    "fires_on_others": 0.432,
+    "catches": 0.76,
+    "fires_on_others": 0.489,
     "n_fluent": 10,
     "n_catch": 96,
+    "reliable": false,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 1.27,
+    "example_met": true,
+    "fluent_pass": 0.2,
+    "catches": 0.714,
+    "fires_on_others": 0.566,
+    "n_fluent": 10,
+    "n_catch": 119,
     "reliable": false,
     "live_example_met": true
    },
@@ -1962,7 +2146,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -1973,13 +2157,13 @@
     },
     "example_s": 0.77,
     "example_met": true,
-    "fluent_pass": 0.5,
-    "catches": 0.75,
-    "fires_on_others": 0.474,
+    "fluent_pass": 0.4,
+    "catches": 0.802,
+    "fires_on_others": 0.526,
     "n_fluent": 10,
     "n_catch": 96,
     "reliable": false,
-    "live_example_met": true
+    "live_example_met": false
    },
    {
     "id": "repeat",
@@ -2059,7 +2243,7 @@
     "id": "two_hands",
     "kind": "two_hands",
     "part": "hand_count",
-    "say": "Use both hands for this sign.",
+    "say": "Use both hands: bring both up in front of you, not just one.",
     "when": "any",
     "params": {
      "min_share": 0.25
@@ -2070,12 +2254,35 @@
     },
     "example_s": 1.67,
     "example_met": true,
-    "fluent_pass": 1.0,
-    "catches": 0.729,
-    "fires_on_others": 0.455,
+    "fluent_pass": 0.8,
+    "catches": 0.781,
+    "fires_on_others": 0.517,
     "n_fluent": 10,
     "n_catch": 96,
-    "reliable": true,
+    "reliable": false,
+    "live_example_met": true
+   },
+   {
+    "id": "both_move",
+    "kind": "both_move",
+    "part": "movement",
+    "say": "Move both hands, not just one.",
+    "when": "any",
+    "params": {
+     "min_ratio": 0.2
+    },
+    "show": {
+     "focus": "both_hands",
+     "what": "both hands moving"
+    },
+    "example_s": 1.67,
+    "example_met": true,
+    "fluent_pass": 0.8,
+    "catches": 0.713,
+    "fires_on_others": 0.574,
+    "n_fluent": 10,
+    "n_catch": 122,
+    "reliable": false,
     "live_example_met": true
    },
    {

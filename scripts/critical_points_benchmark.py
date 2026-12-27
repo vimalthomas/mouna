@@ -69,6 +69,9 @@ def truly_absent(p: dict, other: dict | None):
         return hs.lower() not in SHAPES[prm["shape"]]
     if k == "repeat":
         return other.get("RepeatedMovement.2.0") == "0"
+    if k == "both_move":
+        # one hand moving alone: one-handed signs, or one hand held still as a base
+        return one or other.get("SignType.2.0", "").startswith("Asymmetrical")
     return None
 
 

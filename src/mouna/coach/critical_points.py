@@ -93,6 +93,9 @@ def measure(seq, aspect: float = 4 / 3, face: list | None = None) -> dict:
         d = np.linalg.norm(r[both][:, :, None, :2] - l[both][:, None, :, :2], axis=3)
         gap[both] = np.nanmin(d, axis=(1, 2)) / size
     out["gap"] = gap
+    sh_y = np.nanmean(a[:, [11, 12], 1], axis=1)
+    out["l_raised"] = lok & (l[:, 0, 1] < sh_y + 0.85 * sw)
+    out["r_raised"] = rok & (r[:, 0, 1] < sh_y + 0.85 * sw)
     out["xorder"] = (centre_r[:, 0] - centre_l[:, 0]) / sw          # sign flips when the hands cross
     out["ext"] = {f: _ext(r, f) for f in TIP}
     out["ext_l"] = {f: _ext(l, f) for f in TIP}
@@ -148,7 +151,8 @@ def check_point(p: dict, m: dict) -> dict:
     win = np.zeros(m["n"], bool)
     win[sub[_window(len(sub), p.get("when", "any"))]] = True
     if k == "two_hands":
-        share = float(np.mean(m["l_ok"][sig]))
+        # both hands UP in signing space: a hand resting at the side is seen but isn't signing (CLOTHES)
+        share = float(np.mean(m["l_raised"][sig]))
         return {"met": share >= prm.get("min_share", 0.4), "value": round(share, 2), "need": prm.get("min_share", 0.4), "moment": int(sub[len(sub) // 2]),
                 "unit": "share of the sign with both hands seen"}
     if k == "contact":
@@ -222,6 +226,18 @@ def check_point(p: dict, m: dict) -> dict:
         d = (c[-max(1, len(c) // 4):].mean(0) - c[: max(1, len(c) // 4)].mean(0)) / m["sw"]
         v = {"down": d[1], "up": -d[1], "across": abs(d[0])}[prm["dir"]]
         return {"met": bool(v >= prm.get("min", 0.15)), "value": round(float(v), 2), "need": prm.get("min", 0.15), "moment": int(sub[-1])}
+    if k == "both_move":
+        # symmetrical signs: both hands travel (one hand left hanging still is the mistake)
+        def travel(c):
+            c = c[sig]; c = c[np.all(np.isfinite(c), axis=1)]
+            return float(np.sum(np.linalg.norm(np.diff(c, axis=0), axis=1)) / m["sw"]) if len(c) >= 3 else 0.0
+        tr, tl = travel(m["centre_r"]), travel(np.where(m["l_raised"][:, None], m["centre_l"], np.nan))
+        hi = max(tr, tl)
+        if hi < 0.15:
+            return {"met": None, "value": None, "need": prm.get("min_ratio", 0.4), "moment": None}
+        ratio = min(tr, tl) / hi
+        return {"met": bool(ratio >= prm.get("min_ratio", 0.4)), "value": round(ratio, 2), "need": prm.get("min_ratio", 0.4),
+                "moment": int(sub[len(sub) // 2]), "unit": "how far the quieter hand moved, as a share of the other"}
     if k == "brows":
         key = "brow_down" if prm["dir"] == "down" else "brow_up"
         s = m.get(key)
@@ -250,7 +266,9 @@ def detail(p: dict, r: dict) -> str | None:
     if k == "contact":
         return f"hands came within {v:.2f} hand widths of each other (needs touching, within {need:.2f})"
     if k == "two_hands":
-        return f"both hands seen in {round(100 * v)}% of the sign (needs {round(100 * need)}%)"
+        return f"both hands up in signing space for {round(100 * v)}% of the sign (needs {round(100 * need)}%)"
+    if k == "both_move":
+        return f"the quieter hand moved {round(100 * v)}% as far as the other (needs {round(100 * need)}%)"
     if k == "handshape":
         return f"the {p['params'].get('shape', '').replace('_', ' ')} handshape held in {round(100 * v)}% of the sign"
     if k == "brows":

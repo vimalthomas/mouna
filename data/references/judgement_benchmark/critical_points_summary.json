@@ -4,8 +4,8 @@
    "sign": "accident",
    "id": "two_hands",
    "fluent_pass": null,
-   "catches": 0.726,
-   "fires_on_others": 0.463,
+   "catches": 0.811,
+   "fires_on_others": 0.537,
    "reliable": false,
    "n": 0
   },
@@ -13,8 +13,8 @@
    "sign": "all",
    "id": "two_hands",
    "fluent_pass": null,
-   "catches": 0.771,
-   "fires_on_others": 0.5,
+   "catches": 0.802,
+   "fires_on_others": 0.517,
    "reliable": false,
    "n": 0
   },
@@ -22,8 +22,8 @@
    "sign": "basketball",
    "id": "two_hands",
    "fluent_pass": null,
-   "catches": 0.708,
-   "fires_on_others": 0.478,
+   "catches": 0.781,
+   "fires_on_others": 0.551,
    "reliable": false,
    "n": 0
   },
@@ -31,8 +31,8 @@
    "sign": "book",
    "id": "two_hands",
    "fluent_pass": 0.9,
-   "catches": 0.719,
-   "fires_on_others": 0.472,
+   "catches": 0.76,
+   "fires_on_others": 0.506,
    "reliable": true,
    "n": 10
   },
@@ -40,8 +40,8 @@
    "sign": "can",
    "id": "two_hands",
    "fluent_pass": 0.8,
-   "catches": 0.74,
-   "fires_on_others": 0.48,
+   "catches": 0.771,
+   "fires_on_others": 0.531,
    "reliable": false,
    "n": 10
   },
@@ -49,8 +49,8 @@
    "sign": "chair",
    "id": "two_hands",
    "fluent_pass": 1.0,
-   "catches": 0.747,
-   "fires_on_others": 0.469,
+   "catches": 0.789,
+   "fires_on_others": 0.514,
    "reliable": true,
    "n": 10
   },
@@ -58,17 +58,17 @@
    "sign": "clothes",
    "id": "two_hands",
    "fluent_pass": 1.0,
-   "catches": 0.75,
-   "fires_on_others": 0.494,
+   "catches": 0.812,
+   "fires_on_others": 0.551,
    "reliable": true,
    "n": 10
   },
   {
    "sign": "cook",
    "id": "two_hands",
-   "fluent_pass": 0.9,
-   "catches": 0.729,
-   "fires_on_others": 0.463,
+   "fluent_pass": 0.8,
+   "catches": 0.771,
+   "fires_on_others": 0.531,
    "reliable": false,
    "n": 10
   },
@@ -76,8 +76,8 @@
    "sign": "dark",
    "id": "two_hands",
    "fluent_pass": 0.9,
-   "catches": 0.76,
-   "fires_on_others": 0.483,
+   "catches": 0.812,
+   "fires_on_others": 0.523,
    "reliable": true,
    "n": 10
   },
@@ -85,8 +85,8 @@
    "sign": "finish",
    "id": "two_hands",
    "fluent_pass": 0.9,
-   "catches": 0.8,
-   "fires_on_others": 0.486,
+   "catches": 0.811,
+   "fires_on_others": 0.531,
    "reliable": true,
    "n": 10
   },
@@ -94,8 +94,8 @@
    "sign": "go",
    "id": "two_hands",
    "fluent_pass": 0.9,
-   "catches": 0.758,
-   "fires_on_others": 0.474,
+   "catches": 0.8,
+   "fires_on_others": 0.526,
    "reliable": true,
    "n": 10
   },
@@ -103,8 +103,8 @@
    "sign": "help",
    "id": "two_hands",
    "fluent_pass": 0.6,
-   "catches": 0.698,
-   "fires_on_others": 0.438,
+   "catches": 0.76,
+   "fires_on_others": 0.494,
    "reliable": false,
    "n": 10
   },
@@ -112,35 +112,35 @@
    "sign": "many",
    "id": "two_hands",
    "fluent_pass": 1.0,
-   "catches": 0.75,
-   "fires_on_others": 0.494,
+   "catches": 0.771,
+   "fires_on_others": 0.511,
    "reliable": true,
    "n": 10
   },
   {
    "sign": "now",
    "id": "two_hands",
-   "fluent_pass": 1.0,
-   "catches": 0.74,
-   "fires_on_others": 0.443,
-   "reliable": true,
+   "fluent_pass": 0.8,
+   "catches": 0.792,
+   "fires_on_others": 0.483,
+   "reliable": false,
    "n": 10
   },
   {
    "sign": "paper",
    "id": "two_hands",
-   "fluent_pass": 0.4,
-   "catches": 0.705,
-   "fires_on_others": 0.474,
+   "fluent_pass": 0.3,
+   "catches": 0.737,
+   "fires_on_others": 0.514,
    "reliable": false,
    "n": 10
   },
   {
    "sign": "school",
    "id": "two_hands",
-   "fluent_pass": 0.6,
-   "catches": 0.74,
-   "fires_on_others": 0.489,
+   "fluent_pass": 0.5,
+   "catches": 0.802,
+   "fires_on_others": 0.54,
    "reliable": false,
    "n": 10
   },
@@ -148,27 +148,110 @@
    "sign": "walk",
    "id": "two_hands",
    "fluent_pass": 0.2,
-   "catches": 0.688,
-   "fires_on_others": 0.432,
+   "catches": 0.76,
+   "fires_on_others": 0.489,
    "reliable": false,
    "n": 10
   },
   {
    "sign": "work",
    "id": "two_hands",
-   "fluent_pass": 0.5,
-   "catches": 0.75,
-   "fires_on_others": 0.474,
+   "fluent_pass": 0.4,
+   "catches": 0.802,
+   "fires_on_others": 0.526,
    "reliable": false,
    "n": 10
   },
   {
    "sign": "year",
    "id": "two_hands",
+   "fluent_pass": 0.8,
+   "catches": 0.781,
+   "fires_on_others": 0.517,
+   "reliable": false,
+   "n": 10
+  }
+ ],
+ "both_move": [
+  {
+   "sign": "accident",
+   "id": "both_move",
+   "fluent_pass": null,
+   "catches": 0.824,
+   "fires_on_others": 0.663,
+   "reliable": false,
+   "n": 0
+  },
+  {
+   "sign": "book",
+   "id": "both_move",
+   "fluent_pass": 0.9,
+   "catches": 0.73,
+   "fires_on_others": 0.602,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "can",
+   "id": "both_move",
+   "fluent_pass": 0.7,
+   "catches": 0.81,
+   "fires_on_others": 0.644,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "clothes",
+   "id": "both_move",
+   "fluent_pass": 0.5,
+   "catches": 0.757,
+   "fires_on_others": 0.598,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "dark",
+   "id": "both_move",
+   "fluent_pass": 0.8,
+   "catches": 0.792,
+   "fires_on_others": 0.595,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "go",
+   "id": "both_move",
    "fluent_pass": 1.0,
-   "catches": 0.729,
-   "fires_on_others": 0.455,
+   "catches": 0.735,
+   "fires_on_others": 0.573,
    "reliable": true,
+   "n": 10
+  },
+  {
+   "sign": "now",
+   "id": "both_move",
+   "fluent_pass": 0.8,
+   "catches": 0.719,
+   "fires_on_others": 0.549,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "walk",
+   "id": "both_move",
+   "fluent_pass": 0.2,
+   "catches": 0.714,
+   "fires_on_others": 0.566,
+   "reliable": false,
+   "n": 10
+  },
+  {
+   "sign": "year",
+   "id": "both_move",
+   "fluent_pass": 0.8,
+   "catches": 0.713,
+   "fires_on_others": 0.574,
+   "reliable": false,
    "n": 10
   }
  ],

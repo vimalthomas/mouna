@@ -713,7 +713,19 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       if (hs.length) {
         const med = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
         const fh = med(hs);
-        this.frameBox = { cx: med(cx), cy: -(med(cy) + 0.95 * fh), size: 3.3 * fh };
+        const box = { cx: med(cx), cy: -(med(cy) + 0.95 * fh), size: 3.3 * fh };
+        // ...but never cut a hand off: widen until the raised hands (95% of their points) fit, e.g. ACCIDENT's
+        // hands start spread wide apart and one used to drift off the edge, so the target looked one-handed
+        const dx: number[] = [], dy: number[] = [];
+        for (const f of d.frames) for (const h of f.h) {
+          if (!h || !this.raised(f, h)) continue;
+          for (const p of h) { dx.push(Math.abs(p[0] - box.cx)); dy.push(Math.abs(-p[1] - box.cy)); }
+        }
+        if (dx.length) {
+          const q95 = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length * 0.95)];
+          box.size = Math.max(box.size, 2.3 * q95(dx), 2.3 * q95(dy));
+        }
+        this.frameBox = box;
         this.resetView();
         return;
       }

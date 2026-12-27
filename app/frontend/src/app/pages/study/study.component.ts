@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, computed, effect, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { SignsApiService } from '../../core/services/signs-api.service';
@@ -12,8 +13,18 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-study',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, NgTemplateOutlet],
   template: `
+    <ng-template #doc let-body>
+      @for (p of body; track $index) {
+        @if (p.startsWith('## ')) { <h2 class="font-display text-2xl text-ink mt-1 mb-3">{{ p.slice(3) }}</h2> }
+        @else if (p.startsWith('### ')) { <h3 class="text-sm font-semibold uppercase tracking-wide text-teal mt-5 mb-2">{{ p.slice(4) }}</h3> }
+        @else if (p.startsWith('- ')) { <p class="text-ink leading-relaxed pl-5 -indent-3 mb-1">•&nbsp; {{ p.slice(2) }}</p> }
+        @else {
+          <p class="text-ink leading-relaxed mb-3 whitespace-pre-line">@for (part of bold(p); track $index) { @if (part.b) { <strong>{{ part.t }}</strong> } @else { {{ part.t }} } }</p>
+        }
+      }
+    </ng-template>
     <div class="max-w-6xl mx-auto pt-2">
       @if (ended) {
         <!-- not eligible / declined: thank them, then sign out -->
@@ -51,13 +62,13 @@ import { environment } from '../../../environments/environment';
               <div class="mt-6 rounded-2xl border border-border/60 bg-surface p-5 sm:p-7">
                 @switch (s.kind) {
                   @case ('text') {
-                    @for (p of s.body; track $index) { <p class="text-ink leading-relaxed mb-3 whitespace-pre-line">{{ p }}</p> }
+                    <ng-container *ngTemplateOutlet="doc; context: { $implicit: s.body }" />
                     <button (click)="send({})" [disabled]="busy" class="mt-4 h-11 px-6 rounded-xl bg-accent text-white font-medium disabled:opacity-50">{{ s.button || 'Continue' }}</button>
                   }
 
                   @case ('consent') {
                     <div class="max-h-[55vh] overflow-y-auto pr-2 border-b border-border/50 pb-4">
-                      @for (p of s.body; track $index) { <p class="text-ink leading-relaxed mb-3 whitespace-pre-line">{{ p }}</p> }
+                      <ng-container *ngTemplateOutlet="doc; context: { $implicit: s.body }" />
                     </div>
                     <div class="mt-5 space-y-3">
                       @for (a of s.agree; track a.key) {
@@ -247,6 +258,8 @@ export class StudyComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void { clearInterval(this.timer); this.stopPoll(); }
 
+  /** '**x**' in the study text -> bold */
+  bold(p: string): { t: string; b: boolean }[] { return p.split('**').map((t, i) => ({ t, b: i % 2 === 1 })).filter(x => x.t); }
   range(n: number): number[] { return Array.from({ length: n }, (_, i) => i + 1); }
   now(): string { return new Date().toISOString(); }
 

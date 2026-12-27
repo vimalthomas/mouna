@@ -1,5 +1,5 @@
 {
- "version": "2026-12-27 draft (overview and consent text are placeholders)",
+ "version": "2026-12-27: overview + consent page 1 from the study team (consent continues on later pages, not yet provided)",
  "ineligible": [
   "Thank you for your interest in this study.",
   "Based on your answers, you are not eligible to take part. You will be signed out now."
@@ -25,7 +25,14 @@
    "title": "Study overview",
    "kind": "text",
    "body": [
-    "PLACEHOLDER: the study overview text goes here, word for word, once the study team provides it."
+    "## Late Learners in ASL Classrooms: A Study of Multimodal Challenges and Pedagogical Needs",
+    "### Abstract",
+    "This study aims to explore the learning experiences of adults who began learning American Sign Language (ASL) later in life. Late ASL learners—those who were not exposed to ASL in early childhood—often encounter unique challenges when navigating multimodal classroom instruction involving manual signs, non-manual signals (NMS), feedback practices, and assessments. The purpose of this study is to identify the pedagogical, cognitive, and social barriers faced by late ASL learners in classroom environments and to understand how instructional methods or future technology-based learning supports may better address their needs. Participants will complete an online survey about their ASL learning background, classroom experiences, challenges with multimodal elements of ASL, cultural exposure, and preferences for supportive tools. Findings will inform future research on improving ASL pedagogy and designing HCI/AI-based tools that support equitable ASL learning experiences.",
+    "### Recruitment Process",
+    "Participants will be recruited primarily through Prolific, using eligibility screeners to ensure that only individuals who meet the inclusion criteria are able to access the survey. Additional recruitment may occur **for LSU students enrolled in ASL courses, with instructor permission.**",
+    "Interested individuals will be given a brief study description and a link to the online Qualtrics survey. Participation is voluntary, and participants may complete the survey at any time convenient to them.",
+    "In addition to the survey, we will conduct ZOOM interviews based on the same questions. This is to understand the depth of the problems faced by ASL learners in detail and obtain additional insight on the learner dynamics. The consent to participate will be recorded before the interview.",
+    "**For LSU students, though identity data is not collected but identity is known during the data collection process. However, there is no intention to use or identify any personal information in this study.**"
    ],
    "button": "Continue"
   },
@@ -34,7 +41,22 @@
    "title": "Consent",
    "kind": "consent",
    "body": [
-    "PLACEHOLDER: the consent text goes here, word for word, once the study team provides it."
+    "Louisiana State University,\nConsent to Act as a Research Participant",
+    "## Late Learners in ASL Classrooms: A Study of Multimodal Challenges and Pedagogical Needs",
+    "### Purpose of the Research Project",
+    "The purpose of this study is to understand the learning experiences of adults who began learning American Sign Language (ASL) later in life. Many late ASL learners experience unique challenges with manual signs, non-manual signals (NMS), classroom participation, feedback practices, and assessment methods. This research seeks to identify the pedagogical, cognitive, and social barriers late learners face in classroom settings and to explore opportunities for designing improved instructional practices and supportive technologies.",
+    "Your participation will help researchers better understand how ASL can be taught more effectively and how future educational tools or technologies (including AI-based supports) can assist late learners.",
+    "### Study Procedure",
+    "If you agree to participate, you will complete an online survey and ZOOM interview consisting of questions about:",
+    "- Your ASL learning background",
+    "- Your classroom experiences",
+    "- Challenges with manual signs and non-manual signals",
+    "- Feedback and assessment practices",
+    "- Cultural experiences related to Deaf culture",
+    "- Your preferences for technology or AI-based learning tools",
+    "The survey will take approximately **10–15 minutes and the interview will take around 30 minutes.**\nNo personal identifying information is requested, and you are asked **not to provide** any personal identifiers in your responses.",
+    "### Recruitment Procedure",
+    "For the survey, prolific is the primary recruitment platform. Inclusion criteria for this survey is added as screener so that people satisfying eligibility criteria will be allowed to participate in the survey. In addition to prolific research community, LSU students enrolled in ASL course may be contacted through emails for additional survey requirements. Only individuals meeting the inclusion criteria (below) will be eligible to participate."
    ],
    "agree": [
     {

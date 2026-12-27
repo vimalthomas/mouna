@@ -28,6 +28,13 @@ function places(p?: Pt[] | null): Record<string, Pt> & { sw: number } | null {
   selector: 'app-show-tell',
   standalone: true,
   template: `
+    @if (exampleOnly) {
+      <!-- Get set: the example alone, frozen on this key point, as a reminder before the try -->
+      <figure class="m-0">
+        <canvas #ex class="w-full rounded-lg bg-[#15141b]" style="aspect-ratio:4/3"></canvas>
+        <figcaption class="text-[13px] text-ink mt-1.5 leading-snug">{{ point?.say }}@if (point && !point.reliable) { <span class="text-ink-faint"> (worth a look)</span> }</figcaption>
+      </figure>
+    } @else {
     <div class="rounded-xl border border-border/60 bg-surface-sunk/40 p-3 mt-3">
       <p class="text-[15px] text-ink"><b>{{ point?.say }}</b>@if (moveWords) { <span class="text-ink-muted"> Move it {{ moveWords }}.</span> }</p>
       <div class="grid grid-cols-2 gap-2 mt-2">
@@ -42,6 +49,7 @@ function places(p?: Pt[] | null): Record<string, Pt> & { sw: number } | null {
       </div>
       <p class="text-[11px] text-ink-faint mt-1.5"><span style="color:#ff5d73">○</span> what matters · <span class="text-ink-muted">◌ arrow</span> where it should be</p>
     </div>
+    }
     <video #youVid [src]="attemptVideoUrl || ''" muted playsinline preload="auto" class="hidden" (loadeddata)="seek()" (seeked)="draw()"></video>
     <video #exVid [src]="exampleVideoUrl || ''" muted playsinline preload="auto" class="hidden" (loadeddata)="seek()" (seeked)="draw()"></video>
   `,
@@ -52,7 +60,9 @@ export class ShowTellComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() attemptVideoUrl: string | null = null;
   @Input() word = '';
   @Input() exampleVideoUrl: string | null = null;
-  @ViewChild('you') youCanvas!: ElementRef<HTMLCanvasElement>;
+  /** Get set: only the example's frozen moment and the instruction (no try yet). */
+  @Input() exampleOnly = false;
+  @ViewChild('you') youCanvas?: ElementRef<HTMLCanvasElement>;
   @ViewChild('ex') exCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('youVid') youVid?: ElementRef<HTMLVideoElement>;
   @ViewChild('exVid') exVid?: ElementRef<HTMLVideoElement>;
@@ -112,11 +122,13 @@ export class ShowTellComponent implements AfterViewInit, OnChanges, OnDestroy {
     if (!this.ready || !this.point) return;
     const p = this.point;
     // --- you: your recording (mirrored, as you saw yourself) + your bones ---
-    const ys = this.attemptSkin, yi = Math.max(0, Math.min((ys?.frames.length ?? 1) - 1, p.moment ?? 0));
-    const fy = ys?.frames[yi] as unknown as Frame | undefined;
-    this.paint(this.youCanvas.nativeElement, this.youVid?.nativeElement, ys, fy, YOU, !!ys?.mirrored, this.explain(fy, p.met));
-    // a missing hand: the example's other hand as a dashed ghost on YOUR body
-    if (p.kind === 'two_hands' && p.met === false && this.exSkin && fy) this.ghost(fy, ys!);
+    if (this.youCanvas) {
+      const ys = this.attemptSkin, yi = Math.max(0, Math.min((ys?.frames.length ?? 1) - 1, p.moment ?? 0));
+      const fy = ys?.frames[yi] as unknown as Frame | undefined;
+      this.paint(this.youCanvas.nativeElement, this.youVid?.nativeElement, ys, fy, YOU, !!ys?.mirrored, this.explain(fy, p.met));
+      // a missing hand: the example's other hand as a dashed ghost on YOUR body
+      if (p.kind === 'two_hands' && p.met === false && this.exSkin && fy) this.ghost(fy, ys!);
+    }
     // --- the example ---
     const es = this.exSkin, ei = es ? Math.max(0, Math.min(es.frames.length - 1, Math.round((p.example_s ?? 0) * es.fps))) : 0;
     const fe = es?.frames[ei] as unknown as Frame | undefined;
@@ -165,7 +177,7 @@ export class ShowTellComponent implements AfterViewInit, OnChanges, OnDestroy {
     const cand = (fe.h.filter(Boolean) as Pt[][]).map(h => h.map(toYou));
     const g = mine ? cand.sort((A, B) => dist(B[0], mine[0]) - dist(A[0], mine[0]))[0] : cand[0];
     if (!g) return;
-    const cv = this.youCanvas.nativeElement, c = cv.getContext('2d')!, cr = this.crop(ys), map = (q: Pt): Pt => [(q[0] - cr.x) / cr.w * 640, (q[1] - cr.y) / cr.h * 480];
+    const cv = this.youCanvas!.nativeElement, c = cv.getContext('2d')!, cr = this.crop(ys), map = (q: Pt): Pt => [(q[0] - cr.x) / cr.w * 640, (q[1] - cr.y) / cr.h * 480];
     c.setLineDash([6, 6]); c.strokeStyle = '#ffffff'; c.lineWidth = 2.5;
     for (const [a, b] of HAND) { const x = map(g[a]), y = map(g[b]); c.beginPath(); c.moveTo(x[0], x[1]); c.lineTo(y[0], y[1]); c.stroke(); }
     c.setLineDash([]); const w = map(g[0]); c.fillStyle = '#ffffff'; c.font = '600 15px -apple-system, sans-serif'; c.fillText('your other hand goes here', w[0] - 80, w[1] + 28);

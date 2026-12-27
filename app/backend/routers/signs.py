@@ -36,6 +36,19 @@ async def get_skin(word: str) -> Response:
                     headers={"Content-Encoding": "gzip", "Cache-Control": "max-age=3600"})
 
 
+@router.get("/signs/{word}/key-points")
+def get_key_points(word: str) -> list[dict]:
+    """This sign's key points (data/references/critical_points.json), for Get set's reminders
+    before a try: the proven ones, plus the defining ones we can't test ("worth a look")."""
+    from services import model_service as _ms  # noqa: F401  (puts src/ on the path)
+    from mouna.coach import critical_points as cp
+    pts = (cp.spec().get(word.lower()) or {}).get("points", [])
+    return [{"id": p["id"], "kind": p["kind"], "say": p.get("say"), "show": p.get("show"), "params": p.get("params", {}),
+             "part": p.get("part"), "reliable": bool(p.get("reliable")), "example_s": p.get("example_s"),
+             "met": None, "moment": None}
+            for p in pts if p.get("reliable") or (p["kind"] in cp.UNTESTABLE and p.get("example_met"))]
+
+
 @router.get("/signs/{word}/variations")
 async def get_variations(word: str) -> list[dict]:
     """Other on-disk recordings of this sign (different signers; some use a

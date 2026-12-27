@@ -260,22 +260,14 @@ const CHECK_HOLD_MS = 1200;
                   }
                 </div>
               </div>
-              @if (referenceVideoUrl && phaseCards.length) {
-                <p class="text-sm font-medium text-ink mt-3 mb-2">Copy these positions in order — each ticks off as you match it:</p>
-                <div class="grid grid-cols-3 gap-2">
-                  @for (ph of phaseCards; track ph.label; let i = $index) {
-                    <div class="relative rounded-lg overflow-hidden border-2 transition-all"
-                      [class]="i < movePhase ? 'border-emerald-500/70' : i === movePhase ? 'border-accent ring-2 ring-accent/40' : 'border-border/40 opacity-55'">
-                      <app-sign-frame [mirror]="lefty" [src]="referenceVideoUrl" [paths]="handPaths" [phase]="ph.phase" [label]="(i + 1) + '. ' + ph.label" />
-                      @if (i < movePhase) {
-                        <span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center">✓</span>
-                      } @else if (i === movePhase) {
-                        <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-semibold animate-pulse">match now</span>
-                      }
-                    </div>
+              <!-- the sign's key points only, each on the example's own moment: a reminder, not something to match -->
+              @if (referenceVideoUrl && keyPoints.length) {
+                <p class="text-sm font-medium text-ink mt-3 mb-2">Remember: what makes <span class="uppercase">{{ targetSignWord }}</span></p>
+                <div class="grid gap-3" [class]="keyPoints.length === 1 ? 'grid-cols-1 max-w-sm' : 'grid-cols-2 max-w-2xl'">
+                  @for (kp of keyPoints; track kp.id) {
+                    <app-show-tell [point]="kp" [exampleOnly]="true" [word]="targetSignWord" [exampleVideoUrl]="referenceVideoUrl" />
                   }
                 </div>
-                <p class="text-[11px] text-ink-muted mt-1.5">Copy the highlighted picture in your camera; when it looks right I tick it and move to the next.</p>
               }
             </div>
 
@@ -854,6 +846,8 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     return 1;
   }
   unavailableNotice = '';
+  /** Get set's reminders: this sign's key points before any try. */
+  keyPoints: CriticalPoint[] = [];
 
   /** Each hand's path through the example video (for the direction marks). */
   get handPaths(): HandPath[] { return this.referenceBuckets?.hand_paths ?? []; }
@@ -1132,6 +1126,9 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     this.prepIndex = 0;
     this.liveFeedback = null;
     this.comments = [];
+    this.keyPoints = [];
+    const word = this.targetSignWord;
+    this.signsApi.getKeyPoints(word).subscribe({ next: k => { if (this.targetSignWord === word) this.keyPoints = k.slice(0, 3); }, error: () => {} });
     this.signsApi.getReferenceBuckets(this.targetSignWord).subscribe({
       next: buckets => { this.referenceBuckets = buckets; this.hasReference = true; },
       error: () => { this.referenceBuckets = null; this.hasReference = false; },

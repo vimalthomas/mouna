@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, shareReplay } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
-import { ReferenceBuckets, Sign, SignListResponse, VideoResponse, SkeletonFrame, SignCatalogEntry } from '../models/sign.model';
+import { ReferenceBuckets, Sign, SignListResponse, VideoResponse, SkeletonFrame, SignCatalogEntry, CriticalPoint } from '../models/sign.model';
 
 @Injectable({ providedIn: 'root' })
 export class SignsApiService {
@@ -29,6 +29,11 @@ export class SignsApiService {
   /** ASL-CDI category, ASL-LEX frequency and "essential" flag per sign. */
   getSignCatalog(): Observable<Record<string, SignCatalogEntry>> {
     return this.http.get<Record<string, SignCatalogEntry>>(`${this.baseUrl}/sign-catalog`);
+  }
+
+  /** This sign's key points (proven + 'worth a look'), shown on Get set before a try. */
+  getKeyPoints(word: string): Observable<CriticalPoint[]> {
+    return this.http.get<CriticalPoint[]>(`${this.baseUrl}/signs/${word}/key-points`);
   }
 
   getVariations(word: string): Observable<{ video_url: string; label?: string }[]> {

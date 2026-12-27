@@ -4181,8 +4181,8 @@
       "y_max": 0.8942790627479553
     },
     "hands_up_seconds": {
-      "start": 0.7,
-      "end": 2.1
+      "start": 0.08,
+      "end": 1.33
     },
     "hand_paths": [
       {

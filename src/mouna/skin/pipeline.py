@@ -203,6 +203,45 @@ def _tracks(hands_by_frame):
     return [[s[k] for s in slots] for k in range(2)]
 
 
+def _arm_tracks(hands_by_frame, poses, dup=0.35, reach=0.6, pair_reach=0.3):
+    """Like _tracks, but each slot is tied to one of the body's arms: slot 0 = the hand on
+    pose wrist 15, slot 1 = pose wrist 16. _tracks follows history only, so a one-handed sign
+    could hop between slots mid-sign (the avatar then drew a doubled hand that changed size;
+    EAT, BIRTHDAY, DRINK) and a hand could land on the other hand (CAN, HELP).
+    Two detections of the same hand (wrists within `dup` hand-sizes) count once. A hand more
+    than `reach` shoulder-widths from both body wrists, or a frame with no body, falls back
+    to the history rule. With two detections, one more than `pair_reach` from its arm is
+    dropped (stricter: 0.6 let HELP's fist, seen twice, stand in for the palm hand)."""
+    sizes = [np.linalg.norm(h[0][9, :2] - h[0][0, :2]) for hs in hands_by_frame for h in (hs or [])]
+    size = float(np.median(sizes)) if sizes else 1.0
+    prev, slots = [None, None], []
+    for hands, p in zip(hands_by_frame, poses):
+        hands = list(hands or [])
+        if len(hands) >= 2 and (np.linalg.norm(hands[0][0][0, :2] - hands[1][0][0, :2]) < dup * size
+                                or np.linalg.norm(hands[0][0][:, :2] - hands[1][0][:, :2], axis=1).mean() < 0.5 * size):
+            hands = hands[:1]   # the same hand seen twice (HELP: the fist on the palm, palm missed)
+        s = None
+        if p is not None and hands:
+            arms = [p[15, :2], p[16, :2]]
+            sh = np.linalg.norm(p[11, :2] - p[12, :2]) or 1.0
+            d = [[np.linalg.norm(h[0][0, :2] - a) for a in arms] for h in hands[:2]]
+            if len(hands) == 1:
+                k = int(np.argmin(d[0]))
+                if d[0][k] < reach * sh:
+                    s = [None, None]; s[k] = hands[0]
+            else:
+                order = (0, 1) if d[0][0] + d[1][1] <= d[0][1] + d[1][0] else (1, 0)
+                # a detection far from the arm it's matched to is a second look at the other hand: drop it
+                s = [hands[j] if d[j][k] < pair_reach * sh else None for k, j in enumerate(order)]
+                if s == [None, None]:
+                    s = None
+        if s is None:
+            s = _match_slots(prev, hands)
+        prev = [x if x is not None else q for x, q in zip(s, prev)]
+        slots.append(s)
+    return [[s[k] for s in slots] for k in range(2)]
+
+
 def _size(track):
     v = [np.linalg.norm(h[0][9] - h[0][0]) for h in track if h is not None]
     return float(np.median(v)) if v else 1.0
@@ -426,11 +465,12 @@ def build(raw: dict, s: dict = SETTINGS) -> dict:
            "fps": raw["fps"], "n_frames": n, "settings": s, "current": [], "improved": [], "face": []}
 
     today = _tracks(raw["today_hands"])
-    raw_tracks = _tracks(raw["found"])
+    body = clean_poses(raw["poses"], s["pose_sigma"], s["max_gap"])
+    raw_tracks = _arm_tracks(raw["found"], body)
     tracks = [fix_bones(steady_shape(smooth(fill_gaps(drop_jumps(t, s["jump"]), s["max_gap"]), s["sigma"], s.get("fast", 0.0)),
                                      s.get("shape_median", 0), s.get("shape_sigma", 0.0)),
                         (0, 1) if s.get("image_bones") else (1,)) for t in raw_tracks]
-    poses = join_wrists(clean_poses(raw["poses"], s["pose_sigma"], s["max_gap"]), tracks)
+    poses = join_wrists(body, tracks)
 
     def frame(pose, hands, world=False):
         f = {"pose": None if pose is None else np.round(pose[:25, :3], 1).tolist(),  # upper body, with depth

@@ -149,13 +149,15 @@ def check_point(p: dict, m: dict) -> dict:
     win[sub[_window(len(sub), p.get("when", "any"))]] = True
     if k == "two_hands":
         share = float(np.mean(m["l_ok"][sig]))
-        return {"met": share >= prm.get("min_share", 0.4), "value": round(share, 2), "need": prm.get("min_share", 0.4), "moment": int(sub[len(sub) // 2])}
+        return {"met": share >= prm.get("min_share", 0.4), "value": round(share, 2), "need": prm.get("min_share", 0.4), "moment": int(sub[len(sub) // 2]),
+                "unit": "share of the sign with both hands seen"}
     if k == "contact":
         g = np.where(win, m["gap"], np.nan)
         if np.all(np.isnan(g)):
             return {"met": False if m["l_ok"][sig].mean() < 0.2 else None, "value": None, "need": prm.get("max_gap", 0.6), "moment": None}
         i = int(np.nanargmin(g))
-        return {"met": bool(g[i] <= prm.get("max_gap", 0.6)), "value": round(float(g[i]), 2), "need": prm.get("max_gap", 0.6), "moment": i}
+        return {"met": bool(g[i] <= prm.get("max_gap", 0.6)), "value": round(float(g[i]), 2), "need": prm.get("max_gap", 0.6), "moment": i,
+                "unit": "hand widths apart at the closest"}
     if k == "cross":
         x = m["xorder"][sig]
         x = x[np.isfinite(x)]
@@ -175,7 +177,18 @@ def check_point(p: dict, m: dict) -> dict:
         if np.all(np.isnan(d)):
             return {"met": None, "value": None, "need": prm.get("max_dist", 0.35), "moment": None}
         i = int(np.nanargmin(d))
-        return {"met": bool(d[i] <= prm.get("max_dist", 0.35)), "value": round(float(d[i]), 2), "need": prm.get("max_dist", 0.35), "moment": i}
+        # which way the hand should move (body terms; image y grows downward)
+        h = m["r"][i, :, :2]
+        j = int(np.nanargmin(np.linalg.norm(h - place[i], axis=1)))
+        dx, dy = (place[i] - h[j]) / m["sw"]
+        nose_x = m["face"]["nose"][i, 0]
+        toward = []
+        if abs(dy) > 0.06:
+            toward.append("up" if dy < 0 else "down")
+        if abs(dx) > 0.06:
+            toward.append("toward the middle" if abs(place[i, 0] - nose_x) < abs(h[j, 0] - nose_x) else "out to the side")
+        return {"met": bool(d[i] <= prm.get("max_dist", 0.35)), "value": round(float(d[i]), 2), "need": prm.get("max_dist", 0.35), "moment": i,
+                "toward": toward, "unit": "shoulder widths"}
     if k == "handshape":
         other = prm.get("hand") == "other"
         ext, h = (m["ext_l"], m["l"]) if other else (m["ext"], m["r"])
@@ -222,6 +235,27 @@ def check_point(p: dict, m: dict) -> dict:
 
 # ---------------------------------------------------------------- spec
 UNTESTABLE = {"brows", "cross"}
+
+
+def detail(p: dict, r: dict) -> str | None:
+    """What was measured, in plain words (for the AI coach and the show-and-tell caption)."""
+    v, need = r.get("value"), r.get("need")
+    if v is None:
+        return None
+    k = p["kind"]
+    if k == "near":
+        place = {"lips": "lips", "mouth": "mouth", "chin": "chin", "forehead": "forehead", "nose": "face", "eyes": "eyes", "chest": "chest"}.get(p["params"].get("place"), "target")
+        s = f"closest point of the hand {v:.2f} shoulder widths from the {place} (needs within {need:.2f})"
+        return s + (f"; move it {' and '.join(r['toward'])}" if r.get("toward") and not r.get("met") else "")
+    if k == "contact":
+        return f"hands came within {v:.2f} hand widths of each other (needs touching, within {need:.2f})"
+    if k == "two_hands":
+        return f"both hands seen in {round(100 * v)}% of the sign (needs {round(100 * need)}%)"
+    if k == "handshape":
+        return f"the {p['params'].get('shape', '').replace('_', ' ')} handshape held in {round(100 * v)}% of the sign"
+    if k == "brows":
+        return f"brow {'furrow' if p['params'].get('dir') == 'down' else 'raise'} {v:.2f} (needs {need:.2f})"
+    return None
 _SPEC: dict | None = None
 
 
@@ -245,7 +279,8 @@ def check(sign: str, seq, aspect: float = 4 / 3, face: list | None = None, only_
         if only_reliable and not p.get("reliable"):
             continue
         r = check_point(p, m)
-        out.append({"id": p["id"], "kind": p["kind"], **r, "say": p.get("say"), "show": p.get("show"),
+        out.append({"id": p["id"], "kind": p["kind"], **r, "say": p.get("say"), "show": p.get("show"), "params": p.get("params", {}),
+                    "detail": detail(p, r),
                     "part": p.get("part"), "reliable": bool(p.get("reliable")), "example_s": p.get("example_s"),
                     # unproven points are only listed (as "worth a look") when they define the sign and the
                     # benchmark can't test them (WHO's brows: no face data there; DARK's crossing)

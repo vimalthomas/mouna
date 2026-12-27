@@ -88,6 +88,36 @@ async def _send_hand_count_check(websocket: WebSocket, target: str, frames: list
         logger.info("hand-count check not delivered (%s)", type(e).__name__)
 
 
+def key_results(cur: dict | None) -> dict:
+    """{point id: {met, value}} for this try's proven key details."""
+    return {c["id"]: {"met": c.get("met"), "value": c.get("value")} for c in (cur or {}).get("critical") or []
+            if c.get("reliable") and c.get("met") is not None}
+
+
+def _key_history_last_session(user_id: int, sign: str, session_id: str) -> dict | None:
+    """How the sign's key details went in the learner's LAST session: {id: {tries, right, last_value}}."""
+    from db.models import Attempt, Sign
+    with SessionLocal() as db:
+        s = db.query(Sign).filter(Sign.gloss == sign.lower()).first()
+        if s is None:
+            return None
+        rows = (db.query(Attempt).filter(Attempt.user_id == user_id, Attempt.sign_id == s.id, Attempt.session_id != session_id)
+                .order_by(Attempt.id.desc()).limit(40).all())
+        if not rows:
+            return None
+        last_sid = rows[0].session_id
+        out: dict = {}
+        for a in reversed([r for r in rows if r.session_id == last_sid]):
+            try:
+                crit = (json.loads(a.parts or "{}") or {}).get("_critical") or {}
+            except ValueError:
+                continue
+            for k, v in crit.items():
+                o = out.setdefault(k, {"tries": 0, "right": 0, "last_value": None})
+                o["tries"] += 1; o["right"] += bool(v.get("met")); o["last_value"] = v.get("value")
+        return out or None
+
+
 def _coach_context(user_id: int, sign: str, session_id: str) -> tuple[str | None, bool]:
     """(last session's open issue on this sign, already learned?) from the database."""
     from db.models import Attempt, Sign, SignProgress
@@ -111,7 +141,8 @@ def _save_coach(attempt_id: int | None, cur: dict | None, card: dict) -> None:
         if a is None:
             return
         if cur is not None:
-            a.parts, a.verdict = json.dumps(cur["parts"]), cur.get("verdict")
+            # the key details' results ride along ("_critical"), so the next session can see the progress
+            a.parts, a.verdict = json.dumps({**cur["parts"], "_critical": key_results(cur)}), cur.get("verdict")
         a.coach_kind, a.coach_focus = card["kind"], card["focus"]
         a.coach_source, a.coach_text = card["source"], card["text"]
         db.commit()
@@ -150,6 +181,7 @@ async def coach_from_frames(websocket: WebSocket) -> None:
     coach_said: dict[str, list[str]] = {}
     coach_ai_used: dict[str, int] = {}
     coach_ctx: dict[str, tuple[str | None, bool]] = {}
+    coach_key_last: dict[str, dict | None] = {}   # per sign: the key details' results in the learner's last session
     coach_start: dict[str, dict[str, bool | None]] = {}   # Get set: was each part right at the START position?
     last_checks = ""
 
@@ -425,6 +457,12 @@ async def coach_from_frames(websocket: WebSocket) -> None:
                     hist, said = coach_tries.setdefault(key, []), coach_said.setdefault(key, [])
                     cur = coach.try_from_score(score)
                     cur["start_ok"] = {k: v for k, v in coach_start.get(key, {}).items() if v is True}
+                    # key-detail progress: this session's earlier tries, and the last session
+                    cur["key_history"] = [h.get("_key") or {} for h in hist]
+                    if key not in coach_key_last:
+                        coach_key_last[key] = _key_history_last_session(user.id, key, session_id)
+                    cur["key_history_last_session"] = coach_key_last[key]
+                    cur["_key"] = key_results(cur)
                     d = decide(hist, cur, prior_issue=prior_issue, already_learned=already, ai_used=coach_ai_used.get(key, 0))
                     text = coach.template(d, cur, len(hist) + 1)
                     coach_card = coach.card(d, text, "template" if text else "none", cur)

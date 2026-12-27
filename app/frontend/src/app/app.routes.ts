@@ -85,6 +85,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/handcheck/handcheck.component').then(m => m.HandcheckComponent),
   },
+  // DEV-ONLY: show-and-tell harness on a captured try, /__showtell?case=who_as_his (data in public/__dev, not in git)
+  {
+    path: '__showtell',
+    loadComponent: () =>
+      import('./pages/showtellcheck/showtellcheck.component').then(m => m.ShowtellcheckComponent),
+  },
   // v4 links (/coach?sign=...) still work: Learn is the same page
   { path: 'coach', redirectTo: 'learn' },
   {

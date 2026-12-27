@@ -11,6 +11,7 @@ import { SignSkinComponent } from '../../shared/components/sign-skin/sign-skin.c
 import { VideoBonesComponent } from '../../shared/components/video-bones/video-bones.component';
 import { LookPickerComponent } from '../../shared/components/look-picker/look-picker.component';
 import { AttemptChartsComponent } from '../../shared/components/attempt-charts/attempt-charts.component';
+import { ShowTellComponent } from '../../shared/components/show-tell/show-tell.component';
 import { ScoreCardComponent } from '../../shared/components/score-card/score-card.component';
 import { SignFrameComponent } from '../../shared/components/sign-frame/sign-frame.component';
 import { CoachSessionService } from '../../core/services/coach-session.service';
@@ -61,7 +62,7 @@ const CHECK_HOLD_MS = 1200;
 @Component({
   selector: 'app-coach',
   standalone: true,
-  imports: [CameraViewComponent, Hand3dComponent, SignSkinComponent, VideoBonesComponent, LookPickerComponent, AttemptChartsComponent, SignFrameComponent, ScoreCardComponent, FormsModule],
+  imports: [CameraViewComponent, Hand3dComponent, SignSkinComponent, VideoBonesComponent, LookPickerComponent, AttemptChartsComponent, SignFrameComponent, ScoreCardComponent, ShowTellComponent, FormsModule],
   template: `
     <div class="max-w-7xl mx-auto" [style.paddingRight]="showChat && chatMode === 'side' ? '380px' : '0'">
 
@@ -426,6 +427,11 @@ const CHECK_HOLD_MS = 1200;
                         </div>
                       }
                     </div>
+                  }
+                  @if (showTell) {
+                    <app-show-tell [point]="showTell" [attemptSkin]="lastResult?.attempt_skin ?? null" [attemptVideoUrl]="recordedAttemptUrl"
+                      [word]="targetSignWord" [exampleVideoUrl]="referenceVideoUrl" />
+                    <button (click)="showTell = null" class="mt-1 text-xs text-ink-muted underline underline-offset-4">Hide</button>
                   }
                   @if (showChecks && lastResult?.feedback) {
                     <pre class="mt-2 whitespace-pre-wrap font-sans text-[13px] text-ink-muted leading-relaxed">{{ lastResult?.feedback }}</pre>
@@ -1083,13 +1089,11 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
       canShow: c.example_s != null && c.moment != null,
     }));
   }
+  /** show and tell: the try and the example frozen on this key detail's moment, inside the coach card */
+  showTell: CriticalPoint | null = null;
   showMoment(c: CriticalPoint): void {
     if (c.example_s == null || c.moment == null) return;
-    // the try is captured at 10 fps; the example time comes from its own tracking (critical_points.json)
-    this.moment = { you: c.moment / 10, target: c.example_s, text: c.say.replace(/\.$/, '') };
-    this.feedbackTab = 'video';
-    this.showMyBones = true; this.showTargetBones = true;
-    setTimeout(() => document.getElementById('coach-replay')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+    this.showTell = c;
   }
   coachKindLabel(kind: string): string {
     return ({ welcome: 'Welcome back', correction: 'Try this', explain: 'Same as last time', stuck: 'Stuck? Try another way',
@@ -1497,7 +1501,7 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
       this.coachCard = msg.coach ?? this.coachCard;
     } else if (msg.type === 'coaching') {
       this.lastResult = msg;
-      this.coachCard = msg.coach ?? null; this.moment = null;
+      this.coachCard = msg.coach ?? null; this.moment = null; this.showTell = null;
       this.recordState = 'done';
       this.attemptCount = msg.attempt_number || this.attemptCount + 1;
       if (msg.correct) this.correctCount++;

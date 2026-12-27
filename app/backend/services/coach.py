@@ -37,7 +37,8 @@ What each kind means:
 - stuck: flagged three times; acknowledge it's tricky, normalise it, and invite them to pick one of the options shown under your message (don't list them).
 - praise: something just got fixed; name it specifically. If no part is named, the whole sign matched after a miss: acknowledge that turnaround.
 - milestone: the sign now counts as learned (right in 3 of the last 5 tries); one line of real acknowledgement, without overclaiming.
-Return JSON only: {"message": string, "focus_part": "handshape" | "location" | "palm" | "movement" | "none"}."""
+When "key_detail" is given, it is the one thing that makes this sign (focus_part "critical" means it was missed). Talk about it in your own words, using "measured" to say concretely how far off and which way to move (turn shoulder widths into everyday sizes: 0.1 is about a finger's width, 0.3 about a hand's width). Use "earlier_tries_this_session" (each try: {"met", "value"}, oldest first; for distances smaller is closer) and "key_detail_last_session" to say honestly whether they are getting closer, holding steady or slipping, and acknowledge real progress. Never invent a measurement or a direction that isn't given.
+Return JSON only: {"message": string, "focus_part": "critical" | "handshape" | "location" | "palm" | "movement" | "none"}."""
 
 TEMPLATES = {
     "welcome": ["Welcome back. Last time the {f} was the tricky part, so keep an eye on it."],
@@ -101,7 +102,8 @@ def try_from_score(score: dict) -> dict:
         parts["critical"], reliable["critical"] = "ok", True
     return {"verdict": score.get("overall_verdict"), "looks_like": score.get("looks_like"),
             "parts": parts, "notes": notes, "reliable": reliable,
-            "critical": [{k: c.get(k) for k in ("id", "kind", "met", "say", "reliable", "moment", "example_s", "part")} for c in crit if c.get("listed")]}
+            "critical": [{k: c.get(k) for k in ("id", "kind", "met", "say", "reliable", "moment", "example_s", "part", "params", "detail", "value", "need", "toward")}
+                         for c in crit if c.get("listed")]}
 
 
 def certainty(d: Decision, current: dict | None) -> str:
@@ -147,6 +149,18 @@ def template(d: Decision, current: dict | None, n: int) -> str:
     return msg
 
 
+def key_detail_facts(current: dict | None) -> dict | None:
+    """The key detail the coach talks about (the missed proven one, else the first proven one), with this
+    session's earlier tries on it -- so the AI can say how far, which way, and whether it's getting closer."""
+    crit = [c for c in (current or {}).get("critical") or [] if c.get("reliable")]
+    if not crit:
+        return None
+    c = next((x for x in crit if x.get("met") is False), crit[0])
+    hist = [h.get(c["id"]) for h in (current or {}).get("key_history") or [] if c["id"] in h]
+    return {"what": c.get("say"), "right_this_try": c.get("met"), "measured": c.get("detail"),
+            "earlier_tries_this_session": hist}
+
+
 def ai_available() -> bool:
     return bool(settings.gemini_api_key)
 
@@ -163,7 +177,10 @@ async def ai_word(sign: str, d: Decision, current: dict | None, previous: dict |
              "this_try": {k: (current or {}).get(k) for k in ("parts", "notes", "looks_like")} if current else None,
              "right_at_start_position": sorted((current or {}).get("start_ok", {})) if current else [],
              "last_try": {k: previous.get(k) for k in ("parts", "notes")} if previous else None,
-             "coach_said_recently": said[-3:]}
+             "coach_said_recently": said[-3:],
+             # the sign's own key detail: what the app measured on this try, and how it went before
+             "key_detail": key_detail_facts(current),
+             "key_detail_last_session": (current or {}).get("key_history_last_session")}
     prompt = "Write the coach's next message.\n" + json.dumps(facts, indent=1)
     for model in [m.strip() for m in settings.gemini_model.split(",") if m.strip()] or MODELS:
         try:

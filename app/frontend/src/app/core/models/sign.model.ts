@@ -159,7 +159,9 @@ export interface CoachCard {
   critical?: CriticalPoint[];
 }
 
-export interface CriticalPoint { id: string; kind: string; met: boolean | null; say: string; reliable: boolean; moment: number | null; example_s: number | null; part?: string }
+export interface CriticalPoint { id: string; kind: string; met: boolean | null; say: string; reliable: boolean; moment: number | null; example_s: number | null; part?: string;
+  /** check settings (e.g. place: 'lips'), what was measured in words, and which way to move */
+  params?: Record<string, unknown>; detail?: string | null; value?: number | null; need?: number | null; toward?: string[] }
 
 export interface CoachingMessage {
   type: string;

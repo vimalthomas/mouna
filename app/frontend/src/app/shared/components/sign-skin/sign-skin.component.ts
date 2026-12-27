@@ -3,15 +3,16 @@ import {
 } from '@angular/core';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
 import { mergeVertices, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { environment } from '../../../../environments/environment';
 import { SkinData, SkinFrame } from '../../../core/models/sign.model';
 import { AvatarLook, AvatarLookService } from '../../../core/services/avatar-look.service';
 
-// finger radius at the base, for a palm (wrist -> middle knuckle) of PALM_MM: an adult index finger is
-// ~17-18 mm across at the base and ~13 mm at the tip (it was 10 / 90 mm: fingers ~22 mm across, puffy)
-const FINGER_MM = 8.8, PALM_MM = 95;
+// finger radius for a palm (wrist -> middle knuckle) of PALM_MM: the 'earlier look' (lab hands/better.html),
+// chosen 2026-12-27 in lab fingers2 ('Earlier look + fixed thumb + guard rails')
+const FINGER_MM = 10, PALM_MM = 90;
 // The body tracker's depth is exaggerated ~4-5x (nose ~1.8 shoulder-widths in
 // front of the shoulders instead of ~0.4), so depth is taken relative to the
 // shoulders and scaled down to body proportions.
@@ -32,122 +33,118 @@ type Hand = { g: THREE.Group; fingers: THREE.Mesh[]; tips: THREE.Mesh[]; nails: 
 const FINGERS: { chain: number[]; r: number[]; ratio: number[] }[] = [
   // ratio = each bone's natural length as a fraction of the hand reference (wrist->middle knuckle),
   // used to clamp tracking errors so no finger can stretch or balloon (constrainHand).
-  { chain: [1, 2, 3, 4], r: [1.2, 1.08, 0.98, 0.86], ratio: [0.50, 0.35, 0.28] },      // thumb
-  { chain: [5, 6, 7, 8], r: [1.0, 0.92, 0.82, 0.74], ratio: [0.50, 0.30, 0.22] },      // index
-  { chain: [9, 10, 11, 12], r: [1.03, 0.95, 0.85, 0.76], ratio: [0.55, 0.33, 0.24] },  // middle
-  { chain: [13, 14, 15, 16], r: [0.97, 0.89, 0.8, 0.72], ratio: [0.50, 0.30, 0.22] },  // ring
-  { chain: [17, 18, 19, 20], r: [0.85, 0.78, 0.7, 0.63], ratio: [0.42, 0.24, 0.20] },  // pinky
+  { chain: [1, 2, 3, 4], r: [1.28, 1.12, 1.0, 0.9], ratio: [0.50, 0.35, 0.28] },      // thumb
+  { chain: [5, 6, 7, 8], r: [1.0, 0.93, 0.84, 0.76], ratio: [0.50, 0.30, 0.22] },      // index
+  { chain: [9, 10, 11, 12], r: [1.04, 0.96, 0.86, 0.78], ratio: [0.55, 0.33, 0.24] },  // middle
+  { chain: [13, 14, 15, 16], r: [0.98, 0.9, 0.81, 0.73], ratio: [0.50, 0.30, 0.22] },  // ring
+  { chain: [17, 18, 19, 20], r: [0.86, 0.79, 0.71, 0.65], ratio: [0.42, 0.24, 0.20] }, // pinky
 ];
 
-/** Real palms are about 0.8 as wide across the knuckles as they are long (wrist -> middle
- * knuckle). Seen side-on the tracker squeezes the knuckles together (BIRTHDAY 0.35, BLACK 0.59),
- * and the hand turns into a tube; spread the index/ring/little fingers back out (whole finger
- * moves with its knuckle) to 0.7-0.95. Returns new points. */
-function constrainPalm(P: THREE.Vector3[]): THREE.Vector3[] {
-  const out = P.map(v => v.clone());
-  const len = out[9].distanceTo(out[0]);
-  const axis = new THREE.Vector3().subVectors(out[9], out[0]).normalize();
-  const across = new THREE.Vector3().subVectors(out[5], out[17]);
-  across.addScaledVector(axis, -across.dot(axis));
-  const span = across.length();
-  if (!(len > 1e-4) || !(span > 1e-4)) return out;
-  const target = Math.min(0.95 * len, Math.max(0.7 * len, span));
-  if (Math.abs(target - span) < 1e-6) return out;
-  const a = across.normalize(), f = target / span - 1;
-  for (const chain of [[5, 6, 7, 8], [13, 14, 15, 16], [17, 18, 19, 20]]) {
-    const shift = a.clone().multiplyScalar(new THREE.Vector3().subVectors(out[chain[0]], out[9]).dot(a) * f);
-    for (const j of chain) out[j].add(shift);
-  }
-  return out;
+const sub3 = (a: THREE.Vector3, b: THREE.Vector3) => new THREE.Vector3().subVectors(a, b);
+const unit3 = (a: THREE.Vector3, b: THREE.Vector3) => sub3(a, b).normalize();
+const PALM_PTS = [0, 1, 2, 5, 9, 13, 17];
+const CHAIN: Record<string, number[]> = { thumb: [1, 2, 3, 4], index: [5, 6, 7, 8], middle: [9, 10, 11, 12], ring: [13, 14, 15, 16], little: [17, 18, 19, 20] };
+const RADII: Record<string, number[]> = { thumb: FINGERS[0].r, index: FINGERS[1].r, middle: FINGERS[2].r, ring: FINGERS[3].r, little: FINGERS[4].r };
+
+/** The palm side: the side the fingers bend toward (fingers rarely bend backwards). */
+function palmSide(P: THREE.Vector3[]): { n: THREE.Vector3; palmar: THREE.Vector3 } {
+  const n = new THREE.Vector3().crossVectors(sub3(P[5], P[0]), sub3(P[17], P[0])).normalize();
+  let s = 0;
+  for (const k of ['index', 'middle', 'ring', 'little']) { const c = CHAIN[k]; s += sub3(P[c[3]], P[c[0]]).dot(n) + sub3(P[c[2]], P[c[1]]).dot(n); }
+  return { n, palmar: s >= 0 ? n.clone() : n.clone().negate() };
 }
 
-/** The palm as one smooth, rounded slab (not a hull of balls): rows run from a rounded heel at
- * the wrist up to the knuckles, following the tracked knuckle arc (so a cupped hand stays cupped);
- * each row's cross-section is a rounded rectangle (superellipse), thicker at the heel, with a
- * soft thenar bulge toward the thumb base. */
-function palmSurface(P: THREE.Vector3[], n: THREE.Vector3, r: number): THREE.BufferGeometry {
-  const len = P[9].distanceTo(P[0]);
-  const y = new THREE.Vector3().subVectors(P[9], P[0]).normalize();
-  const a = new THREE.Vector3().subVectors(P[5], P[17]); a.addScaledVector(y, -a.dot(y)).normalize();
-  const N = n.clone().addScaledVector(y, -n.dot(y)).addScaledVector(a, -n.dot(a)).normalize();
-  const top = new THREE.CatmullRomCurve3([
-    P[17].clone().addScaledVector(a, -0.95 * r), P[17], P[13], P[9], P[5], P[5].clone().addScaledVector(a, 0.95 * r)], false, 'centripetal');
-  const hw = 0.33 * len;   // half the wrist width
-  const wristIndex = P[0].clone().addScaledVector(a, hw).lerp(P[1], 0.35);
-  const bottom = new THREE.CatmullRomCurve3([P[0].clone().addScaledVector(a, -hw), P[0], wristIndex], false, 'centripetal');
-  const mid = (s: number, t: number) => {
-    const m = bottom.getPointAt(s).lerp(top.getPointAt(s), t);
-    // thenar: the index-side lower palm swells toward the thumb's base bones
-    const w = 0.4 * smooth(0.55, 1, s) * (1 - smooth(0.45, 0.9, t));
-    if (w > 0) m.lerp(P[1].clone().lerp(P[2], t), w);
-    return m;
-  };
-  const half = (t: number) => r * (1.75 - 0.45 * Math.min(1, Math.max(0, t)));
-  const AROUND = 36, T0 = -0.16, T1 = 1.05, ROWS = 24, p = 2.5;
-  const pos: number[] = [], uvs: number[] = [], idx: number[] = [];
-  const c0 = mid(0.5, 0), c1 = mid(0.5, 1);
-  for (let i = 0; i <= ROWS; i++) {
-    const t = T0 + (T1 - T0) * i / ROWS, tc = Math.min(1, Math.max(0, t));
-    // rounded ends: shrink the section toward the centre line past the wrist / knuckle rows
-    const k = t < 0 ? Math.sqrt(Math.max(0, 1 - (t / T0) ** 2)) : t > 1 ? Math.sqrt(Math.max(0, 1 - ((t - 1) / (T1 - 1)) ** 2)) : 1;
-    const along = t < 0 ? y.clone().multiplyScalar(t * len) : t > 1 ? y.clone().multiplyScalar((t - 1) * len * 0.5) : new THREE.Vector3();
-    const centre = (t < 0 ? c0 : t > 1 ? c1 : mid(0.5, tc));
-    for (let j = 0; j < AROUND; j++) {
-      const th = (j / AROUND) * Math.PI * 2, cx = Math.cos(th), cy = Math.sin(th);
-      const ax = Math.sign(cx) * Math.abs(cx) ** (2 / p), ay = Math.sign(cy) * Math.abs(cy) ** (2 / p);
-      const m = mid((1 - ax) / 2, tc);
-      const q = centre.clone().lerp(m, k).add(along).addScaledVector(N, ay * half(tc) * Math.max(k, 0.0001));
-      pos.push(q.x, q.y, q.z); uvs.push(j / AROUND, (t - T0) / (T1 - T0));
-    }
-  }
-  for (let i = 0; i < ROWS; i++) for (let j = 0; j < AROUND; j++) {
-    const A = i * AROUND + j, B = i * AROUND + (j + 1) % AROUND, C = (i + 1) * AROUND + j, D = (i + 1) * AROUND + (j + 1) % AROUND;
-    idx.push(A, C, B, B, C, D);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  // make normals face outward whatever the hand's handedness / winding
-  const nr = g.getAttribute('normal') as THREE.BufferAttribute, ps = g.getAttribute('position') as THREE.BufferAttribute;
-  const ctr = c0.clone().lerp(c1, 0.5);
-  let dot = 0;
-  for (let v = 0; v < ps.count; v += 7) dot += (ps.getX(v) - ctr.x) * nr.getX(v) + (ps.getY(v) - ctr.y) * nr.getY(v) + (ps.getZ(v) - ctr.z) * nr.getZ(v);
-  if (dot < 0) {
-    const ix = g.getIndex()!;
-    for (let v = 0; v < ix.count; v += 3) { const b = ix.getX(v + 1); ix.setX(v + 1, ix.getX(v + 2)); ix.setX(v + 2, b); }
-    g.computeVertexNormals();
-  }
-  return g;
+// Guard rail 1: every finger keeps a real hand's length order. Visible length (knuckle -> tip; the thumb from
+// its knuckle) as a share of the middle finger; the middle finger itself 0.9-1.1 of the palm. A finger outside
+// its range is rescaled from its own knuckle, so its angles and knuckle stay as tracked (lab fingers2/fingers3:
+// the tracker made BIRTHDAY's index longer than its middle, and every thumb too long).
+const RAILS: Record<string, [number, number]> = { index: [0.86, 0.94], ring: [0.92, 0.98], little: [0.72, 0.80], thumb: [0.56, 0.66] };
+function fingerLen(P: THREE.Vector3[], k: string): number {
+  const c = k === 'thumb' ? [2, 3, 4] : CHAIN[k]; let t = 0;
+  for (let i = 0; i < c.length - 1; i++) t += P[c[i]].distanceTo(P[c[i + 1]]);
+  return t;
 }
-function smooth(e0: number, e1: number, x: number): number {
-  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
-  return t * t * (3 - 2 * t);
+function rescaleFinger(P: THREE.Vector3[], k: string, f: number): void {
+  const c = k === 'thumb' ? [2, 3, 4] : CHAIN[k];
+  let prev = P[c[0]].clone(), cur = P[c[0]].clone();
+  for (let i = 1; i < c.length; i++) { const d = sub3(P[c[i]], prev); prev = P[c[i]].clone(); cur = cur.clone().addScaledVector(d, f); P[c[i]].copy(cur); }
+}
+function guardRails(T: THREE.Vector3[]): THREE.Vector3[] {
+  const P = T.map(v => v.clone()), palm = P[9].distanceTo(P[0]), mid = fingerLen(P, 'middle');
+  const m = Math.min(1.1 * palm, Math.max(0.9 * palm, mid));
+  if (mid > 1e-6 && m !== mid) rescaleFinger(P, 'middle', m / mid);
+  for (const [k, [lo, hi]] of Object.entries(RAILS)) {
+    const L = fingerLen(P, k) / m;
+    if (L > 1e-6 && L < lo) rescaleFinger(P, k, lo / L); else if (L > hi) rescaleFinger(P, k, hi / L);
+  }
+  return P;
 }
 
-/** Clamp each finger bone's length to a plausible range of its natural length (from
- * `handRef`), so noisy tracking can't produce a stretched or giant bone. Directions
- * (the pose) are kept; only lengths are corrected. A joint's correction shifts the
- * joints past it, so the finger stays connected. Mutates nothing -- returns new points. */
-function constrainHand(P: THREE.Vector3[], handRef: number): THREE.Vector3[] {
-  const out = P.map(v => v.clone());
-  const LO = 0.55, HI = 1.6;
-  for (const fg of FINGERS) {
-    for (let i = 0; i < fg.chain.length - 1; i++) {
-      const pj = fg.chain[i], cj = fg.chain[i + 1], exp = handRef * fg.ratio[i];
-      const d = new THREE.Vector3().subVectors(out[cj], out[pj]);
-      let len = d.length();
-      if (len < 1e-4) {                                  // degenerate: point along the previous bone, or up
-        if (i > 0) d.subVectors(out[pj], out[fg.chain[i - 1]]); else d.set(0, 1, 0);
-        len = d.length() || 1;
+// Guard rail 2: fingers can touch the palm but not pass through it (fists: CAN, WORK, YES...). A joint inside
+// the palm's outline closer than (palm half-thickness + its finger's radius) rests on the palm side; then the
+// finger's bone lengths are restored from its knuckle.
+function inPoly(x: number, y: number, poly: number[][]): boolean {
+  let ins = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins;
+  }
+  return ins;
+}
+function noPassThrough(T: THREE.Vector3[], r: number): THREE.Vector3[] {
+  const P = T.map(v => v.clone()), { palmar } = palmSide(P);
+  const c = PALM_PTS.reduce((v, j) => v.add(P[j].clone()), new THREE.Vector3()).multiplyScalar(1 / PALM_PTS.length);
+  const yAx = unit3(P[9], P[0]), xAx = new THREE.Vector3().crossVectors(yAx, palmar).normalize();
+  const to2 = (v: THREE.Vector3) => { const q = sub3(v, c); return [q.dot(xAx), q.dot(yAx)]; };
+  const poly = [0, 2, 5, 9, 13, 17].map(j => to2(P[j])), half = r * 0.95;
+  for (const k of Object.keys(CHAIN)) {
+    const c4 = CHAIN[k], R = RADII[k], lens = [1, 2, 3].map(i => P[c4[i]].distanceTo(P[c4[i - 1]]));
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = k === 'thumb' ? 2 : 1; i < 4; i++) {
+        const j = c4[i], [x, y] = to2(P[j]);
+        if (!inPoly(x, y, poly)) continue;
+        const d = sub3(P[j], c).dot(palmar), need = half + R[i] * r;
+        if (d < need) P[j].addScaledVector(palmar, need - d);
       }
-      const clamped = Math.min(HI * exp, Math.max(LO * exp, len));
-      const shift = d.multiplyScalar(clamped / len).add(out[pj]).sub(out[cj]);   // (new child) - (old child)
-      for (let k = i + 1; k < fg.chain.length; k++) out[fg.chain[k]].add(shift);  // move this joint + the ones past it
+      for (let i = 1; i < 4; i++) P[c4[i]].copy(P[c4[i - 1]].clone().addScaledVector(unit3(P[c4[i]], P[c4[i - 1]]), lens[i - 1]));
     }
   }
-  return out;
+  return P;
+}
+
+/** The thumb pad as part of the palm itself: hull seeds along the thumb's base bone, swelling on the palm side. */
+function thumbPadSeeds(P: THREE.Vector3[], r: number): { q: THREE.Vector3; R: number; flat: number }[] {
+  const { palmar } = palmSide(P), centrePalm = P[0].clone().lerp(P[9], 0.45).lerp(P[5], 0.2);
+  return [0.25, 0.55, 0.85].map((t, i) => ({ q: P[1].clone().lerp(P[2], t).lerp(centrePalm, 0.38 - i * 0.08).addScaledVector(palmar, r * 0.35), R: r * (1.35 - i * 0.12), flat: 0.9 }));
+}
+/** Rounded palm: the hull of a ball of points around each palm landmark and the thumb pad, kept within a small
+ * allowance of the palm's own plane (no bloating when tracking puts palm points at different depths). Vertex
+ * colours are a MULTIPLIER on the skin tone: 1 on the back of the hand (exactly the fingers' tone), a light
+ * pinkish tint only on the real palm side -- so it follows whatever skin tone the learner picked. */
+const PALM_TINT = new THREE.Color(0.985, 0.92, 0.9);
+function hullPalm(P: THREE.Vector3[], r: number, extra: { q: THREE.Vector3; R: number; flat: number }[]): THREE.BufferGeometry {
+  const n = new THREE.Vector3().crossVectors(sub3(P[5], P[0]), sub3(P[17], P[0])).normalize();
+  const c = PALM_PTS.reduce((v, j) => v.add(P[j].clone()), new THREE.Vector3()).multiplyScalar(1 / PALM_PTS.length);
+  const t1 = unit3(P[5], P[17]), t2 = new THREE.Vector3().crossVectors(n, t1).normalize(), lim = r * 0.35;
+  const seeds = PALM_PTS.map(j => ({ q: P[j].clone().lerp(c, j === 0 ? 0.1 : 0.02), R: r * (j === 0 ? 1.3 : j === 1 || j === 2 ? 1.15 : 1.05), flat: 0.85 }))
+    .concat(extra)
+    .map(sd => { const off = sub3(sd.q, c).dot(n), cl = Math.max(-lim, Math.min(lim, off)); return { ...sd, q: sd.q.clone().addScaledVector(n, cl - off), flat: Math.min(sd.flat, 0.85) }; });
+  const pts: THREE.Vector3[] = [];
+  for (const { q, R, flat } of seeds) for (let a = 0; a < 16; a++) for (const e of [-0.88, -0.6, -0.25, 0.25, 0.6, 0.88]) {
+    const th = (a / 16) * Math.PI * 2, ring = Math.sqrt(1 - e * e);
+    pts.push(q.clone().addScaledVector(t1, Math.cos(th) * ring * R).addScaledVector(t2, Math.sin(th) * ring * R).addScaledVector(n, e * R * flat));
+  }
+  const hull = new ConvexGeometry(pts); hull.deleteAttribute('normal'); hull.deleteAttribute('uv');
+  const g = mergeVertices(hull, 1e-4); g.computeVertexNormals();
+  const { palmar } = palmSide(P), pos = g.getAttribute('position') as THREE.BufferAttribute, col = new Float32Array(pos.count * 3), v = new THREE.Vector3();
+  const white = new THREE.Color(1, 1, 1);
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).sub(c);
+    const t = Math.min(1, Math.max(0, v.dot(palmar) / (r * 1.6))), cc = white.clone().lerp(PALM_TINT, t * t);
+    col[i * 3] = cc.r; col[i * 3 + 1] = cc.g; col[i * 3 + 2] = cc.b;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return g;
 }
 
 /** A smooth tube through `pts` whose radius follows `radii` (one per point). */
@@ -345,6 +342,8 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
 
   private skinMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#d29c74'), roughness: 0.5, metalness: 0,
     sheen: 0.5, sheenColor: new THREE.Color('#ffd2b8'), sheenRoughness: 0.6, bumpMap: skinBump(), bumpScale: 1 });
+  // the palm: exactly the finger skin (kept in sync in applyLook) x a palm-side tint (vertex colours)
+  private palmMat = this.skinMat.clone();
   // fingernails: a lighter version of the skin tone (set in applyLook), slightly glossy
   private nailMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#f0c7ad'), roughness: 0.2, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.3 });
   private faceMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.55, metalness: 0,
@@ -511,6 +510,7 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       m.roughness = style.rough; m.sheen = style.sheen; m.clearcoat = style.coat; m.needsUpdate = true;
     }
     this.nailMat.color.copy(skin).lerp(new THREE.Color('#fff2e8'), 0.42);   // nails: a lighter version of the skin tone
+    this.palmMat.copy(this.skinMat); this.palmMat.vertexColors = true; this.palmMat.needsUpdate = true;
   }
 
   private makeEye(corners: [number, number], ring: number[]): Eye {
@@ -614,7 +614,7 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     const fingers = FINGERS.map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), this.skinMat); g.add(m); return m; });
     const tips = FINGERS.map(() => { const m = new THREE.Mesh(sph, this.skinMat); g.add(m); return m; });  // rounded fingertips
     const nails = FINGERS.map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), this.nailMat); g.add(m); return m; });
-    const palm = new THREE.Mesh(new THREE.BufferGeometry(), this.skinMat); g.add(palm);  // palm shares the finger skin (same tone)
+    const palm = new THREE.Mesh(new THREE.BufferGeometry(), this.palmMat); g.add(palm);  // palm: the finger skin x a palm-side tint
     this.scene.add(g);
     return { g, fingers, tips, nails, palm, pts: [] };
   }
@@ -870,20 +870,25 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
     if (!(handRef > 1e-3) || !Number.isFinite(handRef)) { H.g.visible = false; return; }
     // anatomical constraint: clamp bone lengths so no finger can stretch or balloon
     // (noisy tracking, the learner's own uncontrolled capture especially).
-    P = constrainHand(constrainPalm(P), handRef);
     // finger thickness from this hand's own size (wrist -> middle knuckle is ~PALM_MM)
     const r = FINGER_MM * handRef / PALM_MM;
+    // guard rails: fingers in a real hand's length order, and never through the palm
+    P = noPassThrough(guardRails(P), r);
     H.pts = P;
     // palm normal (dorsal side faces away from the palm) -- used for nail placement and the palm hull
     const n = new THREE.Vector3().subVectors(P[5], P[0]).cross(new THREE.Vector3().subVectors(P[17], P[0])).normalize();
     const unit = (a: THREE.Vector3, b: THREE.Vector3) => new THREE.Vector3().subVectors(a, b).normalize();
     FINGERS.forEach((fg, k) => {
       // start a little inside the palm so finger and palm read as one piece
-      const pts = fg.chain.map(j => P[j].clone());
-      pts[0].lerp(P[0], fg.chain[0] === 1 ? 0.25 : 0.12);
-      const radii = fg.r.map(x => x * r);
+      const thumb = fg.chain[0] === 1;
+      let pts = fg.chain.map(j => P[j].clone()), radii = fg.r.map(x => x * r);
+      if (thumb) {
+        // fixed thumb: the visible thumb starts near its knuckle; its base bone is wrapped into the palm (thumb pad)
+        pts = [P[1].clone().lerp(P[2], 0.3), P[2].clone(), P[3].clone(), P[4].clone()];
+        radii = [radii[0] * 1.22, radii[1] * 1.05, radii[2], radii[3]];
+      } else pts[0].lerp(P[0], 0.12);
       H.fingers[k].geometry.dispose();
-      H.fingers[k].geometry = fingerDetailed(pts, radii, fg.chain[0] !== 1);   // blended finger; base-knuckle bulge except the thumb
+      H.fingers[k].geometry = fingerDetailed(pts, radii, false);   // blended finger (no knuckle bump: it poked through the slimmer palm)
       H.tips[k].visible = false;                                               // tip is part of the finger geometry now
       // fingernail on the last phalanx's dorsal side (derived from how the finger bends)
       const [a0, b0, cj, d0] = fg.chain, tip = P[d0], prev = P[cj];
@@ -897,6 +902,6 @@ export class SignSkinComponent implements AfterViewInit, OnChanges, OnDestroy {
       H.nails[k].geometry = nailPlate(prev, tip, dn, w, fg.r[3] * r);
     });
     H.palm.geometry.dispose();
-    H.palm.geometry = palmSurface(P, n, r);
+    H.palm.geometry = hullPalm(P, r, thumbPadSeeds(P, r * 0.88));
   }
 }

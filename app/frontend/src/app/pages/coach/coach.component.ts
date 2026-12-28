@@ -87,6 +87,13 @@ const CHECK_HOLD_MS = 1200;
       </nav>
       }
 
+      @if (connectionLost) {
+        <div role="status" class="mb-4 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-ink">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          Lost the connection to the coach. Reconnecting… You can keep this page open; if it doesn't come back in a minute, reload the page.
+        </div>
+      }
+
       <!-- ============== INTRO: HOW PRACTICE WORKS ============== -->
       @if (screen === 'intro') {
         <div class="max-w-4xl mx-auto pt-4">
@@ -375,7 +382,7 @@ const CHECK_HOLD_MS = 1200;
 
             <div class="flex gap-3 mt-4">
               @if (recordState === 'ready') {
-                <button (click)="onRecordClick()" class="px-6 h-11 bg-red-500 hover:bg-red-400 text-white rounded-xl font-medium text-sm">
+                <button (click)="onRecordClick()" [disabled]="connectionLost" class="px-6 h-11 bg-red-500 hover:bg-red-400 text-white rounded-xl font-medium text-sm disabled:opacity-40">
                   ● Record
                 </button>
               }
@@ -1228,6 +1235,9 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
   // --- Screen 2: Get ready ---
 
   private sessionStarted = false;
+  /** True while the coach connection is down after having been up (it reconnects by itself). */
+  connectionLost = false;
+  private wasConnected = false;
   private ensureSession(): void {
     if (this.sessionStarted) {
       this.coachService.changeTarget(this.targetSignWord);
@@ -1237,7 +1247,30 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
     this.coachService.startSession(this.targetSignWord);
     this.subs.push(
       this.coachService.coaching$.subscribe(msg => this.onCoachingMessage(msg)),
+      this.coachService.sessionState$.subscribe(state => this.onConnectionState(state)),
     );
+  }
+
+  /** A dropped connection used to leave Record doing nothing. Now the service reconnects;
+   * here a try that was counting down, recording or waiting for its result goes back to
+   * Record (its frames went to the old connection), and a notice shows meanwhile. */
+  private onConnectionState(state: string): void {
+    if (this.destroyed) return;
+    if (state === 'connected') {
+      if (this.connectionLost) this.pushChat({ role: 'system', text: 'Reconnected. You can record again.' });
+      this.connectionLost = false;
+      this.wasConnected = true;
+      return;
+    }
+    if (!this.wasConnected || this.connectionLost) return;
+    this.connectionLost = true;
+    if (this.recordState === 'countdown' || this.recordState === 'recording') {
+      if (this.countdownTimer) clearInterval(this.countdownTimer);
+      if (this.recordingTimer) clearInterval(this.recordingTimer);
+      this.stopAttemptRecording();
+      this.recordState = 'ready';
+      this.pushChat({ role: 'system', text: 'The connection dropped during that try, so it wasn\'t scored. Record it again once reconnected.' });
+    }
   }
 
   onFrame(base64Frame: string): void {
@@ -1422,7 +1455,7 @@ export class CoachComponent implements OnInit, OnDestroy, AfterViewChecked {
   }
 
   onRecordClick(): void {
-    if (this.recordState !== 'ready') return;
+    if (this.recordState !== 'ready' || this.connectionLost) return;
     this.recordState = 'countdown';
     this.countdownValue = COUNTDOWN_SECONDS;
     this.countdownTimer = setInterval(() => {

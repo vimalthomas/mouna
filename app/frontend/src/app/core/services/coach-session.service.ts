@@ -19,16 +19,26 @@ export class CoachSessionService {
   // Live keypoint status from backend
   keypointStatus$ = new Subject<CoachingMessage>();
 
+  /** The sign the session is on, re-sent whenever the connection (re)opens. */
+  private targetSign = '';
+
   startSession(targetSign: string): void {
-    const token = this.authService.accessToken;
-    const url = `${environment.wsBaseUrl}/ws/coach-frames?token=${encodeURIComponent(token || '')}`;
-    this.connection = this.wsService.connect<CoachingMessage>(url);
-
-    this.connection.state$.subscribe(state =>
-      this.sessionState$.next(state)
+    this.targetSign = targetSign;
+    // URL built per attempt: a reconnect uses the current (possibly refreshed) access token
+    this.connection = this.wsService.connect<CoachingMessage>(
+      () => `${environment.wsBaseUrl}/ws/coach-frames?token=${encodeURIComponent(this.authService.accessToken || '')}`,
     );
+    const conn = this.connection;
 
-    this.connection.messages$.subscribe((msg: any) => {
+    conn.state$.subscribe(state => {
+      if (this.connection === conn) this.sessionState$.next(state);
+    });
+
+    // Every open, first or after a drop: tell the server which sign we're on (a new
+    // server-side session starts empty).
+    conn.opened$.subscribe(() => conn.send({ type: 'start_session', target_sign: this.targetSign }));
+
+    conn.messages$.subscribe((msg: any) => {
       if (msg.session_id) {
         this.sessionId$.next(msg.session_id);
       }
@@ -38,13 +48,6 @@ export class CoachSessionService {
         this.coachingSubject.next(msg);
       }
     });
-
-    setTimeout(() => {
-      this.connection?.send({
-        type: 'start_session',
-        target_sign: targetSign,
-      });
-    }, 500);
   }
 
   sendFrame(base64Frame: string): void {
@@ -98,6 +101,7 @@ export class CoachSessionService {
   }
 
   changeTarget(targetSign: string): void {
+    this.targetSign = targetSign;
     this.connection?.send({
       type: 'change_target',
       target_sign: targetSign,
@@ -105,12 +109,13 @@ export class CoachSessionService {
   }
 
   endSession(): void {
-    this.connection?.send({ type: 'end_session' });
-    setTimeout(() => {
-      this.connection?.close();
-      this.connection = null;
-      this.sessionState$.next('disconnected');
-      this.sessionId$.next(null);
-    }, 1000);
+    // Close THIS connection only: a new Learn page may start its own within the second.
+    const conn = this.connection;
+    if (!conn) return;
+    this.connection = null;
+    conn.send({ type: 'end_session' });
+    setTimeout(() => conn.close(), 1000);
+    this.sessionState$.next('disconnected');
+    this.sessionId$.next(null);
   }
 }
